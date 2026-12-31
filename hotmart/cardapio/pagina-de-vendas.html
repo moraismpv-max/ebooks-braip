@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio Digital que Vende — Ebook Premium</title>
+<meta name="description" content="Foto que dá fome, nome e descrição que explicam, ordem dos itens, combos com conta conferida, preço âncora sem enganar, adicionais, QR Code e WhatsApp. Checklist de 7 dias para restaurante, lanchonete, pizzaria e delivery.">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;margin:0;color:#22302a;background:#fdf6e9;line-height:1.55}
+.hero{background:radial-gradient(1100px 520px at 50% -80px,#17614a 0,#0b3d2e 55%,#072a20 100%);color:#fff;padding:40px 20px 56px;text-align:center;overflow:hidden}
+.selo{display:inline-block;background:#c6281b;color:#fff;font-weight:900;padding:7px 16px;border-radius:999px;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,58px);margin:14px auto 10px;line-height:1.04;max-width:820px;text-shadow:0 3px 16px rgba(0,0,0,.4)}
+h1 .dourado{color:#e8b93e}
+.sub{font-size:clamp(16px,2.6vw,20px);max-width:760px;margin:0 auto;opacity:.96}
+.hero-imgs{max-width:900px;margin:30px auto 0;position:relative}
+.hero-imgs .foto{width:100%;border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.55);display:block}
+.hero-imgs .capa{width:min(240px,56vw);border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.65);transform:perspective(900px) rotateY(-8deg) rotateX(2deg);margin:-120px auto 0;display:block;position:relative}
+.botao{display:inline-block;background:linear-gradient(180deg,#f06423,#c6281b);color:#fff;padding:18px 36px;border-radius:14px;text-decoration:none;font-weight:900;font-size:clamp(17px,3vw,21px);margin-top:24px;box-shadow:0 14px 34px rgba(0,0,0,.35);border-bottom:5px solid #7d160d}
+.botao:active{transform:translateY(2px)}
+.mini{font-size:14px;opacity:.9;margin-top:10px}
+main{max-width:980px;margin:auto;padding:30px 20px 70px}
+h2{font-size:clamp(25px,4.5vw,36px);text-align:center;margin:48px 0 8px;color:#0b3d2e;line-height:1.15}
+.lead{text-align:center;color:#4a5a52;max-width:720px;margin:0 auto 24px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #eadfc6;border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(11,61,46,.07)}
+.card h3{margin:0 0 8px;color:#0b3d2e;font-size:18px}
+.card p{margin:0;color:#4a5a52}
+.icone{font-size:26px;display:block;margin-bottom:8px}
+.antes-depois{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.mock{border-radius:16px;padding:20px;font-size:15px}
+.mock.antes{background:#eceae6;color:#6b6b66;border:1px dashed #b9b4a8}
+.mock.depois{background:#0b3d2e;color:#fff;box-shadow:0 16px 36px rgba(11,61,46,.35)}
+.mock .tag{display:inline-block;font-weight:900;font-size:12px;letter-spacing:.8px;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.mock.antes .tag{background:#cfccc2;color:#555}
+.mock.depois .tag{background:#e8b93e;color:#3a2a00}
+.mock ul{margin:0;padding-left:18px}
+.mock li{margin:6px 0}
+.nota{font-size:13.5px;color:#7a857e;text-align:center;margin-top:12px}
+.conteudo{background:#fff;border:1px solid #eadfc6;border-radius:18px;padding:26px 30px;box-shadow:0 8px 24px rgba(11,61,46,.07)}
+.conteudo ol{margin:0;padding-left:22px}
+.conteudo li{margin:9px 0;font-size:16.5px}
+.comentario .estrelas{color:#e8a812;font-size:19px;letter-spacing:2px}
+.comentario p{margin:8px 0;color:#33413a}
+.comentario .quem{font-size:13.5px;color:#7a857e;font-weight:700}
+.preco{background:linear-gradient(160deg,#0b3d2e,#116149);color:#fff;border-radius:22px;padding:38px 26px;text-align:center;box-shadow:0 22px 50px rgba(11,61,46,.35);margin-top:48px}
+.preco .valor{font-size:clamp(44px,9vw,64px);font-weight:900;line-height:1;color:#e8b93e}
+.preco .detalhe{opacity:.94;max-width:640px;margin:12px auto 0}
+.garantia{display:flex;gap:18px;align-items:center;background:#fff;border:2px solid #e8b93e;border-radius:18px;padding:24px 28px;margin-top:22px;flex-wrap:wrap}
+.garantia .escudo{font-size:52px}
+.garantia h3{margin:0 0 6px;color:#0b3d2e}
+.garantia p{margin:0;color:#4a5a52;flex:1;min-width:240px}
+.afiliado{background:#fff8ec;border:1px dashed #c9971c;border-radius:16px;padding:20px 24px;margin-top:22px;text-align:center;color:#4a4230}
+details{background:#fff;border:1px solid #eadfc6;border-radius:14px;padding:16px 20px;margin:10px 0}
+summary{font-weight:800;color:#0b3d2e;cursor:pointer;font-size:16.5px}
+details p{color:#4a5a52;margin:10px 0 2px}
+footer{text-align:center;color:#7a857e;font-size:13.5px;padding:26px 20px 40px;max-width:820px;margin:auto}
+@media(max-width:560px){.hero-imgs .capa{margin-top:-70px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="selo">Ebook premium • Guia prático</span>
+  <h1>Cardápio Digital <span class="dourado">que Vende</span></h1>
+  <p class="sub">Foto que dá fome, nome que explica, combo com conta conferida e QR Code que leva direto ao pedido — para restaurante, lanchonete, pizzaria e delivery, sem enganar o cliente.</p>
+  <div class="hero-imgs">
+    <img class="foto" src="foto-hero.jpg" alt="Mesa com hambúrguer artesanal, pizza, fritas e açaí ao lado de um celular com cardápio digital e placa de QR Code">
+    <img class="capa" src="capa.jpg" alt="Capa 3D do ebook Cardápio Digital que Vende">
+  </div>
+  <a class="botao" href="#">Quero meu cardápio vendendo — R$ 19,99</a>
+  <p class="mini">Acesso digital imediato após a confirmação do pagamento • Garantia de 7 dias</p>
+</header>
+
+<main>
+
+  <h2>Seu cardápio trava o cliente — ou ajuda ele a pedir?</h2>
+  <p class="lead">Quem abre seu cardápio no celular está com fome e com pressa. Se a foto não dá fome, o nome não explica e o preço está escondido, ele volta para a lista e pede do concorrente. Este guia arruma exatamente esses pontos, um por capítulo.</p>
+
+  <div class="antes-depois">
+    <div class="mock antes">
+      <span class="tag">Antes (ilustrativo)</span>
+      <ul>
+        <li>“Explosão da Casa” — sem foto, sem descrição</li>
+        <li>Preço: “consultar no WhatsApp”</li>
+        <li>14 categorias, item esgotado no meio</li>
+        <li>Combo sem dizer o que vem nem para quantos serve</li>
+        <li>Cliente pergunta, espera… e desiste</li>
+      </ul>
+    </div>
+    <div class="mock depois">
+      <span class="tag">Depois (ilustrativo)</span>
+      <ul>
+        <li>Foto real do burger, queijo derretendo, fundo limpo</li>
+        <li>“Burger Explosão 180g — cheddar, bacon e molho da casa. Acompanha fritas.”</li>
+        <li>Preço visível junto de cada item</li>
+        <li>Combo com economia real e margem calculada</li>
+        <li>QR Code na mesa e botão direto para o WhatsApp</li>
+      </ul>
+    </div>
+  </div>
+  <p class="nota">Antes/depois ilustrativo, criado para mostrar o tipo de arrumação ensinada no ebook. Não é o cardápio de uma loja real.</p>
+
+  <h2>O que você vai aprender</h2>
+  <p class="lead">13 capítulos diretos, com exemplos calculados e modelos prontos para copiar e adaptar à sua loja.</p>
+  <div class="grid">
+    <div class="card"><span class="icone">📸</span><h3>Foto que dá fome</h3><p>Luz, ângulo, fundo e montagem para fotografar seu prato real com o celular que você já tem — sem foto de internet.</p></div>
+    <div class="card"><span class="icone">✍️</span><h3>Nome e descrição</h3><p>A fórmula de 2 linhas que responde o que vem, o tamanho e para quantos serve. Com antes/depois de verdade.</p></div>
+    <div class="card"><span class="icone">🧭</span><h3>Ordem e categorias enxutas</h3><p>Protagonistas no topo, 5 a 8 categorias claras e item esgotado fora da frente. Menos rolagem, decisão mais rápida.</p></div>
+    <div class="card"><span class="icone">🍔</span><h3>Combos com conta conferida</h3><p>Dois exemplos completos (burger e pizza) com economia do cliente e margem da loja calculadas passo a passo.</p></div>
+    <div class="card"><span class="icone">⚓</span><h3>Preço âncora sem enganar</h3><p>Como usar item premium e tamanhos para ajudar a decidir — e por que “de/por” inventado é problema.</p></div>
+    <div class="card"><span class="icone">➕</span><h3>Adicionais que completam</h3><p>Queijo extra, bacon, molho: preço claro, porção padrão e margem conhecida, com tabela de exemplo.</p></div>
+    <div class="card"><span class="icone">🔳</span><h3>QR Code mesa, balcão e Instagram</h3><p>Onde colocar, tamanho legível, texto junto do código e o teste como cliente antes de imprimir.</p></div>
+    <div class="card"><span class="icone">💬</span><h3>WhatsApp organizado</h3><p>Link com mensagem pré-preenchida para o pedido chegar completo, sem o vai-e-vem do “oi, tem cardápio?”.</p></div>
+    <div class="card"><span class="icone">🔄</span><h3>Atualização de preço</h3><p>Exemplo calculado de reajuste quando o custo sobe e a rotina mensal de 30 minutos para nunca ter preço divergente.</p></div>
+  </div>
+
+  <h2>Conteúdo completo</h2>
+  <div class="conteudo">
+    <ol>
+      <li>O cliente decide em segundos — diagnóstico de 10 minutos</li>
+      <li>Foto que dá fome (com o celular que você já tem)</li>
+      <li>Nome e descrição que explicam</li>
+      <li>Ordem dos itens e categorias enxutas</li>
+      <li>Combos que fazem sentido</li>
+      <li>Exemplos calculados: combo e margem (conta conferida)</li>
+      <li>Preço âncora sem enganar</li>
+      <li>Adicionais que completam o pedido</li>
+      <li>QR Code: mesa, balcão e Instagram</li>
+      <li>Link de WhatsApp para o pedido chegar organizado</li>
+      <li>Atualização de preço sem confusão</li>
+      <li>12 erros que travam o pedido (corrija nesta ordem)</li>
+      <li>Checklist de 7 dias + modelos prontos para copiar</li>
+    </ol>
+  </div>
+
+  <h2>Comentários de leitores</h2>
+  <p class="lead">Exemplos ilustrativos do tipo de retorno que este conteúdo busca gerar.</p>
+  <div class="grid">
+    <div class="card comentario">
+      <div class="estrelas">★★★★★</div>
+      <p>“Refiz as fotos dos 5 itens principais numa tarde, seguindo o roteiro de luz e ângulo. O cardápio ficou com outra cara.”</p>
+      <span class="quem">Comentário ilustrativo</span>
+    </div>
+    <div class="card comentario">
+      <div class="estrelas">★★★★★</div>
+      <p>“A conta do combo abriu meu olho: eu dava desconto sem saber a margem. Recalculei os três combos com a fórmula do capítulo 6.”</p>
+      <span class="quem">Comentário ilustrativo</span>
+    </div>
+    <div class="card comentario">
+      <div class="estrelas">★★★★★</div>
+      <p>“O checklist de 7 dias é o melhor: uma tarefa por dia, sem parar a loja. QR Code na mesa e WhatsApp organizado na mesma semana.”</p>
+      <span class="quem">Comentário ilustrativo</span>
+    </div>
+  </div>
+  <p class="nota">Comentários ilustrativos, sem cliente real identificado — criados para exemplificar a experiência de leitura, não são depoimentos de compradores.</p>
+
+  <section class="preco">
+    <p style="margin:0;font-weight:900;letter-spacing:.6px;text-transform:uppercase;font-size:13px">Ebook completo • 15 páginas • PDF premium</p>
+    <div class="valor">R$ 19,99</div>
+    <p class="detalhe">Pagamento único. Você recebe o PDF com os 13 capítulos, exemplos calculados, checklist de 7 dias e modelos prontos de descrição, combo, placa de QR Code e mensagem de WhatsApp.</p>
+    <a class="botao" href="#">Quero o ebook agora</a>
+    <p class="mini">Botão de compra ilustrativo nesta página de demonstração.</p>
+  </section>
+
+  <div class="garantia">
+    <span class="escudo">🛡️</span>
+    <div>
+      <h3>Garantia de 7 dias</h3>
+      <p>Você tem 7 dias para ler o ebook e aplicar o checklist. Se não fizer sentido para a sua loja, peça o reembolso dentro do prazo, conforme as regras da plataforma de venda.</p>
+    </div>
+  </div>
+
+  <div class="afiliado">
+    <strong>Para afiliados:</strong> comissão de <strong>50%</strong> sobre o preço de R$ 19,99
+    (cerca de R$ 10,00 por venda, antes das taxas da plataforma). Divulgue com a página da plataforma onde você é afiliado.
+  </div>
+
+  <h2>Perguntas frequentes</h2>
+  <details>
+    <summary>Serve para o meu tipo de loja?</summary>
+    <p>Sim: restaurante, lanchonete, hamburgueria, pizzaria, açaí, marmita e delivery em geral. Os exemplos usam burger, pizza e açaí, mas o método (foto, descrição, ordem, combo, QR Code e WhatsApp) vale para qualquer cardápio digital.</p>
+  </details>
+  <details>
+    <summary>Preciso de câmera profissional ou de um sistema novo?</summary>
+    <p>Não. O capítulo de foto usa o celular que você já tem, e todo o guia foi feito para arrumar o cardápio que você já usa — seja ele de aplicativo, site ou catálogo do WhatsApp.</p>
+  </details>
+  <details>
+    <summary>Os exemplos de conta servem para a minha loja?</summary>
+    <p>Os custos dos exemplos são fictícios, para você copiar o método. Você troca cada custo pelo seu custo real e refaz a mesma conta — a fórmula está explicada passo a passo, com os números conferidos.</p>
+  </details>
+  <details>
+    <summary>Em quanto tempo aplico?</summary>
+    <p>O checklist organiza tudo em 7 dias, com uma tarefa de 30 a 60 minutos por dia, sem parar a operação. Você também pode aplicar só os capítulos que faltam na sua loja.</p>
+  </details>
+  <details>
+    <summary>Como recebo o ebook?</summary>
+    <p>É um produto digital em PDF. Após a confirmação do pagamento na plataforma de venda, você recebe o acesso para baixar e ler no celular ou no computador.</p>
+  </details>
+  <details>
+    <summary>E se eu não gostar?</summary>
+    <p>Você tem garantia de 7 dias: dentro do prazo, pode pedir o reembolso conforme as regras da plataforma onde comprou.</p>
+  </details>
+
+  <div style="text-align:center">
+    <a class="botao" href="#">Garantir meu exemplar — R$ 19,99</a>
+    <p class="nota">Garantia de 7 dias • Afiliados ganham 50% de comissão</p>
+  </div>
+
+</main>
+
+<footer>
+  <p><strong>Cardápio Digital que Vende</strong> — ebook educativo de Wilton Marcelino de Morais.</p>
+  <p>Este material ensina organização de cardápio digital. Exemplos de custo, preço e margem são fictícios e ilustrativos. Nenhum resultado de vendas ou de renda é prometido ou garantido: o desempenho da loja depende de produto, preço, atendimento, entrega e divulgação.</p>
+</footer>
+
+</body>
+</html>
