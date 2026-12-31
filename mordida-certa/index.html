@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mordida Certa — Demo de Pedidos para Lanchonetes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#fff7ed;color:#1f2937}
+a{color:inherit}button{cursor:pointer;border:0;font:inherit}
+.top{background:#111827;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:24px}.logo span{color:#f97316}.badge{background:#fef3c7;color:#92400e;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:#1f2937;color:#fff;padding:10px 14px;border-radius:999px;font-weight:700}.nav button.on{background:#f97316}
+.hero{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;padding:54px 22px}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0;max-width:700px;line-height:1}.hero p{font-size:18px;max-width:620px}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.cats button{padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #fed7aa;font-weight:700}.cats button.on{background:#111827;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08)}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:15px}
+.price{color:#ea580c;font-size:22px;font-weight:900}.add{background:#f97316;color:#fff;width:100%;padding:12px;border-radius:12px;font-weight:900}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}.kpi{background:#fff;padding:18px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.06)}.kpi b{font-size:28px;display:block}
+.order{background:#fff;border-left:6px solid #f97316;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.status{display:inline-block;padding:5px 10px;border-radius:999px;background:#ffedd5;color:#9a3412;font-weight:800;font-size:12px}
+.act{background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-weight:800;margin:6px 6px 0 0}.act.green{background:#16a34a}.act.orange{background:#f97316}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}th,td{padding:12px;text-align:left;border-bottom:1px solid #f3f4f6}
+.bar{height:14px;background:#fed7aa;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#f97316}
+#cartBtn{position:fixed;right:18px;bottom:18px;background:#16a34a;color:#fff;padding:16px 20px;border-radius:999px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}
+.box{background:#fff;max-width:620px;width:100%;max-height:92vh;overflow:auto;border-radius:22px;padding:22px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:11px;margin:6px 0 12px;font:inherit}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.qty button{width:32px;height:32px;border-radius:50%;background:#ffedd5;font-weight:900}
+.qr{width:190px;height:190px;margin:14px auto;background:repeating-conic-gradient(#111 0 10%,#fff 10% 20%);border:14px solid #fff;outline:2px solid #111;display:grid;place-items:center}.qr span{background:#fff;padding:8px;font-weight:900}
+.wa{background:#dcf8c6;padding:14px;border-radius:14px;white-space:pre-wrap;font-family:monospace;font-size:13px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;padding:13px 18px;border-radius:999px;display:none;z-index:60;font-weight:800}
+@media(max-width:640px){.hero{padding:38px 18px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<header class="top"><div class="logo">🍔 Mordida<span>Certa</span> <span class="badge">DEMONSTRAÇÃO</span></div>
+<nav class="nav">
+<button class="on" onclick="show('menu',this)">Cardápio</button><button onclick="show('kitchen',this)">Cozinha <span id="kCount"></span></button>
+<button onclick="show('delivery',this)">Entregas</button><button onclick="show('riders',this)">Motoboys</button><button onclick="show('plan',this)">Plano & Cobrança</button><button onclick="show('finance',this)">Pedidos & Financeiro</button>
+<a href="pagina-de-vendas.html" style="align-self:center;font-weight:800">Página de vendas →</a></nav></header>
+
+<section class="hero"><h1>Seu cliente pede. A cozinha vê. O motoboy entrega.</h1>
+<p>Cardápio digital da <b>Lanchonete Sabor da Esquina</b> (loja fictícia). Monte o pedido e teste o fluxo completo. WhatsApp e Pix aqui são <b>simulados</b>.</p>
+<p>⭐ 4,9 ilustrativo &nbsp;•&nbsp; Entrega estimada 30–45 min &nbsp;•&nbsp; Aberto até 23h</p></section>
+
+<main class="wrap">
+<section id="menu" class="view on"><h2>Cardápio digital</h2>
+<div class="cats" id="cats"></div><div class="grid" id="products"></div></section>
+
+<section id="kitchen" class="view"><h2>👨‍🍳 Fila da cozinha</h2><p>Avance o status e veja entregas e financeiro atualizarem juntos.</p><div id="ordersKitchen"></div></section>
+
+<section id="delivery" class="view"><h2>🛵 Entrega / motoboy</h2><div id="ordersDelivery"></div></section>
+
+<section id="riders" class="view"><h2>🛵 Cadastro de motoboys</h2>
+<p>Cadastre o motoboy e envie o <b>link da tela dele</b> — sem instalar aplicativo e sem Play Store. Ele abre no celular, vê pedido e endereço, abre a rota e confirma <b>Peguei</b> e <b>Entreguei</b>.</p>
+<div class="card" style="padding:18px;margin-bottom:16px"><h3>Novo motoboy</h3>
+<label>Nome<input id="rName" placeholder="Ex.: Rafael Souza"></label>
+<label>WhatsApp<input id="rPhone" placeholder="(11) 99999-9999"></label>
+<label>Placa da moto<input id="rPlate" placeholder="ABC1D23"></label>
+<button class="act green" onclick="addRider()">Cadastrar motoboy</button>
+<p><small>WhatsApp aqui é só cadastro na demo; nenhuma mensagem é enviada.</small></p></div>
+<div id="riderList"></div></section>
+
+<section id="plan" class="view"><h2>💳 Plano por tamanho — como cobra</h2>
+<p>O sistema mede sozinho: <b>pedidos no mês + motoboys cadastrados + lojas</b>. A lanchonete não precisa declarar se é pequena ou grande — o contador mostra. Cobrança: <b>assinatura mensal</b> no Pix recorrente ou cartão, renovando todo mês; passou do limite, o sistema avisa e sugere upgrade antes de travar pedido.</p>
+<div class="card" style="padding:18px;margin-bottom:16px">
+<label>Plano atual da loja (demo)<select id="planSel" onchange="setPlan(this.value)">
+<option value="pequena">Pequena — R$ 49,90/mês</option><option value="media">Média — R$ 89,90/mês</option><option value="grande">Grande — R$ 149,90/mês</option></select></label>
+<div id="planBox"></div>
+<button class="act orange" onclick="simulateOrders()">Simular +50 pedidos no mês</button>
+<button class="act" onclick="resetMonth()">Zerar contador do mês (demo)</button>
+</div>
+<div class="grid">
+<div class="card" style="padding:18px"><h3>Pequena</h3><p class="price">R$ 49,90<small>/mês</small></p><p>Até <b>300 pedidos/mês</b><br>1 loja • até 2 motoboys<br>Cardápio + WhatsApp + cozinha</p></div>
+<div class="card" style="padding:18px"><h3>Média ⭐</h3><p class="price">R$ 89,90<small>/mês</small></p><p>Até <b>1.000 pedidos/mês</b><br>1 loja • até 5 motoboys<br>Tudo da Pequena + tela do motoboy + financeiro</p></div>
+<div class="card" style="padding:18px"><h3>Grande</h3><p class="price">R$ 149,90<small>/mês</small></p><p>Acima de <b>1.000 pedidos/mês</b><br>Mais motoboys e/ou mais lojas<br>Tudo da Média + relatórios e suporte prioritário</p></div>
+</div></section>
+
+<section id="finance" class="view"><h2>📊 Pedidos do dia & financeiro simples</h2>
+<div class="kpis" id="kpis"></div>
+<div class="card" style="padding:18px;margin-bottom:18px"><h3>Vendas por horário (demo)</h3><div id="chart"></div></div>
+<table><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Status</th><th>Total</th></tr></thead><tbody id="tbody"></tbody></table>
+</section>
+</main>
+
+<button id="cartBtn" onclick="openCart()">🛒 Carrinho • <span id="cartTotal">R$ 0,00</span></button>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const PRODUCTS=[
+{id:1,cat:'Lanches',name:'Smash da Casa',desc:'Dois smash 90g, queijo, alface, tomate e molho secreto.',price:24.9,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'},
+{id:2,cat:'Lanches',name:'X-Bacon Crocante',desc:'Burger 160g, bacon, cheddar cremoso e cebola caramelizada.',price:32.9,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80'},
+{id:3,cat:'Lanches',name:'Frango Crocante',desc:'Peito empanado, maionese de ervas e picles.',price:26.9,img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80'},
+{id:4,cat:'Combos',name:'Combo Família',desc:'4 lanches, fritas grande e refrigerante 2L.',price:89.9,img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80'},
+{id:5,cat:'Porções',name:'Fritas com Cheddar',desc:'Batata crocante, cheddar e bacon em cubos.',price:21.9,img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80'},
+{id:6,cat:'Bebidas',name:'Milk-shake Morango',desc:'400ml, feito com sorvete e calda de morango.',price:17.9,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'},
+{id:7,cat:'Bebidas',name:'Suco Natural Laranja',desc:'500ml, espremido na hora.',price:11.9,img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80'},
+{id:8,cat:'Sobremesas',name:'Brownie com Sorvete',desc:'Brownie quente, sorvete de creme e chocolate.',price:18.9,img:'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=800&q=80'}];
+let cart={}, cat='Todos', seq=1048;
+let orders=[
+{id:1045,customer:'Mariana (exemplo)',items:'1x Smash da Casa, 1x Fritas',total:46.8,pay:'Pix simulado',status:'Preparando',address:'Rua das Flores, 123',rider:'Não atribuído',time:'19:12'},
+{id:1046,customer:'Carlos (exemplo)',items:'1x Combo Família',total:89.9,pay:'Cartão na entrega',status:'Pronto',address:'Av. Central, 850',rider:'Rafael (exemplo)',time:'19:20'},
+{id:1047,customer:'Ana (exemplo)',items:'2x Frango Crocante, 2x Suco',total:77.6,pay:'Pix simulado',status:'Saiu para entrega',address:'Rua do Parque, 45',rider:'Rafael (exemplo)',time:'19:28'},
+{id:1044,customer:'João (exemplo)',items:'1x X-Bacon, 1x Milk-shake',total:50.8,pay:'Dinheiro',status:'Entregue',address:'Retirada no balcão',rider:'—',time:'18:55'}];
+let riders=[{name:'Rafael (exemplo)',phone:'(11) 90000-0001',plate:'ABC1D23',active:true},{name:'Lucas (exemplo)',phone:'(11) 90000-0002',plate:'XYZ9A87',active:true}];
+let plan='pequena', monthOrders=278, storeCount=1;
+const PLANS={pequena:{name:'Pequena',price:49.90,limit:300,riders:2,stores:1},media:{name:'Média',price:89.90,limit:1000,riders:5,stores:1},grande:{name:'Grande',price:149.90,limit:Infinity,riders:Infinity,stores:Infinity}};
+function save(){try{localStorage.setItem('mordida-certa-demo',JSON.stringify({orders,riders,plan,monthOrders,storeCount,seq}))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem('mordida-certa-demo'));if(d){orders=d.orders||orders;riders=d.riders||riders;plan=d.plan||plan;monthOrders=d.monthOrders??monthOrders;storeCount=d.storeCount||1;seq=d.seq||seq}}catch(e){}}
+load();
+const NEXT={'Novo':'Preparando','Preparando':'Pronto','Pronto':'Saiu para entrega','Saiu para entrega':'Entregue'};
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render()}
+function renderCats(){let cats=['Todos',...new Set(PRODUCTS.map(p=>p.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}
+function renderProducts(){document.getElementById('products').innerHTML=PRODUCTS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>`
+<article class="card"><img src="${p.img}" alt="${p.name}"><div><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${money(p.price)}</p>
+<button class="add" onclick="add(${p.id})">Adicionar +</button></div></article>`).join('')}
+function cartItems(){return Object.entries(cart).map(([id,q])=>({...PRODUCTS.find(p=>p.id==id),q}))}
+function subtotal(){return cartItems().reduce((s,p)=>s+p.price*p.q,0)}
+function add(id){cart[id]=(cart[id]||0)+1;render();toast('Item adicionado ao carrinho ✅')}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render();openCart()}
+function openCart(){let items=cartItems();let fee=items.length?6:0;
+document.getElementById('modalBox').innerHTML=`<h2>🛒 Seu pedido</h2>
+${items.length?items.map(p=>`<div class="row"><span><b>${p.name}</b><br>${money(p.price)}</span><span class="qty"><button onclick="qty(${p.id},-1)">−</button> ${p.q} <button onclick="qty(${p.id},1)">+</button></span><b>${money(p.price*p.q)}</b></div>`).join(''):'<p>Carrinho vazio. Volte ao cardápio e adicione um lanche.</p>'}
+<label>Seu nome<input id="cname" value="Cliente teste"></label>
+<label>Entrega<select id="ctype"><option>Entrega</option><option>Retirada no balcão</option></select></label>
+<label>Endereço<input id="caddr" value="Rua Exemplo, 100 — Centro"></label>
+<label>Observação<textarea id="cobs" placeholder="Ex.: sem cebola, ponto da carne..."></textarea></label>
+<label>Pagamento<select id="cpay"><option>Pix simulado</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+<div class="row"><span>Subtotal</span><b>${money(subtotal())}</b></div><div class="row"><span>Taxa de entrega (demo)</span><b>${money(fee)}</b></div>
+<div class="row"><span>Total</span><b style="font-size:22px">${money(subtotal()+fee)}</b></div>
+<button class="add" ${items.length?'':'disabled'} onclick="checkout()">Enviar pedido — WhatsApp simulado</button>
+<button class="act" onclick="closeModal()">Continuar comprando</button>`;
+document.getElementById('modal').classList.add('on')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+function checkout(){let items=cartItems(),fee=6,total=subtotal()+fee;
+let name=document.getElementById('cname').value||'Cliente',addr=document.getElementById('caddr').value,pay=document.getElementById('cpay').value,obs=document.getElementById('cobs').value,type=document.getElementById('ctype').value;
+let msg=`Olá, Lanchonete Sabor da Esquina! Quero pedir:\n${items.map(p=>`${p.q}x ${p.name} — ${money(p.price*p.q)}`).join('\n')}\nEntrega: ${money(fee)}\nTotal: ${money(total)}\nNome: ${name}\n${type}: ${addr}\nPagamento: ${pay}${obs?'\nObs.: '+obs:''}`;
+let pix=pay.includes('Pix')?`<h3>Pix simulado</h3><div class="qr"><span>QR DEMO</span></div><p style="text-align:center">Código copia e cola fictício:<br><code>00020126DEMO-MORDIDA-CERTA-${seq}</code></p><button class="act green" onclick="toast('Pagamento Pix simulado confirmado ✅')">Simular “já paguei”</button>`:'';
+document.getElementById('modalBox').innerHTML=`<h2>💬 Pedido pelo WhatsApp <small>(simulado)</small></h2>
+<p>Na versão real, esta mensagem abriria no WhatsApp da loja. Aqui nada é enviado.</p><div class="wa">${msg}</div>${pix}
+<p><button class="act green" onclick='confirmOrder(${JSON.stringify(name)},${JSON.stringify(items.map(p=>p.q+"x "+p.name).join(", "))},${total},${JSON.stringify(pay)},${JSON.stringify(type==="Entrega"?addr:"Retirada no balcão")})'>Confirmar e mandar para a cozinha</button>
+<button class="act" onclick="openCart()">Voltar</button></p>`}
+function confirmOrder(customer,items,total,pay,address){monthOrders++;orders.unshift({id:seq++,customer,items,total,pay,status:'Novo',address,rider:'Não atribuído',time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});cart={};closeModal();render();toast('Pedido recebido pela cozinha! 👨‍🍳');document.querySelectorAll('.nav button')[1].click()}
+function advance(id){let o=orders.find(x=>x.id===id);if(NEXT[o.status])o.status=NEXT[o.status];if(o.status==='Saiu para entrega'&&o.rider==='Não atribuído')o.rider=(riders.find(r=>r.active)||{}).name||'Não atribuído';save();render();toast('Pedido #'+id+': '+o.status)}
+function assign(id){let o=orders.find(x=>x.id===id);let act=riders.filter(r=>r.active);let i=act.findIndex(r=>r.name===o.rider);o.rider=act[(i+1)%act.length].name;save();render();toast('Motoboy atribuído: '+o.rider)}
+function orderCard(o,delivery=false){return `<div class="order"><div class="row"><b>#${o.id} • ${o.customer}</b><span class="status">${o.status}</span></div>
+<p>${o.items}<br>🕒 ${o.time} • ${o.pay} • <b>${money(o.total)}</b><br>📍 ${o.address}<br>🛵 Motoboy: ${o.rider}</p>
+${NEXT[o.status]?`<button class="act orange" onclick="advance(${o.id})">${o.status==='Novo'?'Começar preparo':o.status==='Preparando'?'Marcar pronto':o.status==='Pronto'?'Saiu para entrega':'Confirmar entrega'} →</button>`:''}
+${o.status==='Pronto'?`<div style="margin-top:10px"><label>Chamar motoboy<select id="call-${o.id}">${riders.filter(r=>r.active).map(r=>`<option ${o.rider===r.name?'selected':''}>${r.name}</option>`).join('')}</select></label><button class="act green" onclick="callRider(${o.id})">🛵 Chamar motoboy</button></div>`:''}
+${o.rider&&o.rider!=='Não atribuído'&&o.rider!=='—'?`<a class="act" style="display:inline-block;text-decoration:none" target="_blank" href="motoboy.html?motoboy=${encodeURIComponent(o.rider)}">Abrir tela do motoboy ↗</a>`:''}
+${delivery?`<button class="act" onclick="assign(${o.id})">Trocar motoboy</button>`:''}</div>`}
+function addRider(){let n=document.getElementById('rName').value.trim();if(!n)return toast('Digite o nome do motoboy');riders.push({name:n,phone:document.getElementById('rPhone').value,plate:document.getElementById('rPlate').value,active:true});save();render();toast('Motoboy cadastrado: '+n)}
+function toggleRider(i){riders[i].active=!riders[i].active;save();render()}
+function riderLink(name){return location.href.replace(/index\.html.*$/,'').replace(/\?.*$/,'')+'motoboy.html?motoboy='+encodeURIComponent(name)}
+function copyLink(name){navigator.clipboard&&navigator.clipboard.writeText(riderLink(name));toast('Link do motoboy copiado 🔗')}
+function callRider(id){let o=orders.find(x=>x.id===id);o.rider=document.getElementById('call-'+id).value;o.status='Saiu para entrega';save();render();toast('🛵 '+o.rider+' chamado para o pedido #'+id+' (WhatsApp simulado)')}
+function setPlan(v){plan=v;save();render()}
+function simulateOrders(){monthOrders+=50;save();render();toast('Contador: '+monthOrders+' pedidos no mês')}
+function resetMonth(){monthOrders=0;save();render()}
+function planNeeded(){if(monthOrders>1000||riders.filter(r=>r.active).length>5||storeCount>1)return 'grande';if(monthOrders>300||riders.filter(r=>r.active).length>2)return 'media';return 'pequena'}
+function renderRiders(){document.getElementById('riderList').innerHTML=riders.map((r,i)=>`<div class="order"><div class="row"><b>🛵 ${r.name}</b><span class="status">${r.active?'Ativo':'Inativo'}</span></div><p>WhatsApp: ${r.phone||'—'} • Placa: ${r.plate||'—'}<br><small>Link dele: ${riderLink(r.name)}</small></p><button class="act" onclick="copyLink('${r.name.replace(/'/g,"\\'")}')">Copiar link</button><a class="act green" style="display:inline-block;text-decoration:none" target="_blank" href="motoboy.html?motoboy=${encodeURIComponent(r.name)}">Abrir tela dele ↗</a><button class="act" onclick="toggleRider(${i})">${r.active?'Desativar':'Ativar'}</button></div>`).join('')}
+function renderPlan(){let p=PLANS[plan],need=planNeeded(),pct=p.limit===Infinity?Math.min(100,monthOrders/15):Math.min(100,monthOrders/p.limit*100),over=need!==plan;
+document.getElementById('planSel').value=plan;
+document.getElementById('planBox').innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos no mês</span><b>${monthOrders}</b><small>limite ${p.limit===Infinity?'sem limite':p.limit}</small></div><div class="kpi"><span>Motoboys ativos</span><b>${riders.filter(r=>r.active).length}</b><small>limite ${p.riders===Infinity?'sem limite':p.riders}</small></div><div class="kpi"><span>Lojas</span><b>${storeCount}</b></div><div class="kpi"><span>Assinatura</span><b>${money(p.price)}</b><small>por mês</small></div></div>
+<div class="bar"><i style="width:${pct}%"></i></div><p>${Math.round(pct)}% do limite de pedidos do plano ${p.name}.</p>
+${over?`<div style="background:#fef2f2;border:2px solid #ef4444;padding:16px;border-radius:14px"><b>⚠️ Passou do tamanho do plano ${p.name}.</b><br>Pelos pedidos/motoboys/lojas, esta lanchonete já é <b>${PLANS[need].name}</b>. Faça upgrade para <b>${money(PLANS[need].price)}/mês</b> para continuar sem travar.<br><button class="act orange" onclick="setPlan('${need}')">Fazer upgrade agora (demo)</button></div>`:`<div style="background:#f0fdf4;padding:14px;border-radius:14px">✅ Dentro do plano ${p.name}. Próxima cobrança da assinatura: ${money(p.price)} no vencimento mensal.</div>`}`}
+function render(){save();renderRiders();renderPlan();renderCats();renderProducts();document.getElementById('cartTotal').textContent=money(subtotal());
+let active=orders.filter(o=>o.status!=='Entregue');document.getElementById('kCount').textContent=active.length?`(${active.length})`:'';
+document.getElementById('ordersKitchen').innerHTML=active.length?active.map(o=>orderCard(o)).join(''):'<p>Nenhum pedido ativo.</p>';
+document.getElementById('ordersDelivery').innerHTML=orders.filter(o=>['Pronto','Saiu para entrega','Entregue'].includes(o.status)).map(o=>orderCard(o,true)).join('')||'<p>Nada para entregar agora.</p>';
+let total=orders.reduce((s,o)=>s+o.total,0),pix=orders.filter(o=>o.pay.includes('Pix')).reduce((s,o)=>s+o.total,0);
+document.getElementById('kpis').innerHTML=[['Pedidos hoje',orders.length],['Faturamento demo',money(total)],['Ticket médio',money(total/orders.length)],['Recebido via Pix simulado',money(pix)],['Em preparo/entrega',active.length]].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+document.getElementById('tbody').innerHTML=orders.map(o=>`<tr><td>#${o.id}</td><td>${o.customer}</td><td>${o.items}</td><td>${o.pay}</td><td><span class="status">${o.status}</span></td><td><b>${money(o.total)}</b></td></tr>`).join('');
+document.getElementById('chart').innerHTML=[['18h',35],['19h',82],['20h',64],['21h',48],['22h',25]].map(x=>`<div class="row"><span style="width:45px">${x[0]}</span><div class="bar" style="flex:1"><i style="width:${x[1]}%"></i></div><b>${x[1]}%</b></div>`).join('')}
+render();
+</script></body></html>

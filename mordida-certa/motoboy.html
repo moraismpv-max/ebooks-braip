@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mordida Certa — Tela do Motoboy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#111827;color:#fff}
+.wrap{max-width:560px;margin:auto;padding:20px}
+.logo{font-weight:900;font-size:26px}.logo span{color:#f97316}
+.badge{background:#fef3c7;color:#92400e;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.card{background:#fff;color:#1f2937;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.status{display:inline-block;padding:5px 10px;border-radius:999px;background:#ffedd5;color:#9a3412;font-weight:800;font-size:12px}
+.addr{font-size:20px;font-weight:900;line-height:1.35}
+.btn{display:block;width:100%;text-align:center;padding:16px;border-radius:14px;font-weight:900;text-decoration:none;border:0;font:inherit;cursor:pointer;margin:10px 0}
+.maps{background:#2563eb;color:#fff}.waze{background:#06b6d4;color:#fff}.peguei{background:#f97316;color:#fff}.entreguei{background:#16a34a;color:#fff}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee}
+select{width:100%;padding:13px;border-radius:12px;font:inherit;margin:8px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#f97316;color:#fff;padding:13px 18px;border-radius:999px;display:none;font-weight:900;z-index:9}
+small{color:#d1d5db}.card small{color:#6b7280}
+</style></head><body>
+<div class="wrap">
+<div class="logo">🛵 Mordida<span>Certa</span> <span class="badge">TELA DO MOTOBOY • DEMO</span></div>
+<h1 id="hello">Suas entregas</h1>
+<p>Link do motoboy — sem instalar aplicativo. Abra, veja o pedido, siga a rota e confirme.</p>
+<label>Eu sou:<select id="who" onchange="setWho(this.value)"></select></label>
+<div id="list"></div>
+<p><small>Demonstração: pedidos e endereços são exemplos. Na versão real, este link é pessoal do motoboy e atualiza em tempo real com o painel da lanchonete.</small></p>
+<p><a href="index.html" style="color:#fb923c;font-weight:900">← Voltar ao painel da lanchonete</a></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let seed={orders:[
+{id:1046,customer:'Carlos (exemplo)',items:'1x Combo Família',total:89.9,pay:'Cartão na entrega',status:'Pronto',address:'Av. Central, 850 — Centro',rider:'Rafael (exemplo)',time:'19:20'},
+{id:1047,customer:'Ana (exemplo)',items:'2x Frango Crocante, 2x Suco',total:77.6,pay:'Pix simulado — já pago',status:'Saiu para entrega',address:'Rua do Parque, 45 — Jardim',rider:'Rafael (exemplo)',time:'19:28'}],
+riders:[{name:'Rafael (exemplo)',active:true},{name:'Lucas (exemplo)',active:true}]};
+let data;try{data=JSON.parse(localStorage.getItem('mordida-certa-demo'))||seed}catch(e){data=seed}
+if(!data.orders)data=seed;
+let who=new URLSearchParams(location.search).get('motoboy')||(data.riders[0]&&data.riders[0].name)||'';
+function save(){try{localStorage.setItem('mordida-certa-demo',JSON.stringify(data))}catch(e){}}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function setWho(v){who=v;history.replaceState(null,'','?motoboy='+encodeURIComponent(v));render()}
+function act(id,action){let o=data.orders.find(x=>x.id===id);if(action==='peguei'){o.status='Saiu para entrega';o.picked=true;toast('✅ Peguei! Boa entrega, '+who)}else{o.status='Entregue';toast('🎉 Entregue! Pedido #'+id+' concluído')}save();render()}
+function render(){
+document.getElementById('hello').textContent='Olá, '+who.split(' ')[0]+'! Suas entregas:';
+document.getElementById('who').innerHTML=data.riders.map(r=>`<option ${r.name===who?'selected':''}>${r.name}</option>`).join('');
+let mine=data.orders.filter(o=>o.rider===who&&['Pronto','Saiu para entrega'].includes(o.status));
+document.getElementById('list').innerHTML=mine.length?mine.map(o=>`
+<div class="card"><div class="row"><b>Pedido #${o.id} • ${o.time||''}</b><span class="status">${o.status}</span></div>
+<p>👤 <b>${o.customer}</b><br>🍔 ${o.items}</p>
+<p class="addr">📍 ${o.address}</p>
+<div class="row"><span>Pagamento</span><b>${o.pay}</b></div>
+<div class="row"><span>Total do pedido</span><b>${money(o.total)}</b></div>
+<a class="btn maps" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.address)}">🧭 Abrir rota no Google Maps</a>
+<a class="btn waze" target="_blank" href="https://waze.com/ul?q=${encodeURIComponent(o.address)}&navigate=yes">🚗 Abrir rota no Waze</a>
+${o.status==='Pronto'?`<button class="btn peguei" onclick="act(${o.id},'peguei')">✅ Peguei o pedido</button>`:`<button class="btn entreguei" onclick="act(${o.id},'entreguei')">🎉 Entreguei</button>`}
+</div>`).join(''):'<div class="card"><h3>Nenhuma entrega agora 😴</h3><p>Quando a lanchonete chamar você no painel, o pedido aparece aqui com endereço e rota.</p></div>';
+}
+render();
+</script></body></html>
