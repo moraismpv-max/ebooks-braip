@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar — Studio Bella | AgendaBela</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#fff7fa;color:#2b1220}header{background:linear-gradient(135deg,#d6336c,#7b2d8b);color:#fff;padding:28px 18px;text-align:center}header img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:4px solid #fff}main{max-width:680px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 20px #0001}.svc{display:flex;justify-content:space-between;gap:10px;border:2px solid #f3d7e3;border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;background:#fff;width:100%;text-align:left;font-size:16px}.svc.sel{border-color:#d6336c;background:#fff0f5}.price{color:#d6336c;font-weight:800;white-space:nowrap}.days,.times{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid #f3d7e3;background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-size:15px}.chip.sel{background:#d6336c;color:#fff;border-color:#d6336c}.chip:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}input{width:100%;padding:14px;border:2px solid #f3d7e3;border-radius:12px;margin:6px 0 12px;font-size:16px}.btn{width:100%;background:#22a55b;color:#fff;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45}.muted{color:#7a5a6a}.pix{background:#eefaf2;border:2px dashed #22a55b;border-radius:14px;padding:14px;word-break:break-all}.ok{display:none;text-align:center}.ok .big{font-size:54px}.note{font-size:13px;color:#7a5a6a;text-align:center}</style></head>
+<body>
+<header><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=300&auto=format&fit=crop" alt="Studio Bella (foto ilustrativa)"><h1 id="shopName">Studio Bella</h1><p>Escolha o serviço, veja os horários livres e agende em menos de 1 minuto 💖</p></header>
+<main>
+<div id="flow">
+<section class="card"><h2>1. Escolha o serviço</h2><div id="services"></div></section>
+<section class="card"><h2>2. Escolha o dia</h2><div class="days" id="days"></div>
+<h2 style="margin-top:20px">3. Horários disponíveis</h2><p class="muted" id="slotHint">Horários ocupados aparecem riscados.</p><div class="times" id="times"></div></section>
+<section class="card"><h2>4. Seus dados</h2>
+<label>Seu nome</label><input id="name" placeholder="Ex.: Maria Silva">
+<label>Seu WhatsApp</label><input id="phone" placeholder="(11) 99999-9999" inputmode="tel">
+<div id="summary" class="muted">Escolha serviço, dia e horário para ver o resumo.</div>
+<button class="btn" id="confirm" disabled onclick="book()">Confirmar agendamento</button>
+<p class="note">Demonstração: o agendamento fica salvo neste navegador e aparece no painel da profissional. Lembrete por WhatsApp é simulado nesta demo.</p></section>
+</div>
+<section class="card ok" id="done"><div class="big">✅</div><h2>Agendamento confirmado!</h2><p id="doneText"></p>
+<div class="pix"><b>Quer adiantar pelo Pix da profissional?</b><br><span id="pixKey"></span><br><button class="chip" onclick="copyPix()">Copiar chave Pix</button><p class="muted">Pix direto para a profissional, sem gateway e sem taxa do sistema. Envie o comprovante no WhatsApp dela.</p></div>
+<p class="muted">📲 Lembrete simples: na versão real você recebe confirmação e lembrete no WhatsApp. Nesta demo, é simulação.</p>
+<button class="btn" onclick="location.reload()">Agendar outro horário</button></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const services=[{name:'Manicure',price:35,dur:45,cat:'Unhas'},{name:'Pedicure',price:40,dur:45,cat:'Unhas'},{name:'Unha em gel',price:120,dur:90,cat:'Unhas'},{name:'Esmaltação em gel',price:60,dur:45,cat:'Unhas'},{name:'Corte feminino',price:70,dur:60,cat:'Cabelo'},{name:'Escova',price:60,dur:45,cat:'Cabelo'},{name:'Progressiva',price:180,dur:120,cat:'Cabelo'},{name:'Design de sobrancelha',price:35,dur:30,cat:'Estética'},{name:'Limpeza de pele',price:120,dur:60,cat:'Estética'}];
+const slots=['09:00','09:45','10:30','11:15','13:00','13:45','14:30','15:15','16:00','16:45','17:30','18:15'];
+let sel={service:null,date:null,time:null};
+function config(){try{return JSON.parse(localStorage.getItem('agendabela_config'))||{}}catch(e){return{}}}
+function bookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
+const cfg=config(); if(cfg.shop)$('shopName').textContent=cfg.shop;
+function seeded(date){ // horários ocupados de exemplo, fixos por dia
+ let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))%997; return slots.filter((s,i)=>(h+i*7)%4===0);}
+function taken(date){return [...seeded(date),...bookings().filter(b=>b.date===date).map(b=>b.time)]}
+function fmtDate(d){return d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}
+function renderServices(){$('services').innerHTML=services.map((s,i)=>`<button class="svc ${sel.service===i?'sel':''}" onclick="pickService(${i})"><span><b>${s.name}</b><br><small class="muted">${s.cat} • ${s.dur} min</small></span><span class="price">R$ ${s.price}</span></button>`).join('')}
+function renderDays(){const out=[];const today=new Date();let added=0,d=new Date(today);
+ while(added<7){if(d.getDay()!==0){const iso=d.toISOString().slice(0,10);out.push(`<button class="chip ${sel.date===iso?'sel':''}" onclick="pickDay('${iso}')">${added===0?'Hoje':fmtDate(d)}</button>`);added++}d.setDate(d.getDate()+1)}
+ $('days').innerHTML=out.join('')}
+function renderTimes(){if(!sel.date){$('times').innerHTML='<span class="muted">Escolha um dia primeiro.</span>';return}
+ const t=taken(sel.date);const now=new Date();const isToday=sel.date===now.toISOString().slice(0,10);
+ $('times').innerHTML=slots.map(s=>{const past=isToday&&s<=now.toTimeString().slice(0,5);const busy=t.includes(s)||past;
+ return `<button class="chip ${sel.time===s?'sel':''}" ${busy?'disabled':''} onclick="pickTime('${s}')">${s}</button>`}).join('')}
+function summary(){const ok=sel.service!==null&&sel.date&&sel.time&&$('name').value.trim();
+ $('confirm').disabled=!ok;
+ if(sel.service!==null&&sel.date&&sel.time){const s=services[sel.service];
+  $('summary').innerHTML=`<b>${s.name}</b> • ${sel.date.split('-').reverse().join('/')} às ${sel.time} • <b>R$ ${s.price}</b>`}}
+function pickService(i){sel.service=i;renderServices();summary()}
+function pickDay(d){sel.date=d;sel.time=null;renderDays();renderTimes();summary()}
+function pickTime(t){sel.time=t;renderTimes();summary()}
+$('name').addEventListener('input',summary);
+function book(){const s=services[sel.service];const b={client:$('name').value.trim(),phone:$('phone').value.trim(),service:s.name,price:s.price,date:sel.date,time:sel.time,pro:cfg.pro||'Camila',status:'confirmado',origin:'link público'};
+ const all=bookings();all.push(b);localStorage.setItem('agendabela_bookings',JSON.stringify(all));
+ $('flow').style.display='none';$('done').style.display='block';
+ $('doneText').innerHTML=`<b>${b.client}</b>, seu horário de <b>${b.service}</b> ficou para <b>${b.date.split('-').reverse().join('/')} às ${b.time}</b> — R$ ${b.price}.`;
+ $('pixKey').textContent=cfg.pix||'chave-pix-da-profissional@exemplo.com (ela cadastra a dela no painel)';}
+function copyPix(){navigator.clipboard&&navigator.clipboard.writeText($('pixKey').textContent)}
+renderServices();renderDays();renderTimes();
+</script></body></html>

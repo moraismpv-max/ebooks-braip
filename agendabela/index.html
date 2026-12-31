@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgendaBela — Demo clicável para salão e estética</title>
+<meta name="description" content="Demonstração clicável: agenda, WhatsApp simulado, lembretes, retorno, pacotes e financeiro para cabeleireiro, salão e estética.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff7f9;color:#2b1220}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #f3d7e0}
+.topin{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px}.logo span{color:#e91e63}
+.badge{background:#fff0f5;color:#c2185b;border:1px solid #f8bbd0;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.spacer{flex:1}.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:800;background:#e91e63;color:#fff;box-shadow:0 8px 20px rgba(233,30,99,.25)}
+.btn:hover{filter:brightness(1.05)}.btn.ghost{background:#fff;color:#c2185b;border:1px solid #f8bbd0;box-shadow:none}.btn.dark{background:#2b1220}.btn.green{background:#16a34a;box-shadow:0 8px 20px rgba(22,163,74,.25)}.btn.small{padding:8px 12px;font-size:13px}
+.wrap{max-width:1180px;margin:auto;padding:22px 18px 60px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin:8px 0 18px}
+.card{background:#fff;border:1px solid #f3d7e0;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(194,24,91,.06)}
+.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:6px 0 10px;letter-spacing:-1px}
+.muted{color:#7a5a68;line-height:1.55}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:linear-gradient(135deg,#fff,#fff0f5);border:1px solid #f8d7e3;border-radius:18px;padding:16px}.kpi b{font-size:26px;display:block}.kpi span{font-size:13px;color:#7a5a68}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid #f0c9d8;background:#fff;padding:10px 14px;border-radius:999px;font-weight:800;color:#7a3552}
+.tab.active{background:#2b1220;color:#fff;border-color:#2b1220}
+.panel{display:none}.panel.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+h2{margin:0 0 6px;font-size:24px;letter-spacing:-.4px}h3{margin:0 0 8px}
+.appt{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid #f3d7e0;border-radius:16px;margin:10px 0;background:#fff}
+.time{font-weight:900;background:#fff0f5;color:#c2185b;border-radius:12px;padding:10px;min-width:72px;text-align:center}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f8bbd0}
+.pill{font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;background:#e8f5e9;color:#15803d}.pill.wait{background:#fff7e6;color:#b45309}.pill.pink{background:#fff0f5;color:#c2185b}
+.slot{border:1px dashed #e91e63;color:#c2185b;background:#fff7fa;border-radius:12px;padding:10px 12px;font-weight:800;margin:6px 6px 0 0}
+.slot:hover{background:#e91e63;color:#fff}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #e8cbd6;border-radius:12px;font:inherit;background:#fff;margin:6px 0 12px}
+label{font-size:13px;font-weight:800;color:#6b4254}
+.phone{max-width:420px;margin:auto;background:#0b141a;border-radius:34px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.screen{background:#ece5dd;border-radius:24px;overflow:hidden}
+.wahead{background:#075e54;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center}
+.chat{height:430px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 12px;border-radius:14px;line-height:1.45;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:4px}.msg.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#f7f2ee}.quick button{border:1px solid #25d366;color:#128c4b;background:#fff;border-radius:999px;padding:8px 11px;font-weight:800;font-size:13px}
+.sim{font-size:12px;font-weight:900;color:#92400e;background:#fef3c7;border:1px solid #fde68a;padding:7px 10px;border-radius:999px;display:inline-block}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.bar{height:12px;background:#fde7ef;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e91e63,#ff7aa8);border-radius:999px}
+table{width:100%;border-collapse:collapse}td,th{padding:11px 8px;border-bottom:1px solid #f3e0e7;text-align:left;font-size:14px}
+.price{font-size:28px;font-weight:900;color:#c2185b}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2b1220;color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;z-index:50;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.modal{display:none;position:fixed;inset:0;background:rgba(43,18,32,.55);z-index:40;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}.modalbox{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.img{width:100%;height:190px;object-fit:cover;border-radius:16px}
+footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
+@media(max-width:850px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.chat{height:380px}}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+<div class="logo">Agenda<span>Bela</span> ✂️</div><span class="badge">DEMO CLICÁVEL</span><span class="badge" style="background:#fef3c7;color:#92400e;border-color:#fde68a">WhatsApp simulado — sem integração real</span>
+<div class="spacer"></div><a class="btn ghost small" href="pagina-de-vendas.html">Ver página de vendas</a>
+<button class="btn small" onclick="openModal()">+ Novo agendamento</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="card">
+<span class="sim">✨ Demonstração para cabeleireiro, salão e estética</span>
+<h1>Sua agenda cheia, sem ficar presa no celular.</h1>
+<p class="muted">Clique nas abas abaixo e teste como seria: cliente agenda pelo WhatsApp, recebe lembrete, volta no tempo certo e você enxerga o dinheiro do dia — tudo numa tela só.</p>
+<div class="row"><button class="btn green" onclick="showTab('whats',document.querySelectorAll('.tab')[1])">▶ Testar agendamento no WhatsApp</button>
+<button class="btn ghost" onclick="showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda de hoje</button></div>
+<p class="muted" style="font-size:13px">Nesta demo nada é enviado de verdade. É uma simulação rotulada para você sentir o fluxo antes de contratar.</p>
+</div>
+<div class="card"><h3>Hoje no Studio Bella (exemplo)</h3><div class="kpis" style="grid-template-columns:1fr 1fr">
+<div class="kpi"><b id="kpiAppts">6</b><span>agendamentos hoje</span></div>
+<div class="kpi"><b id="kpiMoney">R$ 660</b><span>previsto hoje</span></div>
+<div class="kpi"><b>2</b><span>faltas evitadas*</span></div>
+<div class="kpi"><b>9</b><span>clientes p/ retorno</span></div></div>
+<p class="muted" style="font-size:12px">*Número ilustrativo da demo.</p></div>
+</section>
+
+<nav class="tabs" id="tabs">
+<button class="tab active" onclick="showTab('agenda',this)">📅 Agenda do dia</button>
+<button class="tab" onclick="showTab('whats',this)">💬 WhatsApp</button>
+<button class="tab" onclick="showTab('lembretes',this)">🔔 Lembretes</button>
+<button class="tab" onclick="showTab('retorno',this)">🔁 Retorno de cliente</button>
+<button class="tab" onclick="showTab('pacotes',this)">🎁 Pacotes</button>
+<button class="tab" onclick="showTab('equipe',this)">💇 Profissionais</button>
+<button class="tab" onclick="showTab('servicos',this)">💅 Serviços e preços</button>
+<button class="tab" onclick="showTab('financeiro',this)">💰 Financeiro</button>
+<button class="tab" onclick="showTab('linkpublico',this)">🔗 Link de agendamento</button>
+<button class="tab" onclick="showTab('plano',this)">📦 Plano &amp; cobrança</button>
+</nav>
+
+<!-- AGENDA -->
+<section id="agenda" class="panel active"><div class="grid2">
+<div class="card"><div class="row between"><div><h2>Agenda de hoje</h2><p class="muted" id="todayLabel"></p></div>
+<select id="filterPro" style="width:auto;margin:0" onchange="renderAgenda()"><option value="">Todas profissionais</option><option>Camila</option><option>Renata</option><option>Juliana</option></select></div>
+<div id="agendaList"></div></div>
+<div class="card"><h2>Horários livres</h2><p class="muted">Toque num horário para agendar na hora (demo).</p><div id="slots"></div>
+<hr style="border:0;border-top:1px solid #f3d7e0;margin:18px 0">
+<h3>Resumo rápido</h3><p class="muted">Confirmados: <b id="sumConfirmed">—</b><br>Aguardando confirmação: <b id="sumWaiting">—</b><br>Próxima cliente: <b id="sumNext">—</b></p>
+<button class="btn" onclick="openModal()">+ Agendar cliente</button></div>
+</div></section>
+
+<!-- WHATSAPP -->
+<section id="whats" class="panel"><div class="grid2">
+<div><div class="phone"><div class="screen">
+<div class="wahead"><img class="avatar" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=200&auto=format&fit=crop" alt="Studio Bella (foto ilustrativa)"><div><b>Studio Bella</b><br><small id="waStatus">online • atendimento automático (simulado)</small></div></div>
+<div class="chat" id="chat"></div>
+<div class="quick" id="quick"></div>
+</div></div><p style="text-align:center"><span class="sim">⚠️ Conversa 100% simulada nesta página — nenhuma mensagem real é enviada</span></p></div>
+<div class="card"><h2>Como a cliente agenda sozinha</h2>
+<p class="muted">1. Ela chama no WhatsApp do salão.<br>2. Escolhe serviço, profissional e horário tocando nos botões.<br>3. O horário entra na sua agenda automaticamente.<br>4. Ela recebe confirmação e lembrete antes do horário.</p>
+<h3>Teste agora 👈</h3><p class="muted">Use os botões verdes dentro do celular ao lado. Ao confirmar, volte na aba <b>Agenda</b>: o agendamento novo aparece lá.</p>
+<button class="btn ghost" onclick="resetChat()">↺ Recomeçar conversa</button>
+<hr style="border:0;border-top:1px solid #f3d7e0;margin:18px 0">
+<p class="muted" style="font-size:13px"><b>Para vender de verdade:</b> conectar a API oficial do WhatsApp (Meta), com número do salão e templates aprovados. Veja o README.</p></div>
+</div></section>
+
+<!-- LEMBRETES -->
+<section id="lembretes" class="panel"><div class="card">
+<span class="sim">Simulação — nenhum lembrete real é enviado nesta demo</span>
+<h2 style="margin-top:12px">Lembrete automático</h2><p class="muted">A cliente confirma ou remarca com 1 toque. Quem não confirma, você vê antes de perder o horário.</p>
+<div id="reminderList"></div>
+<div class="grid3" style="margin-top:16px">
+<div class="kpi"><b>24h antes</b><span>“Oi, Ana! Amanhã às 14h é seu horário 💅 Confirma?”</span></div>
+<div class="kpi"><b>2h antes</b><span>“Te esperamos às 14h no Studio Bella 📍”</span></div>
+<div class="kpi"><b>Se faltar</b><span>Mensagem gentil para remarcar, sem constrangimento.</span></div></div>
+</div></section>
+
+<!-- RETORNO -->
+<section id="retorno" class="panel"><div class="card">
+<h2>Quem está na hora de voltar 🔁</h2><p class="muted">O sistema lembra pelo tempo do serviço: raiz em ~30 dias, unha toda semana, progressiva em ~60 dias. Você só toca em “chamar”.</p>
+<div id="returnList"></div>
+<p><span class="sim">Chamada simulada nesta demo</span></p></div></section>
+
+<!-- PACOTES -->
+<section id="pacotes" class="panel"><div class="grid3" id="packageGrid"></div>
+<div class="card" style="margin-top:14px"><h3>Pacotes vendidos (demo)</h3><div id="soldPackages"><p class="muted">Nenhum ainda. Toque em “Vender pacote” num card acima.</p></div></div></section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="panel"><div class="grid3" id="teamGrid"></div></section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="panel"><div class="card">
+<div class="row between"><div><h2>Serviços e preços</h2><p class="muted">Preços de exemplo — cada salão coloca os seus.</p></div>
+<input id="searchService" placeholder="🔎 Buscar serviço..." style="width:240px;margin:0" oninput="renderServices()"></div>
+<div id="serviceList"></div></div></section>
+
+<!-- FINANCEIRO -->
+<section id="financeiro" class="panel"><div class="grid2">
+<div class="card"><h2>Financeiro simples</h2><p class="muted">Sem planilha complicada: o que entrou, o que falta e quanto cada profissional fez.</p>
+<div class="kpis" style="grid-template-columns:1fr 1fr">
+<div class="kpi"><b id="finToday">R$ 660</b><span>previsto hoje</span></div>
+<div class="kpi"><b>R$ 8.420</b><span>este mês (exemplo)</span></div>
+<div class="kpi"><b>R$ 1.180</b><span>pacotes vendidos (exemplo)</span></div>
+<div class="kpi"><b>3</b><span>horários vagos p/ preencher</span></div></div>
+<h3 style="margin-top:18px">Por profissional (hoje)</h3><div id="finByPro"></div></div>
+<div class="card"><h3>Últimos recebimentos (exemplo)</h3>
+<table><tr><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Status</th></tr>
+<tr><td>Ana Paula</td><td>Escova</td><td>R$ 80</td><td><span class="pill">Pago Pix</span></td></tr>
+<tr><td>Mariana</td><td>Manicure</td><td>R$ 45</td><td><span class="pill">Pago cartão</span></td></tr>
+<tr><td>Fernanda</td><td>Coloração</td><td>R$ 220</td><td><span class="pill wait">A receber</span></td></tr>
+<tr><td>Patrícia</td><td>Pacote unhas</td><td>R$ 160</td><td><span class="pill">Pago Pix</span></td></tr></table>
+<p class="muted" style="font-size:13px">Pagamento online real (Pix/cartão) entra na versão de verdade, com gateway conectado. Nesta demo é só exibição.</p>
+<button class="btn" onclick="toast('Relatório de exemplo — na versão real, exporta em PDF/planilha.')">Baixar relatório do mês</button></div>
+</div></section>
+</main>
+<footer>AgendaBela — demonstração clicável. Fotos ilustrativas (Unsplash). Nenhuma integração real de WhatsApp, pagamento ou banco de dados nesta demo.<br><a href="pagina-de-vendas.html" style="color:#c2185b;font-weight:800">Ver página de vendas →</a></footer>
+
+<section id="linkpublico" class="panel"><div class="grid2">
+<div class="card"><h2>🔗 Seu link público de agendamento</h2>
+<p class="muted">Compartilhe na bio do Instagram, no status e no WhatsApp. A cliente escolhe o serviço, vê os <b>horários livres de verdade</b> (ocupado aparece riscado), agenda sozinha e cai na sua agenda.</p>
+<p><a class="btn green" href="agendar.html" target="_blank" style="text-decoration:none;display:inline-block">Abrir minha página de agendamento</a></p>
+<p class="muted" id="publicLink"></p>
+<button class="btn ghost" onclick="copyPublicLink()">Copiar link para compartilhar</button>
+<h3 style="margin-top:18px">Agendamentos que vieram pelo link</h3><div id="linkBookings"><p class="muted">Nenhum ainda. Abra a página, agende um horário e volte aqui.</p></div></div>
+<div class="card"><h2>⚙️ Seus dados (simples, sem gateway)</h2>
+<label>Nome do salão / profissional</label><input id="cfgShop" placeholder="Ex.: Studio Bella">
+<label>Sua chave Pix (o dinheiro cai direto na sua conta)</label><input id="cfgPix" placeholder="Ex.: seu@email.com ou CPF/telefone">
+<p class="muted">Sem gateway de pagamento: a cliente vê seu Pix ao confirmar e manda o comprovante no seu WhatsApp. Nada de taxa de plataforma sobre o serviço.</p>
+<button class="btn" onclick="saveConfig()">Salvar meus dados</button>
+<p class="muted" style="font-size:13px">Nesta demo os dados ficam salvos neste navegador. Na versão real, ficam na sua conta.</p></div>
+</div></section>
+<section id="plano" class="panel"><div class="card"><h2>📦 Plano medido pelo sistema</h2>
+<p class="muted">Você não declara tamanho: o sistema conta os <b>agendamentos do mês</b>. Passou do limite, ele avisa para subir de plano — sem travar a agenda da cliente.</p>
+<div class="kpis"><div class="kpi"><b id="planCount">—</b><span>agendamentos no mês (demo)</span></div>
+<div class="kpi"><b id="planName">—</b><span>plano indicado agora</span></div>
+<div class="kpi"><b id="planPrice">—</b><span>assinatura mensal</span></div></div>
+<div id="planBar" style="background:#f3d7e3;border-radius:999px;height:16px;overflow:hidden;margin:14px 0"><div id="planFill" style="background:#d6336c;height:100%;width:0%"></div></div>
+<p id="planHint" class="muted"></p>
+<button class="btn ghost" onclick="simulateMonth()">Simular +40 agendamentos</button>
+<div class="grid3" style="margin-top:16px">
+<div class="card"><h3>Essencial</h3><p><b>R$ 29,90/mês</b></p><p class="muted">Até 80 agendamentos/mês<br>1 profissional<br>Link público + Pix dela</p></div>
+<div class="card"><h3>Profissional</h3><p><b>R$ 49,90/mês</b></p><p class="muted">Até 250 agendamentos/mês<br>Até 3 profissionais<br>Lembretes + retorno de cliente</p></div>
+<div class="card"><h3>Salão</h3><p><b>R$ 89,90/mês</b></p><p class="muted">Acima de 250 agendamentos/mês<br>Equipe maior<br>Pacotes + financeiro</p></div></div>
+<p class="muted" style="font-size:13px">Cobrança da assinatura: Pix recorrente ou cartão, quando o sistema real estiver no ar. Nesta demo é simulação rotulada.</p>
+</div></section>
+<div class="modal" id="modal"><div class="modalbox">
+<div class="row between"><h2>Novo agendamento</h2><button class="btn ghost small" onclick="closeModal()">✕ Fechar</button></div>
+<label>Nome da cliente</label><input id="fName" placeholder="Ex.: Maria Silva">
+<label>Serviço</label><select id="fService"></select>
+<label>Profissional</label><select id="fPro"><option>Camila</option><option>Renata</option><option>Juliana</option></select>
+<label>Horário</label><select id="fTime"><option>09:00</option><option>10:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option></select>
+<button class="btn" style="width:100%" onclick="saveAppt()">Salvar na agenda (demo)</button>
+<p class="muted" style="font-size:13px">Fica salvo só nesta página, enquanto ela estiver aberta.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=v=>'R$ '+v.toLocaleString('pt-BR');
+const services=[
+ {name:'Corte feminino',price:90,time:'45 min',cat:'Cabelo'},
+ {name:'Escova modelada',price:80,time:'40 min',cat:'Cabelo'},
+ {name:'Coloração / raiz',price:220,time:'2h',cat:'Cabelo'},
+ {name:'Progressiva / selagem',price:280,time:'2h30',cat:'Cabelo'},
+ {name:'Manicure + pedicure',price:65,time:'1h',cat:'Unhas'},
+ {name:'Alongamento de unhas',price:150,time:'1h30',cat:'Unhas'},
+ {name:'Design de sobrancelha',price:45,time:'30 min',cat:'Estética'},
+ {name:'Limpeza de pele',price:160,time:'1h',cat:'Estética'},
+ {name:'Massagem relaxante',price:140,time:'1h',cat:'Estética'},
+];
+let appts=[
+ {time:'09:00',client:'Ana Paula',service:'Escova modelada',pro:'Camila',price:80,status:'confirmado',img:'photo-1494790108377-be9c29b29330'},
+ {time:'10:30',client:'Mariana Costa',service:'Manicure + pedicure',pro:'Renata',price:65,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'},
+ {time:'13:00',client:'Fernanda Lima',service:'Coloração / raiz',pro:'Camila',price:220,status:'aguardando',img:'photo-1544005313-94ddf0286df2'},
+ {time:'14:30',client:'Patrícia Souza',service:'Limpeza de pele',pro:'Juliana',price:160,status:'confirmado',img:'photo-1531746020798-e6953c6e8e04'},
+ {time:'16:00',client:'Beatriz Rocha',service:'Corte feminino',pro:'Camila',price:90,status:'aguardando',img:'photo-1517841905240-472988babdf9'},
+ {time:'17:30',client:'Larissa Mendes',service:'Design de sobrancelha',pro:'Juliana',price:45,status:'confirmado',img:'photo-1524504388940-b1c1722653e1'},
+];
+const freeSlots=['11:30','15:00','18:30'];
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3400)}
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:document.querySelector('.tabs').offsetTop-80,behavior:'smooth'})}
+function renderAgenda(){
+ const f=$('filterPro').value;const list=appts.filter(a=>!f||a.pro===f).sort((a,b)=>a.time.localeCompare(b.time));
+ $('agendaList').innerHTML=list.length?list.map(a=>{const i=appts.indexOf(a);return `<div class="appt"><div class="time">${a.time}</div>
+ <img class="avatar" src="https://images.unsplash.com/${a.img}?q=80&w=200&auto=format&fit=crop" alt="">
+ <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} • com ${a.pro} • ${money(a.price)}</span></div>
+ <span class="pill ${a.status==='confirmado'?'':'wait'}">${a.status==='confirmado'?'✓ Confirmado':'⏳ Aguardando'}</span>
+ ${a.status!=='confirmado'?`<button class="btn small green" onclick="confirmAppt(${i})">Confirmar</button>`:''}
+ <button class="btn small ghost" onclick="cancelAppt(${i})">Cancelar</button></div>`}).join(''):'<p class="muted">Nenhum agendamento para este filtro.</p>';
+ $('slots').innerHTML=freeSlots.map(s=>`<button class="slot" onclick="openModal('${s}')">🟢 ${s} livre</button>`).join('');
+ const total=appts.reduce((s,a)=>s+a.price,0);
+ $('kpiAppts').textContent=appts.length;$('kpiMoney').textContent=money(total);$('finToday').textContent=money(total);
+ $('sumConfirmed').textContent=appts.filter(a=>a.status==='confirmado').length;
+ $('sumWaiting').textContent=appts.filter(a=>a.status!=='confirmado').length;
+ const next=[...appts].sort((a,b)=>a.time.localeCompare(b.time))[0];$('sumNext').textContent=next?next.time+' — '+next.client:'—';
+ const pros=['Camila','Renata','Juliana'];const max=Math.max(1,...pros.map(p=>appts.filter(a=>a.pro===p).reduce((s,a)=>s+a.price,0)));
+ $('finByPro').innerHTML=pros.map(p=>{const v=appts.filter(a=>a.pro===p).reduce((s,a)=>s+a.price,0);
+  return `<p style="margin:12px 0 4px"><b>${p}</b> <span class="muted">${money(v)} hoje</span></p><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`}).join('');
+ renderReminders();
+}
+function confirmAppt(i){appts[i].status='confirmado';renderAgenda();toast('✅ '+appts[i].client+' confirmada para '+appts[i].time+' (demo)')}
+function cancelAppt(i){const a=appts.splice(i,1)[0];if(!freeSlots.includes(a.time))freeSlots.push(a.time);freeSlots.sort();renderAgenda();toast('Horário '+a.time+' liberado. Na versão real, a cliente é avisada no WhatsApp.')}
+function openModal(time){$('fService').innerHTML=services.map(s=>`<option value="${s.name}">${s.name} — ${money(s.price)}</option>`).join('');
+ if(time)$('fTime').value=[...$('fTime').options].some(o=>o.value===time)?time:'09:00';$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function saveAppt(){const name=$('fName').value.trim()||'Cliente nova';const svc=services.find(s=>s.name===$('fService').value);
+ appts.push({time:$('fTime').value,client:name,service:svc.name,pro:$('fPro').value,price:svc.price,status:'aguardando',img:'photo-1494790108377-be9c29b29330'});
+ const idx=freeSlots.indexOf($('fTime').value);if(idx>-1)freeSlots.splice(idx,1);
+ closeModal();renderAgenda();toast('📅 '+name+' agendada às '+$('fTime').value+'! Veja na agenda.');showTab('agenda',document.querySelectorAll('.tab')[0])}
+
+/* WhatsApp simulado */
+let wa={};
+function addMsg(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;$('chat').appendChild(d);$('chat').scrollTop=99999}
+function setQuick(opts){$('quick').innerHTML=opts.map(o=>`<button onclick="waStep('${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+function resetChat(){wa={};$('chat').innerHTML='';addMsg('Oi! 💖 Sou a assistente do <b>Studio Bella</b>. Quer agendar um horário?');
+ setQuick(['Quero agendar ✂️','Ver preços','Falar com atendente'])}
+function waStep(choice){addMsg(choice,'me');
+ setTimeout(()=>{
+  if(choice.startsWith('Quero agendar')){addMsg('Perfeito! Qual serviço você quer?');setQuick(['Corte feminino — R$ 90','Manicure + pedicure — R$ 65','Limpeza de pele — R$ 160'])}
+  else if(choice.startsWith('Ver preços')){addMsg('Corte R$ 90 • Escova R$ 80 • Coloração R$ 220 • Manicure+pedicure R$ 65 • Limpeza de pele R$ 160 💅');setQuick(['Quero agendar ✂️','Falar com atendente'])}
+  else if(choice.startsWith('Falar')){addMsg('Claro! Já chamo a Camila aqui. Enquanto isso, quer ver os horários livres? 😊');setQuick(['Quero agendar ✂️'])}
+  else if(choice.includes(' — R$')){wa.service=choice.split(' — ')[0];wa.price=+choice.split('R$ ')[1];
+    addMsg(`Ótima escolha: <b>${wa.service}</b>! Com qual profissional?`);setQuick(['Camila','Renata','Qualquer uma'])}
+  else if(['Camila','Renata','Qualquer uma'].includes(choice)){wa.pro=choice==='Qualquer uma'?'Camila':choice;
+    addMsg(`Com a <b>${wa.pro}</b>, tenho estes horários hoje:`);setQuick(['11:30','15:00','18:30'])}
+  else if(/^\d\d:\d\d$/.test(choice)){wa.time=choice;
+    addMsg(`Fechado? <b>${wa.service}</b> com <b>${wa.pro}</b>, hoje às <b>${wa.time}</b> — ${money(wa.price)}.`);setQuick(['Confirmar ✅','Trocar horário'])}
+  else if(choice.startsWith('Trocar')){addMsg('Sem problema! Escolhe outro:');setQuick(['11:30','15:00','18:30'])}
+  else if(choice.startsWith('Confirmar')){
+    appts.push({time:wa.time,client:'Cliente do WhatsApp (demo)',service:wa.service,pro:wa.pro,price:wa.price,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'});
+    const idx=freeSlots.indexOf(wa.time);if(idx>-1)freeSlots.splice(idx,1);renderAgenda();
+    addMsg(`✅ <b>Agendado!</b> Te esperamos hoje às ${wa.time} 💖<br>Vou te lembrar 2h antes. Se precisar remarcar, é só me chamar aqui.`);
+    setQuick(['Quero agendar outro','Obrigada! 💖']);toast('💬 Agendamento do WhatsApp entrou na agenda! Confira na aba Agenda.')}
+  else if(choice.startsWith('Quero agendar outro')){addMsg('Vamos lá! Qual serviço?');setQuick(['Corte feminino — R$ 90','Manicure + pedicure — R$ 65','Limpeza de pele — R$ 160'])}
+  else{addMsg('Por nada! 💖 Até logo.');setQuick(['Quero agendar ✂️','Ver preços'])}
+ },450)}
+/* Lembretes */
+function renderReminders(){
+ $('reminderList').innerHTML=appts.map((a,i)=>`<div class="appt"><div class="time">${a.time}</div>
+ <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} com ${a.pro}</span><br>
+ <span style="font-size:13px">💬 “Oi, ${a.client.split(' ')[0]}! Lembrando do seu horário hoje às ${a.time} no Studio Bella 💅 Confirma?”</span></div>
+ <span class="pill ${a.status==='confirmado'?'':'wait'}">${a.status==='confirmado'?'✓ Confirmou':'⏳ Sem resposta'}</span>
+ <button class="btn small green" onclick="toast('🔔 Lembrete simulado enviado para ${a.client} (nada saiu de verdade)')">Enviar lembrete</button></div>`).join('');
+}
+/* Retorno */
+const returns=[
+ {name:'Cláudia Ferreira',what:'Raiz / coloração',days:34,img:'photo-1544005313-94ddf0286df2'},
+ {name:'Sônia Almeida',what:'Progressiva',days:62,img:'photo-1531746020798-e6953c6e8e04'},
+ {name:'Vanessa Prado',what:'Manicure semanal',days:9,img:'photo-1517841905240-472988babdf9'},
+ {name:'Roberta Nunes',what:'Limpeza de pele',days:41,img:'photo-1524504388940-b1c1722653e1'},
+];
+$('returnList').innerHTML=returns.map((r,i)=>`<div class="appt"><img class="avatar" src="https://images.unsplash.com/${r.img}?q=80&w=200&auto=format&fit=crop" alt="">
+<div style="flex:1"><b>${r.name}</b><br><span class="muted" style="font-size:13px">${r.what} • última vez há ${r.days} dias</span></div>
+<span class="pill pink">Hora de voltar</span>
+<button class="btn small green" id="ret${i}" onclick="callReturn(${i})">💬 Chamar no WhatsApp</button></div>`).join('');
+function callReturn(i){const b=$('ret'+i);b.textContent='✓ Mensagem simulada enviada';b.disabled=true;b.style.opacity=.6;
+ toast('💬 Simulação: “Oi, '+returns[i].name.split(' ')[0]+'! Já faz '+returns[i].days+' dias do seu '+returns[i].what.toLowerCase()+'. Quer que eu reserve seu horário?”')}
+/* Pacotes */
+const packages=[
+ {name:'Unhas do mês',desc:'4 manicures + 2 pedicures',price:160,old:210,img:'photo-1604654894610-df63bc536371'},
+ {name:'Cabelo sempre lindo',desc:'2 escovas + 1 hidratação',price:190,old:250,img:'photo-1562322140-8baeececf3df'},
+ {name:'Pele renovada',desc:'3 limpezas de pele',price:390,old:480,img:'photo-1570172619644-dfd03ed5d881'},
+];
+let sold=[];
+$('packageGrid').innerHTML=packages.map((p,i)=>`<div class="card"><img class="img" src="https://images.unsplash.com/${p.img}?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa">
+<h3 style="margin-top:12px">${p.name}</h3><p class="muted">${p.desc}</p>
+<p><span class="price">${money(p.price)}</span> <s class="muted">${money(p.old)}</s></p>
+<button class="btn" onclick="sellPackage(${i})">Vender pacote (demo)</button></div>`).join('');
+function sellPackage(i){sold.push(packages[i]);$('soldPackages').innerHTML=sold.map(p=>`<p>🎁 <b>${p.name}</b> — ${money(p.price)} <span class="pill">sessões a usar</span></p>`).join('')+
+ `<p class="muted">Total em pacotes nesta demo: <b>${money(sold.reduce((s,p)=>s+p.price,0))}</b></p>`;
+ toast('🎁 Pacote "'+packages[i].name+'" vendido (demo). O sistema controla as sessões restantes.')}
+/* Equipe */
+const team=[
+ {name:'Camila Duarte',role:'Cabeleireira • cor e corte',img:'photo-1594744803329-e58b31de8bf5',today:4},
+ {name:'Renata Alves',role:'Manicure • alongamento',img:'photo-1580489944761-15a19d654956',today:5},
+ {name:'Juliana Melo',role:'Esteticista • pele e sobrancelha',img:'photo-1573496359142-b8d87734a5a2',today:3},
+];
+$('teamGrid').innerHTML=team.map(t=>`<div class="card" style="text-align:center"><img class="avatar" style="width:96px;height:96px" src="https://images.unsplash.com/${t.img}?q=80&w=400&auto=format&fit=crop" alt="Foto ilustrativa">
+<h3 style="margin-top:10px">${t.name}</h3><p class="muted">${t.role}</p><p><span class="pill pink">${t.today} clientes hoje (exemplo)</span></p>
+<button class="btn ghost small" onclick="document.getElementById('filterPro').value='${t.name.split(' ')[0]}';renderAgenda();showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda dela</button></div>`).join('');
+/* Serviços */
+function renderServices(){const q=($('searchService').value||'').toLowerCase();
+ const list=services.filter(s=>(s.name+' '+s.cat).toLowerCase().includes(q));
+ $('serviceList').innerHTML='<table><tr><th>Serviço</th><th>Categoria</th><th>Duração</th><th>Preço</th><th></th></tr>'+
+ list.map(s=>`<tr><td><b>${s.name}</b></td><td>${s.cat}</td><td>${s.time}</td><td><b>${money(s.price)}</b></td>
+ <td><button class="btn small" onclick="openModal();document.getElementById('fService').value='${s.name}'">Agendar</button></td></tr>`).join('')+'</table>'+
+ (list.length?'':'<p class="muted">Nenhum serviço encontrado.</p>')}
+$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+renderAgenda();renderServices();resetChat();
+
+let monthExtra=0;
+function publicUrl(){return location.href.replace(/index\.html.*$/,'')+'agendar.html'}
+function copyPublicLink(){navigator.clipboard&&navigator.clipboard.writeText(publicUrl());toast('🔗 Link copiado! Cole na bio do Instagram e no WhatsApp.')}
+function loadConfig(){try{const c=JSON.parse(localStorage.getItem('agendabela_config'))||{};$('cfgShop').value=c.shop||'';$('cfgPix').value=c.pix||''}catch(e){}
+ $('publicLink').textContent=publicUrl();renderLinkBookings();renderPlan();}
+function saveConfig(){localStorage.setItem('agendabela_config',JSON.stringify({shop:$('cfgShop').value.trim(),pix:$('cfgPix').value.trim()}));toast('✅ Dados salvos. Sua página pública já mostra seu nome e seu Pix.')}
+function linkBookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
+function renderLinkBookings(){const list=linkBookings();if(list.length)$('linkBookings').innerHTML=list.map(b=>`<p>✅ <b>${b.client}</b> — ${b.service}, ${b.date.split('-').reverse().join('/')} às ${b.time} — R$ ${b.price}</p>`).join('')}
+function renderPlan(){const count=62+linkBookings().length+monthExtra;let name,price,limit;
+ if(count<=80){name='Essencial';price='R$ 29,90';limit=80}else if(count<=250){name='Profissional';price='R$ 49,90';limit=250}else{name='Salão';price='R$ 89,90';limit=400}
+ $('planCount').textContent=count;$('planName').textContent=name;$('planPrice').textContent=price;
+ $('planFill').style.width=Math.min(100,count/limit*100)+'%';
+ $('planHint').textContent=count>250?'Você passou de 250 agendamentos: plano Salão indicado. A agenda continua funcionando.':`Faltam ${limit-count} agendamentos para o próximo plano.`}
+function simulateMonth(){monthExtra+=40;renderPlan();toast('Simulação: +40 agendamentos no mês. Veja o plano mudar sozinho.')}
+loadConfig();
+</script></body></html>
