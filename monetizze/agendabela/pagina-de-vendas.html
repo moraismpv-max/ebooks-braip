@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgendaBela — Agenda cheia para salão e estética, sem ficar no celular</title>
+<meta name="description" content="Agendamento pelo WhatsApp, lembrete automático, retorno de cliente, pacotes e financeiro simples para cabeleireiro, salão e estética. Veja a demo clicável.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#2b1220;background:#fff}
+a{text-decoration:none;color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid #f3d7e0}
+.topin{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}.logo{font-size:26px;font-weight:900}.logo span{color:#e91e63}
+.spacer{flex:1}.btn{display:inline-block;border:0;border-radius:999px;padding:14px 24px;font-weight:900;background:#e91e63;color:#fff;box-shadow:0 12px 28px rgba(233,30,99,.32);font-size:16px}
+.btn:hover{filter:brightness(1.06)}.btn.green{background:#16a34a;box-shadow:0 12px 28px rgba(22,163,74,.3)}.btn.ghost{background:#fff;color:#c2185b;border:2px solid #f8bbd0;box-shadow:none}.btn.small{padding:10px 16px;font-size:14px}
+.hero{background:linear-gradient(135deg,#2b1220,#6d1039 55%,#e91e63);color:#fff;overflow:hidden}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:56px 0 64px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-1.2px;margin:18px 0 14px}
+h1 em{font-style:normal;color:#ffd1e3}.sub{font-size:18px;line-height:1.6;color:#ffe4ee}
+.checks{list-style:none;padding:0;margin:20px 0;line-height:2;font-weight:700}
+.heroimg{width:100%;height:520px;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.floatcard{position:relative;margin:-70px 18px 0;background:#fff;color:#2b1220;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:14px}
+section{padding:64px 0}.pink{background:#fff7f9}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.8px;margin:0 0 10px;text-align:center}
+.lead{text-align:center;color:#7a5a68;font-size:17px;line-height:1.6;max-width:720px;margin:0 auto 34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.card{background:#fff;border:1px solid #f3d7e0;border-radius:22px;padding:24px;box-shadow:0 12px 32px rgba(194,24,91,.07)}
+.card .ico{font-size:36px}.card h3{margin:12px 0 8px;font-size:20px}.muted{color:#7a5a68;line-height:1.6}
+.img{width:100%;height:230px;object-fit:cover;border-radius:18px}
+.ba{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.2);user-select:none}
+.ba img{width:100%;height:460px;object-fit:cover;display:block}
+.ba .before{position:absolute;inset:0;filter:grayscale(.85) brightness(.82) contrast(.92)}
+.ba .afterwrap{position:absolute;inset:0;overflow:hidden}
+.ba .after{filter:saturate(1.25) contrast(1.05)}
+.ba input[type=range]{position:absolute;inset:auto 0 18px 0;width:92%;margin:0 4%;accent-color:#e91e63;height:28px;cursor:ew-resize}
+.tag{position:absolute;top:16px;background:rgba(0,0,0,.65);color:#fff;font-weight:900;padding:7px 12px;border-radius:999px;font-size:13px;z-index:3}
+.stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.person{display:flex;gap:12px;align-items:center;margin-top:16px}.person img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.pricecard{text-align:center;position:relative}.pricecard.hot{border:3px solid #e91e63;transform:scale(1.03)}
+.hotlabel{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#e91e63;color:#fff;font-weight:900;padding:6px 16px;border-radius:999px;font-size:13px;white-space:nowrap}
+.price{font-size:44px;font-weight:900;letter-spacing:-1px}.price small{font-size:16px;color:#7a5a68}
+.pricecard ul{list-style:none;padding:0;text-align:left;line-height:2.1;font-weight:600}
+details{background:#fff;border:1px solid #f3d7e0;border-radius:16px;padding:18px 20px;margin:10px 0}
+summary{font-weight:900;cursor:pointer;font-size:17px}
+.sim{font-size:12px;font-weight:900;color:#92400e;background:#fef3c7;border:1px solid #fde68a;padding:7px 11px;border-radius:999px;display:inline-block}
+.cta{background:linear-gradient(135deg,#e91e63,#ff7aa8);color:#fff;text-align:center;border-radius:30px;padding:52px 24px}
+footer{background:#2b1220;color:#e8cbd6;padding:36px 0;text-align:center;font-size:14px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#2b1220;color:#fff;padding:15px 20px;border-radius:999px;font-weight:800;z-index:50;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:880px){.herogrid,.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.heroimg{height:360px}.pricecard.hot{transform:none}}
+</style></head>
+<body>
+<header class="top"><div class="wrap topin">
+<div class="logo">Agenda<span>Bela</span> ✂️</div><div class="spacer"></div>
+<a href="#planos" style="font-weight:800">Planos</a><a href="#depoimentos" style="font-weight:800">Depoimentos</a>
+<a class="btn small" href="index.html">▶ Ver demo clicável</a>
+</div></header>
+
+<div class="hero"><div class="wrap herogrid">
+<div>
+<span class="eyebrow">💇‍♀️ Para cabeleireiro, salão e estética</span>
+<h1>Cliente agenda sozinha no WhatsApp. <em>Você só atende.</em></h1>
+<p class="sub">Chega de parar o atendimento pra responder “tem horário?”. O AgendaBela mostra os horários livres, confirma, lembra a cliente e ainda chama quem está na hora de voltar.</p>
+<ul class="checks">
+<li>✅ Agendamento pelo WhatsApp, 24h por dia</li>
+<li>✅ Lembrete automático — menos falta, menos buraco na agenda</li>
+<li>✅ Retorno de cliente na hora certa (raiz, unha, progressiva…)</li>
+<li>✅ Pacotes e financeiro simples, sem planilha</li>
+</ul>
+<a class="btn green" href="index.html">▶ Testar a demo agora (grátis)</a>
+<p style="color:#ffd1e3;font-size:14px">Sem cadastro. Toque e sinta como funciona em 1 minuto.</p>
+</div>
+<div>
+<img class="heroimg" src="foto-produto-uso.webp" alt="Salão de beleza (foto ilustrativa)">
+<div class="floatcard">💬 <b>“Oi! Quero manicure sábado 💅”</b><br>
+<span style="color:#7a5a68">→ AgendaBela responde, mostra horários e agenda. <b style="color:#16a34a">Confirmado ✓</b></span><br>
+<span class="sim" style="margin-top:8px">Exemplo ilustrativo — na demo, a conversa é simulada</span></div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Você reconhece essa cena? 😩</h2>
+<p class="lead">Mão na escova, celular apitando. Cliente que marcou e não veio. Aquela fiel que sumiu há 2 meses e ninguém chamou. O AgendaBela resolve os três.</p>
+<div class="grid3">
+<div class="card"><div class="ico">📱</div><h3>“Tem horário hoje?”</h3><p class="muted">A cliente vê os horários livres e agenda sozinha no WhatsApp — mesmo com você atendendo, almoçando ou dormindo.</p></div>
+<div class="card"><div class="ico">🕳️</div><h3>Marcou e não veio</h3><p class="muted">Lembrete automático 24h e 2h antes, com botão de confirmar ou remarcar. Horário vago aparece pra você preencher.</p></div>
+<div class="card"><div class="ico">💔</div><h3>Cliente que sumiu</h3><p class="muted">Passou 30 dias da raiz? 7 dias da unha? O sistema avisa e prepara a mensagem de retorno. Você só toca em enviar.</p></div>
+</div></div></section>
+
+<section class="pink"><div class="wrap">
+<h2>Tudo que seu salão precisa, numa tela só</h2>
+<p class="lead">Clique em qualquer recurso para testar na demo clicável — é o mesmo fluxo que sua cliente vai usar.</p>
+<div class="grid3">
+<a class="card" href="index.html"><div class="ico">📅</div><h3>Agenda do dia</h3><p class="muted">Quem vem, que horas, com quem e quanto entra. Horário livre em verde, um toque pra agendar.</p><b style="color:#c2185b">Testar →</b></a>
+<a class="card" href="index.html"><div class="ico">💬</div><h3>WhatsApp que agenda</h3><p class="muted">Conversa guiada por botões: serviço, profissional, horário, confirmação. Sem a cliente se perder.</p><b style="color:#c2185b">Testar conversa →</b></a>
+<a class="card" href="index.html"><div class="ico">🔔</div><h3>Lembrete automático</h3><p class="muted">Confirmação com 1 toque e aviso de quem não respondeu — antes de você perder o horário.</p><b style="color:#c2185b">Testar →</b></a>
+<a class="card" href="index.html"><div class="ico">🔁</div><h3>Retorno de cliente</h3><p class="muted">Lista de quem está na hora de voltar, pelo tempo de cada serviço, com mensagem pronta.</p><b style="color:#c2185b">Testar →</b></a>
+<a class="card" href="index.html"><div class="ico">🎁</div><h3>Pacotes que vendem</h3><p class="muted">Unhas do mês, cabelo sempre lindo, pele renovada. O sistema controla as sessões restantes.</p><b style="color:#c2185b">Testar →</b></a>
+<a class="card" href="index.html"><div class="ico">💰</div><h3>Financeiro simples</h3><p class="muted">Quanto entrou hoje, no mês e por profissional. Sem planilha, sem contador pra saber o básico.</p><b style="color:#c2185b">Testar →</b></a>
+</div></div></section>
+
+<section><div class="wrap grid2">
+<div>
+<span class="sim">Antes / depois ilustrativo — arraste o controle</span>
+<h2 style="text-align:left;margin-top:14px">O resultado que sua cliente posta 📸</h2>
+<p class="muted" style="font-size:17px">Salão cheio não é só técnica: é cliente voltando no tempo certo e indicando as amigas. Com agenda organizada, sobra tempo pra caprichar no atendimento — e no antes/depois que vende por você.</p>
+<ul class="checks" style="color:#2b1220">
+<li>✨ Cliente lembrada = cliente que volta</li>
+<li>✨ Horário confirmado = agenda sem buraco</li>
+<li>✨ Pacote vendido = dinheiro garantido do mês</li>
+</ul>
+<a class="btn" href="index.html">Ver como funciona na prática</a>
+</div>
+<div class="ba" id="ba">
+<img class="before" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1200&auto=format&fit=crop" alt="Antes (imagem ilustrativa com filtro)">
+<div class="afterwrap" id="afterWrap" style="width:55%"><img class="after" id="afterImg" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=1200&auto=format&fit=crop" alt="Depois (imagem ilustrativa)"></div>
+<span class="tag" style="right:16px">ANTES</span><span class="tag" style="left:16px;background:#e91e63">DEPOIS</span>
+<input type="range" min="0" max="100" value="55" aria-label="Arraste para comparar antes e depois" oninput="moveBA(this.value)">
+</div>
+</div>
+<p class="wrap muted" style="font-size:13px;text-align:center">Imagem ilustrativa com filtro para demonstrar o efeito antes/depois. Não é foto de cliente real.</p>
+</section>
+
+<section class="pink"><div class="wrap">
+<h2>Seu salão, do seu jeito</h2><p class="lead">Cabelo, unhas, sobrancelha, pele, massagem — serviços, preços, profissionais e horários são os seus. Fotos ilustrativas abaixo.</p>
+<div class="grid3">
+<div class="card"><img class="img" src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=900&auto=format&fit=crop" alt="Cabelo (foto ilustrativa)"><h3>💇 Cabelo</h3><p class="muted">Corte, escova, cor e progressiva com retorno programado por serviço.</p></div>
+<div class="card"><img class="img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=900&auto=format&fit=crop" alt="Unhas (foto ilustrativa)"><h3>💅 Unhas</h3><p class="muted">Manicure semanal e pacotes do mês com controle de sessões.</p></div>
+<div class="card"><img class="img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=900&auto=format&fit=crop" alt="Estética (foto ilustrativa)"><h3>🌸 Estética</h3><p class="muted">Pele, sobrancelha e massagem com lembrete e retorno na hora certa.</p></div>
+</div></div></section>
+
+<section id="depoimentos"><div class="wrap">
+<h2>Comentários positivos de quem procura esse tipo de solução</h2>
+<p class="lead"><span class="sim">Depoimentos ilustrativos de demonstração — não são clientes reais</span></p>
+<div class="grid3">
+<div class="card"><div class="stars">★★★★★</div><p class="muted">“Antes eu respondia WhatsApp com a mão cheia de tinta. Agora a cliente agenda sozinha e eu só vejo a agenda pronta de manhã.”</p>
+<p class="muted"><b>Comentário ilustrativo</b> — exemplo de reação comum, sem cliente real.</p></div>
+<div class="card"><div class="stars">★★★★★</div><p class="muted">“O lembrete acabou com as faltas de sábado. Quem não confirma, eu encaixo outra cliente no lugar.”</p>
+<p class="muted"><b>Comentário ilustrativo</b> — exemplo de reação comum, sem cliente real.</p></div>
+<div class="card"><div class="stars">★★★★★</div><p class="muted">“A lista de retorno trouxe de volta clientes que eu nem lembrava. Só tocar em chamar e elas marcam.”</p>
+<p class="muted"><b>Comentário ilustrativo</b> — exemplo de reação comum, sem cliente real.</p></div>
+</div></div></section>
+
+<section class="pink" id="planos"><div class="wrap">
+<h2>Planos simples, sem fidelidade</h2>
+<p class="lead">O sistema mede seus agendamentos do mês e indica o plano certo. Um horário recuperado por mês já paga o plano. <a href="agendar.html">Veja a página pública de agendamento</a> que sua cliente usa.</p>
+<div class="grid3">
+<div class="card pricecard"><h3>Essencial</h3><div class="price">R$ 29<small>,90/mês</small></div>
+<ul><li>✅ Até 80 agendamentos/mês</li><li>✅ Link público com horários livres</li><li>✅ Pix direto pra você, sem gateway</li><li>✅ 1 profissional</li><li>✅ Lembrete de confirmação</li><li>✅ Serviços e preços</li></ul>
+<button class="btn ghost" onclick="choosePlan('Essencial')">Quero o Essencial</button></div>
+<div class="card pricecard hot"><span class="hotlabel">⭐ MAIS ESCOLHIDO</span><h3>Profissional</h3><div class="price">R$ 49<small>,90/mês</small></div>
+<ul><li>✅ Até 250 agendamentos/mês</li><li>✅ Tudo do Essencial</li><li>✅ Até 3 profissionais</li><li>✅ Agendamento pelo WhatsApp</li><li>✅ Retorno de cliente</li><li>✅ Pacotes</li></ul>
+<button class="btn" onclick="choosePlan('Profissional')">Quero o Profissional</button></div>
+<div class="card pricecard"><h3>Salão</h3><div class="price">R$ 89<small>,90/mês</small></div>
+<ul><li>✅ Acima de 250 agendamentos/mês</li><li>✅ Tudo do Profissional</li><li>✅ Equipe maior</li><li>✅ Financeiro completo</li><li>✅ Relatórios do mês</li><li>✅ Suporte prioritário</li></ul>
+<button class="btn ghost" onclick="choosePlan('Salão')">Quero o Salão</button></div>
+</div>
+<p style="text-align:center"><b>🛡️ Garantia de 7 dias:</b> se não servir pra sua rotina, cancele dentro do prazo conforme as condições da assinatura.</p><p style="text-align:center" class="muted">Na versão de verdade, o pagamento é por Pix/cartão com cobrança recorrente. Nesta demo, os botões só mostram o próximo passo.</p>
+</div></section>
+
+<section><div class="wrap" style="max-width:820px">
+<h2>Perguntas frequentes</h2><br>
+<details open><summary>Preciso trocar meu número de WhatsApp?</summary><p class="muted">Na versão real, o ideal é usar o número do salão conectado à API oficial do WhatsApp (Meta). A gente te ajuda na configuração — você não precisa entender de tecnologia.</p></details>
+<details><summary>E se a cliente quiser falar comigo de verdade?</summary><p class="muted">Ela toca em “Falar com atendente” e a conversa cai pra você. O automático cuida do agendamento; o carinho continua sendo seu.</p></details>
+<details><summary>Funciona pra quem trabalha sozinha?</summary><p class="muted">Sim — o plano Essencial foi feito pra autônoma. Quando a equipe crescer, você sobe de plano sem perder a agenda.</p></details>
+<details><summary>Isso aqui já está funcionando de verdade?</summary><p class="muted">Esta página é uma <b>demonstração clicável</b>: a conversa de WhatsApp, os lembretes e os pagamentos são simulados e rotulados. Serve pra você sentir o fluxo antes de contratar a versão real.</p></details>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="cta">
+<h2 style="color:#fff">Pronta pra encher a agenda sem viver no celular?</h2>
+<p style="font-size:18px;color:#ffe4ee">Teste a demo agora — leva 1 minuto e não pede cadastro.</p>
+<a class="btn" href="index.html" style="background:#fff;color:#c2185b;box-shadow:0 14px 30px rgba(0,0,0,.25)">▶ Abrir demo clicável</a>
+</div></div></section>
+
+<footer><div class="wrap"><b style="color:#fff;font-size:20px">AgendaBela ✂️</b><br>
+Demonstração para cabeleireiro, salão e estética. Fotos e depoimentos ilustrativos (Unsplash / exemplos).<br>
+WhatsApp, lembretes e pagamentos nesta demo são simulados — sem integração real.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3800)}
+function choosePlan(p){toast('Plano '+p+' escolhido (demo). Na versão real, aqui abre o pagamento Pix/cartão. Antes, teste a demo clicável!')}
+function moveBA(v){const wrap=document.getElementById('afterWrap'),img=document.getElementById('afterImg'),box=document.getElementById('ba');
+ wrap.style.width=v+'%';img.style.width=box.clientWidth+'px';img.style.maxWidth='none'}
+window.addEventListener('resize',()=>moveBA(document.querySelector('.ba input').value));
+moveBA(55);
+</script></body></html>
