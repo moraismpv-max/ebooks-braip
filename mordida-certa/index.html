@@ -14,6 +14,9 @@ a{color:inherit}button{cursor:pointer;border:0;font:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08)}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:15px}
 .price{color:#ea580c;font-size:22px;font-weight:900}.add{background:#f97316;color:#fff;width:100%;padding:12px;border-radius:12px;font-weight:900}
+.editBtn{background:#fff7ed;color:#9a3412;border:2px dashed #f97316;width:100%;padding:10px;border-radius:12px;font-weight:900;margin-top:8px}
+.card img{cursor:pointer}.editedTag{background:#dcfce7;color:#166534;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+#ePreview{width:100%;height:210px;object-fit:cover;border-radius:14px;background:#f3f4f6}
 .view{display:none}.view.on{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}.kpi{background:#fff;padding:18px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.06)}.kpi b{font-size:28px;display:block}
 .order{background:#fff;border-left:6px solid #f97316;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,.06)}
@@ -29,26 +32,32 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-ra
 .qty button{width:32px;height:32px;border-radius:50%;background:#ffedd5;font-weight:900}
 .qr{width:190px;height:190px;margin:14px auto;background:repeating-conic-gradient(#111 0 10%,#fff 10% 20%);border:14px solid #fff;outline:2px solid #111;display:grid;place-items:center}.qr span{background:#fff;padding:8px;font-weight:900}
 .wa{background:#dcf8c6;padding:14px;border-radius:14px;white-space:pre-wrap;font-family:monospace;font-size:13px}
+.pixelGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.pixelCard{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:16px}.pixelCard h3{margin-top:0}.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.check input{width:auto;margin-top:4px}.eventLog{background:#111827;color:#e5e7eb;border-radius:14px;padding:14px;font-family:monospace;font-size:12px;max-height:260px;overflow:auto;white-space:pre-wrap}.okBox{background:#f0fdf4;border:2px solid #22c55e;border-radius:14px;padding:14px;margin:12px 0}
+.growthGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.growthCard{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:16px}.growthCard h3{margin-top:0}.mini{font-size:13px;color:#6b7280}.discount{color:#16a34a}.promo{background:linear-gradient(90deg,#fff7ed,#fef3c7);border:2px dashed #f97316;border-radius:16px;padding:14px;margin:14px 0}.due{border-left-color:#dc2626!important}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:800}.tag.off{background:#fee2e2;color:#991b1b}.tag.wait{background:#fef3c7;color:#92400e}
+.pixBox{background:#f0fdf4;border:2px solid #22c55e;border-radius:16px;padding:16px;margin:14px 0}.pixBox textarea{font-family:monospace;font-size:12px;min-height:86px;background:#fff}.warn{background:#fef2f2;border:2px solid #ef4444;border-radius:14px;padding:14px;margin:12px 0}
+.tableGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.tableCard{background:#fff;border:2px dashed #f97316;border-radius:20px;padding:18px;text-align:center}.tableCard img{width:190px;height:190px;max-width:100%}.tableCard small{word-break:break-all;color:#6b7280}.comboBox{background:linear-gradient(90deg,#fff7ed,#fef3c7);border:2px solid #f97316;border-radius:16px;padding:14px;margin:14px 0}.starsInput{display:flex;gap:6px;margin:10px 0}.starsInput button{font-size:36px;background:none;color:#d1d5db;line-height:1}.starsInput button.on{color:#f59e0b}.reviewStars{color:#f59e0b;letter-spacing:2px}.reportGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.reportCard{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:16px}.reportCard h3{margin-top:0}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;padding:13px 18px;border-radius:999px;display:none;z-index:60;font-weight:800}
 @media(max-width:640px){.hero{padding:38px 18px}th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body>
 <header class="top"><div class="logo">🍔 Mordida<span>Certa</span> <span class="badge">DEMONSTRAÇÃO</span></div>
 <nav class="nav">
 <button class="on" onclick="show('menu',this)">Cardápio</button><button onclick="show('kitchen',this)">Cozinha <span id="kCount"></span></button>
-<button onclick="show('delivery',this)">Entregas</button><button onclick="show('riders',this)">Motoboys</button><button onclick="show('plan',this)">Plano & Cobrança</button><button onclick="show('finance',this)">Pedidos & Financeiro</button>
-<a href="pagina-de-vendas.html" style="align-self:center;font-weight:800">Página de vendas →</a></nav></header>
+<button onclick="show('delivery',this)">Entregas</button><button onclick="show('riders',this)">Motoboys</button><button id="pixNav" onclick="show('pixStore',this)">💠 Pix da loja</button><button id="pixelNav" onclick="show('adsPixel',this)">📣 Anúncios / Pixel</button><button id="growthNav" onclick="show('growth',this)">🎁 Vender mais</button><button onclick="show('tables',this)">📷 QR nas mesas</button><button onclick="show('reviews',this)">⭐ Avaliações</button><button onclick="show('plan',this)">Plano & Cobrança</button><button onclick="show('finance',this)">📊 Relatórios de vendas</button>
+<button onclick="show('funcionarios',this)">👥 Funcionários</button><a href="pagina-de-vendas.html" style="align-self:center;font-weight:800">Página de vendas →</a></nav></header>
 
 <section class="hero"><h1>Seu cliente pede. A cozinha vê. O motoboy entrega.</h1>
-<p>Cardápio digital da <b>Lanchonete Sabor da Esquina</b> (loja fictícia). Monte o pedido e teste o fluxo completo. WhatsApp e Pix aqui são <b>simulados</b>.</p>
-<p>⭐ 4,9 ilustrativo &nbsp;•&nbsp; Entrega estimada 30–45 min &nbsp;•&nbsp; Aberto até 23h</p></section>
+<p>Cardápio digital da <b>Lanchonete Sabor da Esquina</b> (loja fictícia). Monte o pedido e teste o fluxo completo. No Pix simples, o cliente copia o código da <b>chave da própria loja</b>, paga no banco dele e manda o comprovante no WhatsApp — o dinheiro cai <b>direto na conta da lanchonete</b>, não fica guardado na Mordida Certa.</p>
+<p><span id="heroRating">⭐ 4,9 ilustrativo</span> &nbsp;•&nbsp; Entrega estimada 30–45 min &nbsp;•&nbsp; Aberto até 23h</p></section>
 
 <main class="wrap">
 <section id="menu" class="view on"><h2>Cardápio digital</h2>
+<p>👆 <b>Dono da loja:</b> toque na <b>foto</b> de qualquer item — ou no botão <b>“✏️ Editar foto e preço”</b> — para trocar a foto (do celular/computador ou por link) e o preço. Fica <b>salvo neste navegador</b>, mesmo fechando e abrindo de novo.</p>
+<button class="act" onclick="resetMenuEdits()">↩️ Voltar cardápio ao original</button><div id="tableBanner"></div><div id="comboBanner"></div><div id="promoBanner"></div>
 <div class="cats" id="cats"></div><div class="grid" id="products"></div></section>
 
 <section id="kitchen" class="view"><h2>👨‍🍳 Fila da cozinha</h2><p>Avance o status e veja entregas e financeiro atualizarem juntos.</p><div id="ordersKitchen"></div></section>
 
-<section id="delivery" class="view"><h2>🛵 Entrega / motoboy</h2><div id="ordersDelivery"></div></section>
+<section id="delivery" class="view"><h2>🛵 Entrega / motoboy</h2><p>Quando o motoboy toca em <b>Peguei</b> e permite a localização, o cliente acompanha ele no mapa pelo <b>link de rastreio</b> do pedido. Na demo, ao vivo no mesmo navegador; em outro aparelho, o motoboy envia o link pelo WhatsApp.</p><div id="ordersDelivery"></div></section>
 
 <section id="riders" class="view"><h2>🛵 Cadastro de motoboys</h2>
 <p>Cadastre o motoboy e envie o <b>link da tela dele</b> — sem instalar aplicativo e sem Play Store. Ele abre no celular, vê pedido e endereço, abre a rota e confirma <b>Peguei</b> e <b>Entreguei</b>.</p>
@@ -59,6 +68,103 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-ra
 <button class="act green" onclick="addRider()">Cadastrar motoboy</button>
 <p><small>WhatsApp aqui é só cadastro na demo; nenhuma mensagem é enviada.</small></p></div>
 <div id="riderList"></div></section>
+
+<section id="pixStore" class="view"><h2>💠 Pix simples da loja</h2>
+<p><b>Dono da lanchonete:</b> cadastre a <b>sua chave Pix</b> uma vez. No pedido, o sistema gera o <b>Pix copia e cola já com o valor total</b>; o cliente copia, paga no aplicativo do banco dele e envia o <b>comprovante no seu WhatsApp</b>. O dinheiro cai <b>direto na sua conta</b> — a Mordida Certa não guarda o dinheiro. Confira o recebimento no seu banco antes de liberar o preparo.</p>
+<div class="card" style="padding:18px;margin-bottom:16px"><h3>Dados de recebimento</h3>
+<label>Chave Pix da loja<input id="pixKey" placeholder="E-mail, celular com DDD, CPF/CNPJ ou chave aleatória" autocomplete="off"></label>
+<label>Nome do recebedor (como aparece no banco)<input id="pixName" placeholder="Ex.: Lanchonete Sabor da Esquina" maxlength="40"></label>
+<label>Cidade da loja<input id="pixCity" placeholder="Ex.: São Paulo" maxlength="30"></label>
+<label>WhatsApp da loja para receber o comprovante<input id="pixWhats" placeholder="(11) 99999-9999" inputmode="tel"></label>
+<div id="pixStatus"></div>
+<button class="act green" onclick="savePixStore()">💾 Salvar Pix da loja</button>
+<button class="act" onclick="clearPixStore()">Apagar dados</button>
+<p><small>Na demo, fica salvo só neste navegador. Na versão paga, fica salvo na conta da loja. Nunca cadastre senha do banco aqui — só a chave Pix pública de recebimento.</small></p></div>
+<div class="card" style="padding:18px"><h3>Como o cliente paga</h3><p>1) Monta o pedido e escolhe <b>Pix</b>.<br>2) Toca em <b>Copiar código Pix</b> e cola no banco (valor já vem preenchido).<br>3) Toca em <b>Enviar comprovante no WhatsApp</b>, anexa o comprovante e envia.<br>4) A loja confere no banco e libera o preparo. <b>Gateway com confirmação automática fica para a próxima etapa</b> — aí o sistema confirma sozinho, sem comprovante.</p></div></section>
+
+<section id="adsPixel" class="view"><h2>📣 Anúncios / Pixel da loja</h2>
+<p><b>Gerenciador de anúncios:</b> cole só o <b>ID</b> de cada plataforma — não precisa mexer em código. Se colar o código inteiro do pixel, a Mordida Certa tenta encontrar o ID dentro dele. Depois de salvar, os eventos de <b>carrinho, início do pedido, Pix gerado e compra/pedido confirmado</b> são enviados com valor em R$.</p>
+<div class="card" style="padding:18px;margin-bottom:16px"><h3>IDs de rastreamento</h3>
+<label class="check"><input type="checkbox" id="pixelEnabled" checked><span><b>Ativar rastreamento de anúncios</b><br><small>Desligue para pausar o envio sem apagar os IDs. Na versão comercial, respeitar consentimento/cookies e política de privacidade (LGPD).</small></span></label>
+<div class="pixelGrid">
+<div class="pixelCard"><h3>Meta Pixel</h3><p><small>Facebook / Instagram Ads. Ex.: 123456789012345</small></p><label>ID do Pixel<input id="pixelMeta" placeholder="Cole o ID ou o código do Meta Pixel" autocomplete="off"></label><label>Código de teste da Meta (opcional)<input id="pixelMetaTest" placeholder="TEST12345" autocomplete="off"></label></div>
+<div class="pixelCard"><h3>Google Ads</h3><p><small>Ex.: AW-123456789</small></p><label>ID do Google Ads<input id="pixelGoogleAds" placeholder="AW-..." autocomplete="off"></label><label>Rótulo da conversão de compra (opcional)<input id="pixelGoogleLabel" placeholder="Ex.: AbC-D_efGhIjKlMnOp" autocomplete="off"></label></div>
+<div class="pixelCard"><h3>Google Analytics 4</h3><p><small>Ex.: G-ABC123XYZ9</small></p><label>ID de medição GA4<input id="pixelGa4" placeholder="G-..." autocomplete="off"></label></div>
+<div class="pixelCard"><h3>TikTok Pixel</h3><p><small>Ex.: C123ABC456DEF789GHIJ</small></p><label>ID do TikTok Pixel<input id="pixelTiktok" placeholder="Cole o ID do TikTok Pixel" autocomplete="off"></label></div>
+<div class="pixelCard"><h3>Google Tag Manager</h3><p><small>Para outros pixels/tags. Ex.: GTM-ABC1234</small></p><label>ID do contêiner GTM<input id="pixelGtm" placeholder="GTM-..." autocomplete="off"></label><p><small>Todos os eventos também entram no <b>dataLayer</b> para o gerenciador usar.</small></p></div>
+</div>
+<h3>Eventos enviados</h3>
+<label class="check"><input type="checkbox" id="evCart" checked><span><b>Adicionou ao carrinho</b> — AddToCart / add_to_cart</span></label>
+<label class="check"><input type="checkbox" id="evCheckout" checked><span><b>Começou o pedido</b> — InitiateCheckout / begin_checkout</span></label>
+<label class="check"><input type="checkbox" id="evPix" checked><span><b>Pix gerado/copiado</b> — AddPaymentInfo + PixGerado / pix_generated</span></label>
+<label class="check"><input type="checkbox" id="evPurchase" checked><span><b>Pedido confirmado</b> — Purchase / purchase, com número do pedido e valor</span></label>
+<div id="pixelStatus"></div>
+<button class="act green" onclick="savePixels()">💾 Salvar e ativar pixels</button>
+<button class="act orange" onclick="testPixelEvent()">🧪 Enviar evento de teste</button>
+<button class="act" onclick="clearPixels()">Apagar IDs</button>
+<p><small>Na demo, IDs e registro de eventos ficam só neste navegador. Na versão paga, ficam na conta da loja e valem para todos os clientes. Nunca cole senha, token secreto ou chave de API aqui — só IDs públicos de pixel/tag.</small></p></div>
+<div class="card" style="padding:18px"><h3>Últimos eventos desta demo</h3><p><small>Use para conferir se o clique virou evento. “Sem destino” significa que nenhum ID válido estava salvo/ativado.</small></p><div id="pixelLog" class="eventLog">Nenhum evento ainda.</div><button class="act" onclick="clearPixelLog()">Limpar registro</button></div>
+</section>
+
+
+<section id="growth" class="view"><h2>🎁 Vender mais — cupom, fidelidade, bairro e recuperação</h2>
+<p><b>Dono da loja:</b> configure uma vez e o cliente usa direto no carrinho. Cupom e pontos já entram no <b>total e no Pix</b>; taxa muda conforme o <b>bairro</b>; pedido pode ser <b>agendado</b>; e quem abandona o carrinho <b>com consentimento</b> entra na lista de recuperação no WhatsApp.</p>
+<div class="growthGrid">
+<div class="growthCard"><h3>🎟️ Cupons de desconto</h3>
+<label>Código do cupom<input id="gCouponCode" placeholder="Ex.: BEMVINDO10" autocomplete="off"></label>
+<label>Tipo<select id="gCouponType"><option value="percent">% de desconto no subtotal</option><option value="fixed">R$ de desconto no subtotal</option><option value="free_delivery">Frete grátis</option></select></label>
+<label>Valor (% ou R$)<input id="gCouponValue" inputmode="decimal" placeholder="Ex.: 10"></label>
+<label>Pedido mínimo — subtotal (R$)<input id="gCouponMin" inputmode="decimal" placeholder="Ex.: 30,00"></label>
+<label>Validade (opcional)<input id="gCouponExpires" type="date"></label>
+<button class="act green" onclick="addCoupon()">➕ Criar cupom</button>
+<p class="mini">Teste no carrinho: <b>BEMVINDO10</b> (10% acima de R$ 30), <b>FRETEGRATIS</b> (acima de R$ 50) e <b>VOLTA10</b> (recuperação).</p>
+<div id="couponList"></div></div>
+
+<div class="growthCard"><h3>⭐ Fidelidade por pontos</h3>
+<label class="check"><input type="checkbox" id="gLoyaltyEnabled"><span><b>Ativar fidelidade</b><br><small>Cliente se identifica pelo WhatsApp no carrinho.</small></span></label>
+<label>Pontos por R$ 1 gasto<input id="gPointsPerReal" inputmode="decimal" placeholder="Ex.: 1"></label>
+<label>Pontos para resgatar<input id="gRedeemPoints" inputmode="numeric" placeholder="Ex.: 100"></label>
+<label>Valor do resgate (R$)<input id="gRedeemValue" inputmode="decimal" placeholder="Ex.: 10,00"></label>
+<button class="act green" onclick="saveLoyaltySettings()">💾 Salvar fidelidade</button>
+<p class="mini">Para testar o resgate, use no carrinho o WhatsApp demo <b>(11) 90000-0000</b> — ele já começa com pontos. Um resgate por pedido; pontos novos entram quando o pedido é confirmado.</p>
+<div id="loyaltyList"></div></div>
+
+<div class="growthCard"><h3>📍 Taxa de entrega por bairro</h3>
+<label>Bairro<input id="gNeighName" placeholder="Ex.: Jardim das Flores"></label>
+<label>Taxa de entrega (R$)<input id="gNeighFee" inputmode="decimal" placeholder="Ex.: 8,00"></label>
+<label>Pedido mínimo — subtotal (R$)<input id="gNeighMin" inputmode="decimal" placeholder="Ex.: 20,00"></label>
+<label>Tempo estimado<input id="gNeighEta" placeholder="Ex.: 35–50 min"></label>
+<button class="act green" onclick="addNeighborhood()">➕ Adicionar bairro</button>
+<p class="mini">Retirada no balcão continua sem taxa. Se o subtotal ficar abaixo do mínimo do bairro, o sistema avisa antes de finalizar.</p>
+<div id="neighList"></div></div>
+
+<div class="growthCard"><h3>💬 Recuperação no WhatsApp</h3>
+<label class="check"><input type="checkbox" id="gRecoveryEnabled"><span><b>Ativar recuperação de carrinho</b><br><small>Só entra quem deixar WhatsApp e marcar o consentimento no carrinho.</small></span></label>
+<label>Esperar quantos minutos para chamar de volta?<input id="gRecoveryDelay" inputmode="numeric" placeholder="Ex.: 15"></label>
+<label>Cupom oferecido na mensagem<input id="gRecoveryCoupon" placeholder="Ex.: VOLTA10" autocomplete="off"></label>
+<label>Mensagem<textarea id="gRecoveryMessage" rows="4"></textarea></label>
+<p class="mini">Atalhos na mensagem: <b>{nome}</b>, <b>{itens}</b>, <b>{total}</b> e <b>{cupom}</b>.</p>
+<button class="act green" onclick="saveRecoverySettings()">💾 Salvar recuperação</button>
+<button class="act orange" onclick="simulateAbandoned()">🧪 Simular carrinho abandonado</button>
+<p class="mini">Na demo, o botão abre o WhatsApp com a mensagem pronta e marca como <b>“mensagem aberta”</b> — ele não finge que enviou sozinho. Na versão paga, com API oficial e consentimento, dá para automatizar o disparo.</p>
+<div id="recoveryList"></div></div>
+</div>
+<p class="mini">Na demo, cupons, pontos, bairros e recuperações ficam salvos só neste navegador. Na versão paga, ficam na conta da loja (backend), valem em qualquer aparelho e o resgate/cupom é conferido no servidor para ninguém reutilizar o mesmo desconto.</p>
+</section>
+
+<section id="tables" class="view"><h2>📷 QR Code nas mesas</h2>
+<p><b>Dono da loja:</b> imprima um cartão para cada mesa. O cliente aponta a câmera, o cardápio abre já identificado como <b>Mesa 1, Mesa 2…</b>, ele monta o pedido e a cozinha vê de qual mesa veio — sem garçom anotando e sem taxa de entrega.</p>
+<div class="card" style="padding:18px;margin-bottom:16px"><h3>Quantas mesas?</h3>
+<label>Número de mesas (1 a 30)<input id="tableCount" inputmode="numeric" placeholder="Ex.: 8"></label>
+<button class="act green" onclick="saveTableCount()">💾 Gerar cartões das mesas</button>
+<button class="act orange" onclick="printTables()">🖨️ Imprimir cartões</button>
+<p class="mini">Na demo, a imagem do QR é gerada por serviço externo de QR (precisa de internet para desenhar) e o link vai impresso embaixo como reserva. Na versão paga, o QR é gerado no próprio sistema, com o domínio da loja. Teste: abra o link de uma mesa, monte um pedido e veja “Mesa” no carrinho e na cozinha.</p></div>
+<div id="tableCards" class="tableGrid"></div></section>
+
+<section id="reviews" class="view"><h2>⭐ Avaliações dos clientes</h2>
+<p>Depois que o pedido é <b>Entregue</b>, o cliente avalia com estrelas e comentário — pelo botão no pedido ou pelo <b>link de avaliação</b> que a loja manda no WhatsApp. A média aparece no topo do cardápio.</p>
+<div id="reviewSummary"></div><div id="reviewList"></div>
+<p class="mini">Na demo, avaliações ficam só neste navegador e as primeiras são exemplos rotulados. Na versão paga, ficam na conta da loja, com link único por pedido (uma avaliação por pedido) e resposta da loja.</p></section>
 
 <section id="plan" class="view"><h2>💳 Plano por tamanho — como cobra</h2>
 <p>O sistema mede sozinho: <b>pedidos no mês + motoboys cadastrados + lojas</b>. A lanchonete não precisa declarar se é pequena ou grande — o contador mostra. Cobrança: <b>assinatura mensal</b> no Pix recorrente ou cartão, renovando todo mês; passou do limite, o sistema avisa e sugere upgrade antes de travar pedido.</p>
@@ -75,10 +181,43 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-ra
 <div class="card" style="padding:18px"><h3>Grande</h3><p class="price">R$ 149,90<small>/mês</small></p><p>Acima de <b>1.000 pedidos/mês</b><br>Mais motoboys e/ou mais lojas<br>Tudo da Média + relatórios e suporte prioritário</p></div>
 </div></section>
 
-<section id="finance" class="view"><h2>📊 Pedidos do dia & financeiro simples</h2>
+<section id="finance" class="view"><h2>📊 Relatório de vendas</h2>
+<p>Veja quanto vendeu, o que mais sai, como o cliente pagou e por onde pediu (entrega, retirada ou <b>QR na mesa</b>). Os números vêm dos pedidos desta demo e atualizam quando um pedido novo entra.</p>
+<div class="card" style="padding:18px;margin-bottom:16px"><label>Período<select id="reportPeriod" onchange="reportPeriod=this.value;renderReport()"><option value="today">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="all">Todos os pedidos da demo</option></select></label>
+<button class="act green" onclick="downloadSalesCsv()">⬇️ Exportar pedidos em CSV (planilha)</button>
+<p class="mini">Na demo, pedidos antigos sem data contam como de hoje. Na versão paga, o relatório usa a data real de cada pedido, fecha o caixa por dia/turno e exporta para o contador.</p></div>
 <div class="kpis" id="kpis"></div>
-<div class="card" style="padding:18px;margin-bottom:18px"><h3>Vendas por horário (demo)</h3><div id="chart"></div></div>
+<div class="reportGrid" style="margin-bottom:18px">
+<div class="reportCard"><h3>🏆 Itens que mais vendem</h3><div id="reportTop"></div></div>
+<div class="reportCard"><h3>💳 Pagamento e canal</h3><div id="reportChannels"></div></div>
+<div class="reportCard"><h3>🎁 Descontos e entrega</h3><div id="reportDiscounts"></div></div>
+</div>
+<div class="card" style="padding:18px;margin-bottom:18px"><h3>Vendas por horário</h3><div id="chart"></div></div>
 <table><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Status</th><th>Total</th></tr></thead><tbody id="tbody"></tbody></table>
+</section>
+
+<section id="funcionarios" class="view"><h2>👥 Funcionários e seus clientes</h2>
+<p class="mini"><b>Dono da loja:</b> jogue o cliente para o funcionário certo — ex.: <b>pedido da Ana para a Helena atender</b>. A Helena abre o <b>link dela no celular</b>, vê só os clientes dela e confirma <b>item/pedido e preço</b> com um toque. Sem embolar.</p>
+<div id="empPhoneBanner"></div>
+<div class="growthGrid">
+<div class="card" style="padding:18px"><h3>1) Cadastrar funcionário(a)</h3>
+<label>Nome<input id="empName" placeholder="Ex.: Helena"></label>
+<label>WhatsApp (para receber o link)<input id="empPhone" inputmode="tel" placeholder="(11) 99999-9999"></label>
+<label>Função<input id="empRole" placeholder="Ex.: Atendente / caixa"></label>
+<button class="act green" onclick="empAdd()">➕ Cadastrar funcionário(a)</button>
+<p class="mini" style="font-size:13px">Cada funcionário tem um link próprio. Na demo, os dados ficam neste navegador; na versão paga, cada um entra com login na conta da loja e vê só os clientes dele em qualquer aparelho.</p></div>
+<div class="card" style="padding:18px"><h3>2) Dono joga o cliente para o funcionário</h3>
+<label>Cliente<input id="empClient" placeholder="Ex.: Ana Paula"></label>
+<label>Para quem vai?<select id="empAssignTo"></select></label>
+<label>Item / pedido<select id="empItem" onchange="empFillPrice()"></select></label>
+<label>Preço confirmado (R$)<input id="empPrice" inputmode="decimal" placeholder="Ex.: 120 ou 89,90"></label>
+<label>Horário / detalhe<input id="empWhen" placeholder="Ex.: Hoje às 19h • mesa 3 / retirada"></label>
+<button class="act green" onclick="empAssign()">➡️ Passar cliente e avisar no link dela</button>
+<p class="mini" style="font-size:13px">O preço já vem do cardápio; se combinou outro valor, é só corrigir antes de passar. A funcionária confirma esse preço na tela dela.</p></div>
+</div>
+<div class="card" style="padding:18px;margin-top:16px"><h3>3) Tela de cada funcionário(a)</h3>
+<label>Ver como:<select id="empFilter" onchange="empRender()"><option value="">Todos os funcionários (visão do dono)</option></select></label>
+<div id="empList"></div></div>
 </section>
 </main>
 
@@ -98,11 +237,18 @@ const PRODUCTS=[
 {id:6,cat:'Bebidas',name:'Milk-shake Morango',desc:'400ml, feito com sorvete e calda de morango.',price:17.9,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'},
 {id:7,cat:'Bebidas',name:'Suco Natural Laranja',desc:'500ml, espremido na hora.',price:11.9,img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80'},
 {id:8,cat:'Sobremesas',name:'Brownie com Sorvete',desc:'Brownie quente, sorvete de creme e chocolate.',price:18.9,img:'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=800&q=80'}];
+const ORIGINALS=JSON.parse(JSON.stringify(PRODUCTS));
+const MENU_KEY='mordida-certa-cardapio';
+let productEdits={};try{productEdits=JSON.parse(localStorage.getItem(MENU_KEY))||{}}catch(e){}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function applyEdits(){PRODUCTS.forEach(p=>{let o=ORIGINALS.find(x=>x.id===p.id);p.price=o.price;p.img=o.img;let e=productEdits[p.id];if(e){if(typeof e.price==='number'&&e.price>=0)p.price=e.price;if(e.img)p.img=e.img}})}
+function persistEdits(){try{localStorage.setItem(MENU_KEY,JSON.stringify(productEdits));return true}catch(e){return false}}
+applyEdits();
 let cart={}, cat='Todos', seq=1048;
 let orders=[
-{id:1045,customer:'Mariana (exemplo)',items:'1x Smash da Casa, 1x Fritas',total:46.8,pay:'Pix simulado',status:'Preparando',address:'Rua das Flores, 123',rider:'Não atribuído',time:'19:12'},
+{id:1045,customer:'Mariana (exemplo)',items:'1x Smash da Casa, 1x Fritas',total:46.8,pay:'Pix',status:'Preparando',address:'Rua das Flores, 123',rider:'Não atribuído',time:'19:12'},
 {id:1046,customer:'Carlos (exemplo)',items:'1x Combo Família',total:89.9,pay:'Cartão na entrega',status:'Pronto',address:'Av. Central, 850',rider:'Rafael (exemplo)',time:'19:20'},
-{id:1047,customer:'Ana (exemplo)',items:'2x Frango Crocante, 2x Suco',total:77.6,pay:'Pix simulado',status:'Saiu para entrega',address:'Rua do Parque, 45',rider:'Rafael (exemplo)',time:'19:28'},
+{id:1047,customer:'Ana (exemplo)',items:'2x Frango Crocante, 2x Suco',total:77.6,pay:'Pix',status:'Saiu para entrega',address:'Rua do Parque, 45',rider:'Rafael (exemplo)',time:'19:28'},
 {id:1044,customer:'João (exemplo)',items:'1x X-Bacon, 1x Milk-shake',total:50.8,pay:'Dinheiro',status:'Entregue',address:'Retirada no balcão',rider:'—',time:'18:55'}];
 let riders=[{name:'Rafael (exemplo)',phone:'(11) 90000-0001',plate:'ABC1D23',active:true},{name:'Lucas (exemplo)',phone:'(11) 90000-0002',plate:'XYZ9A87',active:true}];
 let plan='pequena', monthOrders=278, storeCount=1;
@@ -110,52 +256,515 @@ const PLANS={pequena:{name:'Pequena',price:49.90,limit:300,riders:2,stores:1},me
 function save(){try{localStorage.setItem('mordida-certa-demo',JSON.stringify({orders,riders,plan,monthOrders,storeCount,seq}))}catch(e){}}
 function load(){try{let d=JSON.parse(localStorage.getItem('mordida-certa-demo'));if(d){orders=d.orders||orders;riders=d.riders||riders;plan=d.plan||plan;monthOrders=d.monthOrders??monthOrders;storeCount=d.storeCount||1;seq=d.seq||seq}}catch(e){}}
 load();
-const NEXT={'Novo':'Preparando','Preparando':'Pronto','Pronto':'Saiu para entrega','Saiu para entrega':'Entregue'};
+const NEXT={'Agendado':'Novo','Novo':'Preparando','Preparando':'Pronto','Pronto':'Saiu para entrega','Saiu para entrega':'Entregue'};
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function show(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');render()}
 function renderCats(){let cats=['Todos',...new Set(PRODUCTS.map(p=>p.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';render()">${c}</button>`).join('')}
 function renderProducts(){document.getElementById('products').innerHTML=PRODUCTS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>`
-<article class="card"><img src="${p.img}" alt="${p.name}"><div><small>${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p><p class="price">${money(p.price)}</p>
-<button class="add" onclick="add(${p.id})">Adicionar +</button></div></article>`).join('')}
+<article class="card"><img src="${esc(p.img)}" alt="${esc(p.name)}" title="Toque para editar foto e preço" onclick="openEditor(${p.id})"><div><small>${esc(p.cat)}</small>${productEdits[p.id]?' <span class="editedTag">editado ✓</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><p class="price">${money(p.price)}</p>
+<button class="add" onclick="add(${p.id})">Adicionar +</button>
+<button class="editBtn" onclick="openEditor(${p.id})">✏️ Editar foto e preço</button></div></article>`).join('')}
+let editingId=null,pendingImg='';
+function openEditor(id){let p=PRODUCTS.find(x=>x.id===id);if(!p)return;editingId=id;pendingImg=p.img;
+document.getElementById('modalBox').innerHTML=`<h2>✏️ Editar: ${esc(p.name)}</h2>
+<img id="ePreview" src="${esc(p.img)}" alt="Foto atual de ${esc(p.name)}">
+<label>📷 Trocar foto — escolher do celular/computador<input type="file" id="eFile" accept="image/*" onchange="pickPhoto(this)"></label>
+<label>…ou colar o link (URL) da foto<input id="eUrl" placeholder="https://…" value="${p.img.startsWith('data:')?'':esc(p.img)}" oninput="urlPhoto(this.value)"></label>
+<label>💰 Preço (R$)<input id="ePrice" inputmode="decimal" value="${p.price.toFixed(2).replace('.',',')}"></label>
+<p><small>Fica salvo neste navegador (demo). Na versão paga, salva na conta da loja e aparece para todos os clientes.</small></p>
+<button class="add" onclick="saveEditor()">💾 Salvar foto e preço</button>
+<button class="act" onclick="restoreItem(${p.id})">↩️ Voltar este item ao original</button>
+<button class="act" onclick="closeModal()">Cancelar</button>`;
+document.getElementById('modal').classList.add('on')}
+function setPreview(src){pendingImg=src;let im=document.getElementById('ePreview');if(im)im.src=src}
+function urlPhoto(v){v=v.trim();if(v)setPreview(v)}
+function pickPhoto(input){let f=input.files&&input.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Escolha um arquivo de imagem 📷');
+let url=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{let max=900,sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+c.width=Math.max(1,Math.round(im.width*sc));c.height=Math.max(1,Math.round(im.height*sc));
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+setPreview(c.toDataURL('image/jpeg',.82));let u=document.getElementById('eUrl');if(u)u.value='';toast('Foto nova pronta — toque em Salvar 💾')};
+im.onerror=()=>{URL.revokeObjectURL(url);toast('Não consegui abrir essa foto 😕')};im.src=url}
+function saveEditor(){let p=PRODUCTS.find(x=>x.id===editingId);if(!p)return;
+let raw=document.getElementById('ePrice').value.trim().replace(/\./g,'').replace(',','.');
+let price=parseFloat(raw);if(isNaN(price)||price<0)return toast('Digite um preço válido, ex.: 29,90');
+if(!pendingImg)return toast('Escolha uma foto 📷');
+let before=JSON.stringify(productEdits);
+productEdits[p.id]={price:Math.round(price*100)/100,img:pendingImg};
+if(!persistEdits()){productEdits=JSON.parse(before);applyEdits();return toast('Foto grande demais para salvar neste navegador 😕 Tente outra foto')}
+applyEdits();closeModal();render();toast('✅ '+p.name+' atualizado: '+money(p.price)+' — salvo neste navegador')}
+function restoreItem(id){delete productEdits[id];persistEdits();applyEdits();closeModal();render();toast('Item voltou ao original ↩️')}
+function resetMenuEdits(){productEdits={};try{localStorage.removeItem(MENU_KEY)}catch(e){}applyEdits();render();toast('Cardápio voltou ao original ↩️')}
+
+const PIX_STORE_KEY='mordida-certa-pix-loja';
+let pixStore={key:'',name:'',city:'',whats:''};
+try{pixStore={...pixStore,...(JSON.parse(localStorage.getItem(PIX_STORE_KEY))||{})}}catch(e){}
+function onlyDigits(v){return String(v||'').replace(/\D/g,'')}
+function validCpf(d){if(d.length!==11||/^(\d)\1+$/.test(d))return false;for(let t=9;t<11;t++){let sum=0;for(let i=0;i<t;i++)sum+=+d[i]*(t+1-i);let r=(sum*10)%11;if(r===10)r=0;if(r!==+d[t])return false}return true}
+function validCnpj(d){if(d.length!==14||/^(\d)\1+$/.test(d))return false;let calc=len=>{let sum=0,pos=len-7;for(let i=0;i<len;i++){sum+=+d[i]*pos--;if(pos<2)pos=9}let r=sum%11;return r<2?0:11-r};return calc(12)===+d[12]&&calc(13)===+d[13]}
+function normalizePixKey(raw){let k=String(raw||'').trim();if(!k)return{error:'Digite a chave Pix da loja'};
+ if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k))return{key:k.toLowerCase(),type:'e-mail'};
+ if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k))return{key:k.toLowerCase(),type:'chave aleatória'};
+ let d=onlyDigits(k);
+ if(k.startsWith('+')||k.includes('(')){if(d.length===10||d.length===11)d='55'+d;if(d.length===12||d.length===13)return{key:'+'+d,type:'celular'};return{error:'Celular Pix precisa ter DDD + número'}}
+ if(d.length===11&&validCpf(d))return{key:d,type:'CPF'};
+ if(d.length===14&&validCnpj(d))return{key:d,type:'CNPJ'};
+ if(d.length===10||d.length===11)return{key:'+55'+d,type:'celular'};
+ return{error:'Chave Pix não reconhecida. Confira e-mail, celular com DDD, CPF/CNPJ ou chave aleatória'}};
+function normalizeWhats(raw){let d=onlyDigits(raw);if(d.length===10||d.length===11)d='55'+d;return(d.length===12||d.length===13)?d:''}
+function pixConfigured(){return !!(pixStore.key&&pixStore.name&&pixStore.city)}
+function emv(id,value){value=String(value);return id+String(value.length).padStart(2,'0')+value}
+function pixText(v,max){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toUpperCase().slice(0,max)}
+function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}return crc.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(amount,txid){let gui=emv('00','br.gov.bcb.pix')+emv('01',pixStore.key);
+ let payload=emv('00','01')+emv('01','11')+emv('26',gui)+emv('52','0000')+emv('53','986')+emv('54',Number(amount).toFixed(2))+emv('58','BR')+emv('59',pixText(pixStore.name,25))+emv('60',pixText(pixStore.city,15))+emv('62',emv('05',String(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***'))+'6304';
+ return payload+crc16(payload)}
+function waLink(text){let d=normalizeWhats(pixStore.whats);return d?'https://wa.me/'+d+'?text='+encodeURIComponent(text):''}
+function copyText(text,msg){let done=()=>toast(msg||'Copiado ✅');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done))}else fallbackCopy(text,done)}
+function fallbackCopy(text,done){let ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Selecione o código e copie manualmente')}ta.remove()}
+function renderPixStore(){let ids={pixKey:'key',pixName:'name',pixCity:'city',pixWhats:'whats'};
+ for(let id in ids){let el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=pixStore[ids[id]]||''}
+ let st=document.getElementById('pixStatus');if(!st)return;
+ st.innerHTML=pixConfigured()?`<div class="pixBox">✅ <b>Pix ligado.</b> Recebedor: <b>${esc(pixStore.name)}</b> • Chave: <b>${esc(pixStore.key)}</b>${normalizeWhats(pixStore.whats)?' • WhatsApp do comprovante: <b>'+esc(pixStore.whats)+'</b>':'<br>⚠️ Falta o WhatsApp para o cliente enviar o comprovante.'}</div>`:'<div class="warn">⚠️ <b>Pix ainda não cadastrado.</b> Preencha a chave da loja para o cliente conseguir pagar.</div>'}
+function savePixStore(){let nk=normalizePixKey(document.getElementById('pixKey').value);
+ if(nk.error)return toast(nk.error);
+ let name=document.getElementById('pixName').value.trim(),city=document.getElementById('pixCity').value.trim(),whats=document.getElementById('pixWhats').value.trim();
+ if(name.length<3)return toast('Digite o nome do recebedor');
+ if(city.length<2)return toast('Digite a cidade da loja');
+ if(whats&&!normalizeWhats(whats))return toast('WhatsApp precisa ter DDD + número');
+ pixStore={key:nk.key,name,city,whats};
+ try{localStorage.setItem(PIX_STORE_KEY,JSON.stringify(pixStore))}catch(e){return toast('Não consegui salvar neste navegador')}
+ renderPixStore();toast('✅ Pix da loja salvo ('+nk.type+'). O dinheiro cai direto na sua conta.')}
+function clearPixStore(){pixStore={key:'',name:'',city:'',whats:''};try{localStorage.removeItem(PIX_STORE_KEY)}catch(e){}renderPixStore();toast('Dados do Pix apagados')}
+
+const PIXEL_KEY='mordida-certa-pixels',PIXEL_LOG_KEY='mordida-certa-pixel-log';
+let pixelCfg={enabled:true,meta:'',metaTest:'',googleAds:'',googleLabel:'',ga4:'',tiktok:'',gtm:'',events:{cart:true,checkout:true,pix:true,purchase:true}};
+try{let saved=JSON.parse(localStorage.getItem(PIXEL_KEY));if(saved)pixelCfg={...pixelCfg,...saved,events:{...pixelCfg.events,...(saved.events||{})}}}catch(e){}
+let pixelLog=[];try{pixelLog=JSON.parse(localStorage.getItem(PIXEL_LOG_KEY))||[]}catch(e){}
+let pixelLoaded={},pendingOrderEvent=null,pageViewSent=false;
+function captureCampaign(){try{let q=new URLSearchParams(location.search),d={};['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid','ttclid'].forEach(k=>{if(q.get(k))d[k]=q.get(k)});if(Object.keys(d).length)localStorage.setItem('mordida-certa-campanha',JSON.stringify(d));return JSON.parse(localStorage.getItem('mordida-certa-campanha')||'{}')}catch(e){return{}}}
+let campaignData=captureCampaign();
+function extractPixelId(kind,raw){let v=String(raw||'').trim();if(!v)return'';
+ let patterns={meta:/(?:fbq\s*\(\s*['"]init['"]\s*,\s*['"])?(\d{10,20})/,googleAds:/(AW-\d{6,15})/i,ga4:/(G-[A-Z0-9]{6,20})/i,tiktok:/(?:ttq\.load\s*\(\s*['"])?([A-Z0-9]{15,30})/i,gtm:/(GTM-[A-Z0-9]{5,15})/i};
+ let m=v.match(patterns[kind]);if(!m)return null;let id=m[1];return kind==='meta'?id:id.toUpperCase()}
+function validPixelCfg(c){let checks=[['meta',/^\d{10,20}$/,'Meta Pixel precisa ter só números (10 a 20 dígitos)'],['googleAds',/^AW-\d{6,15}$/,'Google Ads precisa começar com AW-'],['ga4',/^G-[A-Z0-9]{6,20}$/,'GA4 precisa começar com G-'],['tiktok',/^[A-Z0-9]{15,30}$/,'TikTok Pixel parece incompleto'],['gtm',/^GTM-[A-Z0-9]{5,15}$/,'GTM precisa começar com GTM-']];
+ for(let [k,re,msg] of checks)if(c[k]&&!re.test(c[k]))return msg;
+ if(c.googleLabel&&!/^[A-Za-z0-9_-]{5,80}$/.test(c.googleLabel))return'Rótulo de conversão do Google parece inválido';
+ if(c.metaTest&&!/^[A-Za-z0-9_-]{3,80}$/.test(c.metaTest))return'Código de teste da Meta parece inválido';
+ return''}
+function pixelDestinations(){let d=[];if(!pixelCfg.enabled)return d;if(pixelCfg.meta)d.push('Meta');if(pixelCfg.googleAds)d.push('Google Ads');if(pixelCfg.ga4)d.push('GA4');if(pixelCfg.tiktok)d.push('TikTok');if(pixelCfg.gtm)d.push('GTM/dataLayer');return d}
+function loadScriptOnce(src,key){if(pixelLoaded[key]||document.querySelector('script[data-pixel="'+key+'"]'))return;pixelLoaded[key]=true;let s=document.createElement('script');s.async=true;s.src=src;s.dataset.pixel=key;document.head.appendChild(s)}
+function initPixels(){if(!pixelCfg.enabled)return;
+ window.dataLayer=window.dataLayer||[];
+ if(pixelCfg.meta){if(!window.fbq){let n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=true;n.version='2.0';n.queue=[];window._fbq=window._fbq||n;loadScriptOnce('https://connect.facebook.net/en_US/fbevents.js','meta')}if(pixelLoaded.metaId!==pixelCfg.meta){fbq('init',pixelCfg.meta);pixelLoaded.metaId=pixelCfg.meta}}
+ if(pixelCfg.googleAds||pixelCfg.ga4){window.gtag=window.gtag||function(){dataLayer.push(arguments)};let gid=pixelCfg.ga4||pixelCfg.googleAds;loadScriptOnce('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gid),'gtag');if(pixelLoaded.gtagId!==gid){gtag('js',new Date());pixelLoaded.gtagId=gid}if(pixelCfg.ga4&&pixelLoaded.ga4Id!==pixelCfg.ga4){gtag('config',pixelCfg.ga4);pixelLoaded.ga4Id=pixelCfg.ga4}if(pixelCfg.googleAds&&pixelLoaded.adsId!==pixelCfg.googleAds){gtag('config',pixelCfg.googleAds);pixelLoaded.adsId=pixelCfg.googleAds}}
+ if(pixelCfg.tiktok){if(!window.ttq){let t=window.ttq=[];t.methods=['load','page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];t.setAndDefer=function(e,n){e[n]=function(){e.push([n].concat([].slice.call(arguments,0)))}};t.methods.forEach(m=>t.setAndDefer(t,m))}if(pixelLoaded.tiktokId!==pixelCfg.tiktok){ttq.load(pixelCfg.tiktok);pixelLoaded.tiktokId=pixelCfg.tiktok;loadScriptOnce('https://analytics.tiktok.com/i18n/pixel/events.js?sdkid='+encodeURIComponent(pixelCfg.tiktok)+'&lib=ttq','tiktok')}}
+ if(pixelCfg.gtm&&pixelLoaded.gtmId!==pixelCfg.gtm){dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});loadScriptOnce('https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(pixelCfg.gtm),'gtm');pixelLoaded.gtmId=pixelCfg.gtm}}
+function logPixelEvent(name,data,dests){let entry={at:new Date().toLocaleTimeString('pt-BR'),event:name,value:data&&data.value,order:data&&data.order_id,destinations:dests.length?dests:['sem destino']};pixelLog.unshift(entry);pixelLog=pixelLog.slice(0,20);try{localStorage.setItem(PIXEL_LOG_KEY,JSON.stringify(pixelLog))}catch(e){}renderPixelLog()}
+function renderPixelLog(){let el=document.getElementById('pixelLog');if(!el)return;el.textContent=pixelLog.length?pixelLog.map(e=>e.at+' • '+e.event+(e.order?' • pedido #'+e.order:'')+(typeof e.value==='number'?' • '+money(e.value):'')+' → '+e.destinations.join(', ')).join('\n'):'Nenhum evento ainda.'}
+function renderPixels(){let ids={pixelMeta:'meta',pixelMetaTest:'metaTest',pixelGoogleAds:'googleAds',pixelGoogleLabel:'googleLabel',pixelGa4:'ga4',pixelTiktok:'tiktok',pixelGtm:'gtm'};
+ for(let id in ids){let el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=pixelCfg[ids[id]]||''}
+ let en=document.getElementById('pixelEnabled');if(en&&document.activeElement!==en)en.checked=!!pixelCfg.enabled;
+ [['evCart','cart'],['evCheckout','checkout'],['evPix','pix'],['evPurchase','purchase']].forEach(([id,k])=>{let el=document.getElementById(id);if(el&&document.activeElement!==el)el.checked=!!pixelCfg.events[k]});
+ let st=document.getElementById('pixelStatus'),dests=pixelDestinations();if(st)st.innerHTML=dests.length?`<div class="okBox">✅ <b>Pixel ligado:</b> ${esc(dests.join(' • '))}${campaignData.utm_campaign?' • campanha detectada: <b>'+esc(campaignData.utm_campaign)+'</b>':''}</div>`:'<div class="warn">⚠️ <b>Nenhum pixel ativo.</b> Cole pelo menos um ID e toque em Salvar.</div>';
+ renderPixelLog()}
+function savePixels(){let raw={meta:document.getElementById('pixelMeta').value,googleAds:document.getElementById('pixelGoogleAds').value,ga4:document.getElementById('pixelGa4').value,tiktok:document.getElementById('pixelTiktok').value,gtm:document.getElementById('pixelGtm').value};
+ let cfg={enabled:document.getElementById('pixelEnabled').checked,metaTest:document.getElementById('pixelMetaTest').value.trim(),googleLabel:document.getElementById('pixelGoogleLabel').value.trim(),events:{cart:document.getElementById('evCart').checked,checkout:document.getElementById('evCheckout').checked,pix:document.getElementById('evPix').checked,purchase:document.getElementById('evPurchase').checked}};
+ for(let k in raw){let id=extractPixelId(k,raw[k]);if(raw[k].trim()&&!id)return toast('Não reconheci o ID de '+k+' — confira e cole de novo');cfg[k]=id||''}
+ let err=validPixelCfg(cfg);if(err)return toast(err);
+ if(!cfg.meta&&!cfg.googleAds&&!cfg.ga4&&!cfg.tiktok&&!cfg.gtm)return toast('Cole pelo menos um ID de pixel/tag');
+ pixelCfg=cfg;try{localStorage.setItem(PIXEL_KEY,JSON.stringify(pixelCfg))}catch(e){return toast('Não consegui salvar neste navegador')}
+ initPixels();renderPixels();toast('✅ Pixels salvos: '+pixelDestinations().join(', '));trackEvent('page_view',{test:false})}
+function clearPixels(){pixelCfg={enabled:true,meta:'',metaTest:'',googleAds:'',googleLabel:'',ga4:'',tiktok:'',gtm:'',events:{cart:true,checkout:true,pix:true,purchase:true}};try{localStorage.removeItem(PIXEL_KEY)}catch(e){}renderPixels();toast('IDs de pixel apagados (recarregue para descarregar scripts já abertos)')}
+function clearPixelLog(){pixelLog=[];try{localStorage.removeItem(PIXEL_LOG_KEY)}catch(e){}renderPixelLog()}
+function testPixelEvent(){initPixels();trackEvent('page_view',{test:true});toast(pixelDestinations().length?'🧪 Evento de teste enviado — confira no gerenciador':'⚠️ Salve um ID válido antes do teste')}
+function trackEvent(name,data={}){let gate={add_to_cart:'cart',begin_checkout:'checkout',pix_generated:'pix',pix_copied:'pix',purchase:'purchase'}[name];
+ let dests=pixelDestinations();if(gate&&!pixelCfg.events[gate])dests=[];
+ let payload={currency:'BRL',value:typeof data.value==='number'?Math.round(data.value*100)/100:undefined,order_id:data.order_id,transaction_id:data.order_id,items:data.items||[],payment_method:data.payment_method,coupon:data.coupon,...campaignData};
+ try{if(dests.length){initPixels();window.dataLayer=window.dataLayer||[];dataLayer.push({event:name,...payload});
+  let metaNames={page_view:'PageView',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',pix_generated:'AddPaymentInfo',pix_copied:'AddPaymentInfo',purchase:'Purchase'};
+  if(pixelCfg.meta&&window.fbq){let opts=pixelCfg.metaTest?{test_event_code:pixelCfg.metaTest}:undefined;fbq('track',metaNames[name]||name,{currency:'BRL',value:payload.value,content_ids:payload.items.map(i=>String(i.item_id)),contents:payload.items.map(i=>({id:String(i.item_id),quantity:i.quantity})),num_items:payload.items.reduce((s,i)=>s+i.quantity,0),order_id:payload.order_id,payment_method:payload.payment_method},opts);if(name==='pix_generated'||name==='pix_copied')fbq('trackCustom',name==='pix_generated'?'PixGerado':'PixCopiado',{currency:'BRL',value:payload.value,order_id:payload.order_id},opts)}
+  if((pixelCfg.ga4||pixelCfg.googleAds)&&window.gtag){gtag('event',name,payload);if(name==='purchase'&&pixelCfg.googleAds&&pixelCfg.googleLabel)gtag('event','conversion',{send_to:pixelCfg.googleAds+'/'+pixelCfg.googleLabel,value:payload.value,currency:'BRL',transaction_id:payload.order_id})}
+  if(pixelCfg.tiktok&&window.ttq){let ttNames={page_view:'page',add_to_cart:'AddToCart',begin_checkout:'InitiateCheckout',pix_generated:'AddPaymentInfo',pix_copied:'AddPaymentInfo',purchase:'CompletePayment'};if(name==='page_view')ttq.page();else ttq.track(ttNames[name]||name,{currency:'BRL',value:payload.value,contents:payload.items.map(i=>({content_id:String(i.item_id),content_name:i.item_name,quantity:i.quantity,price:i.price})),order_id:payload.order_id})}
+ }}catch(e){}
+ logPixelEvent(data.test?'teste_page_view':name,payload,dests)}
+function eventItems(items){return items.map(p=>({item_id:p.id,item_name:p.name,price:p.price,quantity:p.q}))}
+function copyPixCode(total,orderNo){copyText(document.getElementById('pixCode').value,'💠 Código Pix copiado — cole no aplicativo do seu banco');trackEvent('pix_copied',{value:total,order_id:orderNo,payment_method:'Pix',items:pendingOrderEvent?pendingOrderEvent.items:[]})}
+
+
+const GROWTH_KEY='mordida-certa-vender-mais';
+const GROWTH_DEFAULTS={
+ coupons:[
+  {code:'BEMVINDO10',type:'percent',value:10,min:30,expires:'',active:true,uses:0},
+  {code:'FRETEGRATIS',type:'free_delivery',value:0,min:50,expires:'',active:true,uses:0},
+  {code:'VOLTA10',type:'percent',value:10,min:25,expires:'',active:true,uses:0}],
+ loyalty:{enabled:true,pointsPerReal:1,redeemPoints:100,redeemValue:10,balances:{'5511900000000':{name:'Cliente demo',phone:'(11) 90000-0000',points:120,orders:3}}},
+ neighborhoods:[
+  {name:'Centro',fee:6,min:0,eta:'30–45 min',active:true},
+  {name:'Jardim das Flores',fee:8,min:20,eta:'35–50 min',active:true},
+  {name:'Vila Nova',fee:10,min:25,eta:'40–55 min',active:true},
+  {name:'Parque Industrial',fee:12,min:35,eta:'45–60 min',active:true}],
+ recovery:{enabled:true,delayMinutes:15,couponCode:'VOLTA10',message:'Oi, {nome}! Vi que você montou um pedido aqui na lanchonete ({itens}) e não finalizou. Quer que eu separe para você? Use o cupom {cupom} e finalize por {total} antes do desconto do cupom. Se já pediu por outro lugar, ignore esta mensagem.'},
+ leads:[]};
+let growth=JSON.parse(JSON.stringify(GROWTH_DEFAULTS));
+try{let savedGrowth=JSON.parse(localStorage.getItem(GROWTH_KEY));if(savedGrowth)growth={...growth,...savedGrowth,loyalty:{...growth.loyalty,...(savedGrowth.loyalty||{})},recovery:{...growth.recovery,...(savedGrowth.recovery||{})}}}catch(e){}
+if(!Array.isArray(growth.coupons))growth.coupons=[];
+if(!Array.isArray(growth.neighborhoods))growth.neighborhoods=[];
+if(!Array.isArray(growth.leads))growth.leads=[];
+if(!growth.loyalty.balances||typeof growth.loyalty.balances!=='object')growth.loyalty.balances={};
+const URL_PARAMS=new URLSearchParams(location.search);
+const TABLE_FROM_QR=(()=>{let n=parseInt(URL_PARAMS.get('mesa'),10);return n>=1&&n<=99?n:0})();
+let checkoutDraft={name:'Cliente teste',phone:'',type:TABLE_FROM_QR?'Na mesa':'Entrega',table:TABLE_FROM_QR,neighborhood:'Centro',address:TABLE_FROM_QR?'Mesa '+TABLE_FROM_QR:'Rua Exemplo, 100 — Centro',obs:'',pay:'Pix',coupon:'',useLoyalty:false,consent:false,scheduleMode:'now',scheduleAt:''};
+let pendingCheckout=null;
+
+const EXTRAS_KEY='mordida-certa-extras';
+let extras={tableCount:8,reviews:[
+ {id:'rev-ex-1',orderId:1044,name:'João (exemplo)',stars:5,comment:'Lanche chegou quentinho e no horário. Exemplo de avaliação da demo.',at:Date.now()-86400000,example:true},
+ {id:'rev-ex-2',orderId:1043,name:'Cliente (exemplo)',stars:5,comment:'Pedido pelo cardápio foi rapidinho. Exemplo de avaliação da demo.',at:Date.now()-172800000,example:true},
+ {id:'rev-ex-3',orderId:1042,name:'Cliente (exemplo)',stars:4,comment:'Muito bom, só achei a entrega um pouco demorada. Exemplo de avaliação da demo.',at:Date.now()-259200000,example:true}]};
+try{let savedExtras=JSON.parse(localStorage.getItem(EXTRAS_KEY));if(savedExtras)extras={...extras,...savedExtras}}catch(e){}
+if(!Array.isArray(extras.reviews))extras.reviews=[];
+extras.tableCount=Math.min(30,Math.max(1,parseInt(extras.tableCount,10)||8));
+function persistExtras(){try{localStorage.setItem(EXTRAS_KEY,JSON.stringify(extras));return true}catch(e){return false}}
+function baseLink(){return location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')}
+function tableLink(n){return baseLink()+'?mesa='+n+'&origem=qr-mesa'}
+function qrImageUrl(n){return 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&data='+encodeURIComponent(tableLink(n))}
+function renderTables(){let input=document.getElementById('tableCount');if(input&&document.activeElement!==input)input.value=extras.tableCount;
+ let el=document.getElementById('tableCards');if(!el)return;
+ el.innerHTML=Array.from({length:extras.tableCount},(_,i)=>i+1).map(n=>`<div class="tableCard"><h3>🍔 Mesa ${n}</h3><img src="${qrImageUrl(n)}" alt="QR Code da Mesa ${n}"><p><b>Aponte a câmera e peça pelo celular</b></p><small>${esc(tableLink(n))}</small><br><button class="act" onclick="copyTableLink(${n})">🔗 Copiar link</button><a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${esc(tableLink(n))}">Abrir como cliente ↗</a></div>`).join('')}
+function saveTableCount(){let n=parseInt(document.getElementById('tableCount').value,10);
+ if(!(n>=1&&n<=30))return toast('Número de mesas precisa ser de 1 a 30');
+ extras.tableCount=n;persistExtras();renderTables();toast('📷 Cartões gerados para '+n+' mesa(s)')}
+function copyTableLink(n){copyText(tableLink(n),'🔗 Link da Mesa '+n+' copiado')}
+function printTables(){let w=window.open('','_blank');if(!w)return toast('Permita a janela de impressão no navegador');
+ let cards=Array.from({length:extras.tableCount},(_,i)=>i+1).map(n=>`<div style="border:2px dashed #f97316;border-radius:20px;padding:18px;text-align:center;font-family:Arial"><h2>🍔 Mordida Certa — Mesa ${n}</h2><img src="${qrImageUrl(n)}" style="width:220px;height:220px"><p><b>Aponte a câmera e peça pelo celular</b></p><small>${tableLink(n)}</small></div>`).join('');
+ w.document.write('<html><head><title>QR das mesas — Mordida Certa</title></head><body><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+cards+'</div><script>setTimeout(()=>window.print(),600)<\/script></body></html>');w.document.close()}
+function renderTableBanner(){let el=document.getElementById('tableBanner');if(!el)return;
+ el.innerHTML=checkoutDraft.table?`<div class="promo">📷 <b>Você está na Mesa ${checkoutDraft.table}.</b> Monte o pedido abaixo; no carrinho ele já entra como <b>Na mesa</b>, sem taxa de entrega, e a cozinha vê o número da mesa.</div>`:''}
+function reviewSummary(list){list=list||extras.reviews;let count=list.length;
+ let avg=count?list.reduce((s,r)=>s+(Number(r.stars)||0),0)/count:0;
+ let dist=[5,4,3,2,1].map(st=>({stars:st,count:list.filter(r=>Number(r.stars)===st).length}));
+ return{count,avg:Math.round(avg*10)/10,dist}}
+function starsText(n){n=Math.max(0,Math.min(5,Math.round(Number(n)||0)));return '★'.repeat(n)+'☆'.repeat(5-n)}
+function renderReviews(){let sum=reviewSummary();
+ let hero=document.getElementById('heroRating');if(hero)hero.textContent=sum.count?('⭐ '+sum.avg.toFixed(1).replace('.',',')+' • '+sum.count+' avaliação(ões) na demo'):'⭐ Sem avaliações ainda';
+ let el=document.getElementById('reviewSummary');if(el)el.innerHTML=`<div class="kpis"><div class="kpi"><span>Média</span><b>${sum.count?sum.avg.toFixed(1).replace('.',',')+' ⭐':'—'}</b></div><div class="kpi"><span>Avaliações</span><b>${sum.count}</b></div><div class="kpi"><span>5 estrelas</span><b>${sum.dist[0].count}</b></div></div>`+sum.dist.map(d=>`<div class="row"><span style="width:70px">${d.stars} ⭐</span><div class="bar" style="flex:1"><i style="width:${sum.count?Math.round(d.count/sum.count*100):0}%"></i></div><b>${d.count}</b></div>`).join('');
+ let list=document.getElementById('reviewList');if(list)list.innerHTML=extras.reviews.length?extras.reviews.map(r=>`<div class="order"><div class="row"><b>${esc(r.name||'Cliente')}</b><span class="reviewStars">${starsText(r.stars)}</span></div><p>${esc(r.comment||'Sem comentário.')}<br><small>Pedido #${r.orderId} • ${new Date(r.at).toLocaleDateString('pt-BR')}${r.example?' • exemplo da demo':''}</small></p><button class="act" onclick="deleteReview('${r.id}')">Excluir avaliação</button></div>`).join(''):'<p>Nenhuma avaliação ainda. Entregue um pedido e toque em Avaliar.</p>'}
+let reviewOrderId=null,reviewStars=0;
+function openReview(orderId){let o=orders.find(x=>x.id===orderId);let existing=extras.reviews.find(r=>r.orderId===orderId);
+ reviewOrderId=orderId;reviewStars=existing?Number(existing.stars)||0:0;
+ document.getElementById('modalBox').innerHTML=`<h2>⭐ Avaliar pedido #${orderId}</h2>
+ <p>${o?esc(o.items):''}<br><small>Sua avaliação ajuda a lanchonete a melhorar. Na demo, fica salva neste navegador.</small></p>
+ <label>Seu nome<input id="revName" value="${esc(existing?existing.name:(o?o.customer:''))}"></label>
+ <div class="starsInput" id="revStars">${[1,2,3,4,5].map(n=>`<button type="button" class="${n<=reviewStars?'on':''}" onclick="setReviewStars(${n})" aria-label="${n} estrela(s)">★</button>`).join('')}</div>
+ <label>Comentário<textarea id="revComment" placeholder="Como foi o lanche, a entrega, o atendimento?">${esc(existing?existing.comment:'')}</textarea></label>
+ <button class="add" onclick="saveReview()">${existing?'Atualizar avaliação':'Enviar avaliação'}</button>
+ <button class="act" onclick="closeModal()">Agora não</button>`;
+ document.getElementById('modal').classList.add('on')}
+function setReviewStars(n){reviewStars=n;document.querySelectorAll('#revStars button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+function saveReview(){if(!(reviewStars>=1&&reviewStars<=5))return toast('Toque nas estrelas para avaliar ⭐');
+ let name=document.getElementById('revName').value.trim()||'Cliente';
+ let comment=document.getElementById('revComment').value.trim().slice(0,500);
+ let existing=extras.reviews.find(r=>r.orderId===reviewOrderId);
+ if(existing){existing.name=name;existing.stars=reviewStars;existing.comment=comment;existing.at=Date.now();existing.example=false}
+ else extras.reviews.unshift({id:'rev-'+Date.now(),orderId:reviewOrderId,name,stars:reviewStars,comment,at:Date.now(),example:false});
+ persistExtras();document.getElementById('modal').classList.remove('on');render();toast('⭐ Obrigado pela avaliação!')}
+function deleteReview(id){extras.reviews=extras.reviews.filter(r=>r.id!==id);persistExtras();renderReviews();toast('Avaliação excluída')}
+function reviewLink(id){return baseLink()+'?avaliar='+id}
+function copyReviewLink(id){copyText(reviewLink(id),'⭐ Link de avaliação do pedido #'+id+' copiado — mande para o cliente')}
+const COMBO_CATS=['Lanches','Porções','Bebidas'],COMBO_OFF=0.10;
+function comboInfo(items){items=items||[];let cheapest={};
+ COMBO_CATS.forEach(cat=>{let inCat=items.filter(p=>p.cat===cat);if(inCat.length)cheapest[cat]=inCat.reduce((a,b)=>a.price<=b.price?a:b)});
+ let missing=COMBO_CATS.filter(cat=>!cheapest[cat]);
+ let complete=missing.length===0;
+ let base=complete?COMBO_CATS.reduce((s,cat)=>s+cheapest[cat].price,0):0;
+ return{complete,missing,base:round2(base),discount:complete?round2(base*COMBO_OFF):0,items:cheapest}}
+function comboSuggestion(items){let info=comboInfo(items);if(info.complete||!items.length)return null;
+ let preferred={'Lanches':1,'Porções':5,'Bebidas':7};
+ return info.missing.map(cat=>PRODUCTS.find(p=>p.id===preferred[cat])||PRODUCTS.find(p=>p.cat===cat)).filter(Boolean)}
+function renderComboBanner(){let el=document.getElementById('comboBanner');if(!el)return;
+ el.innerHTML=`<div class="comboBox">🍔🍟🥤 <b>Combo inteligente:</b> junte <b>lanche + porção + bebida</b> no carrinho e ganhe <b>10% de desconto</b> nesses três itens, calculado na hora e já valendo no Pix.</div>`}
+let reportPeriod='today';
+function orderDate(o){if(o.createdAt){let d=new Date(o.createdAt);if(!isNaN(d.getTime()))return d}
+ let d=new Date();let m=String(o.time||'').match(/(\d{1,2}):(\d{2})/);if(m)d.setHours(+m[1],+m[2],0,0);return d}
+function ordersInPeriod(period,at){let now=at||new Date();let start=new Date(now);
+ if(period==='today')start.setHours(0,0,0,0);
+ else if(period==='7'||period==='30'){start.setDate(start.getDate()-(Number(period)-1));start.setHours(0,0,0,0)}
+ else return orders.slice();
+ return orders.filter(o=>orderDate(o)>=start)}
+function parseOrderItems(o){if(Array.isArray(o.itemsDetail)&&o.itemsDetail.length)return o.itemsDetail;
+ return String(o.items||'').split(',').map(part=>{let m=part.trim().match(/^(\d+)x\s+(.+)$/);if(!m)return null;
+  let p=PRODUCTS.find(x=>x.name===m[2].trim());return{name:m[2].trim(),q:Number(m[1]),price:p?p.price:0}}).filter(Boolean)}
+function orderChannel(o){if(o.table||/mesa/i.test(String(o.address||'')))return'QR na mesa';
+ if(/retirada/i.test(String(o.address||'')))return'Retirada';return'Entrega'}
+function salesReport(list){list=list||[];let revenue=round2(list.reduce((s,o)=>s+(Number(o.total)||0),0));
+ let byPay={},byChannel={},byStatus={},top={};
+ list.forEach(o=>{let pay=/pix/i.test(o.pay||'')?'Pix':/cart/i.test(o.pay||'')?'Cartão':/dinheiro/i.test(o.pay||'')?'Dinheiro':(o.pay||'Outro');
+  byPay[pay]=(byPay[pay]||0)+(Number(o.total)||0);
+  let ch=orderChannel(o);byChannel[ch]=(byChannel[ch]||0)+1;
+  byStatus[o.status]=(byStatus[o.status]||0)+1;
+  parseOrderItems(o).forEach(it=>{if(!top[it.name])top[it.name]={name:it.name,q:0,revenue:0};top[it.name].q+=Number(it.q)||0;top[it.name].revenue=round2(top[it.name].revenue+(Number(it.price)||0)*(Number(it.q)||0))})});
+ return{count:list.length,revenue,ticket:list.length?round2(revenue/list.length):0,
+  discounts:round2(list.reduce((s,o)=>s+(Number(o.couponDiscount)||0)+(Number(o.loyaltyDiscount)||0)+(Number(o.comboDiscount)||0),0)),
+  comboDiscounts:round2(list.reduce((s,o)=>s+(Number(o.comboDiscount)||0),0)),
+  deliveryFees:round2(list.reduce((s,o)=>s+(Number(o.deliveryFee)||0),0)),
+  byPay,byChannel,byStatus,top:Object.values(top).sort((a,b)=>b.q-a.q||b.revenue-a.revenue)}}
+function salesCsv(list){let head='pedido;data;hora;cliente;canal;mesa;itens;pagamento;status;subtotal;desconto_cupom;desconto_pontos;desconto_combo;taxa_entrega;total';
+ let lines=(list||[]).map(o=>[o.id,orderDate(o).toLocaleDateString('pt-BR'),o.time||'',o.customer||'',orderChannel(o),o.table||'',o.items||'',o.pay||'',o.status||'',o.subtotal??'',o.couponDiscount||0,o.loyaltyDiscount||0,o.comboDiscount||0,o.deliveryFee||0,o.total||0]
+  .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';'));
+ return '\uFEFF'+head+'\n'+lines.join('\n')}
+function downloadSalesCsv(){let csv=salesCsv(ordersInPeriod(reportPeriod));
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='mordida-certa-vendas.csv';document.body.appendChild(a);a.click();a.remove();toast('⬇️ Relatório CSV baixado')}
+function reportRows(obj,fmt){let entries=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]);
+ return entries.length?entries.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${fmt(v)}</b></div>`).join(''):'<p class="mini">Sem dados no período.</p>'}
+function renderReport(){let periodEl=document.getElementById('reportPeriod');if(periodEl&&document.activeElement!==periodEl)periodEl.value=reportPeriod;
+ let list=ordersInPeriod(reportPeriod),rep=salesReport(list),active=list.filter(o=>o.status!=='Entregue');
+ let kpis=document.getElementById('kpis');if(kpis)kpis.innerHTML=[['Pedidos no período',rep.count],['Faturamento',money(rep.revenue)],['Ticket médio',money(rep.ticket)],['Pix no período',money(rep.byPay.Pix||0)],['Em preparo/entrega',active.length]].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ let top=document.getElementById('reportTop');if(top)top.innerHTML=rep.top.length?rep.top.slice(0,8).map((it,i)=>`<div class="row"><span>${i+1}. ${esc(it.name)}</span><b>${it.q}x${it.revenue?' • '+money(it.revenue):''}</b></div>`).join(''):'<p class="mini">Sem itens no período.</p>';
+ let ch=document.getElementById('reportChannels');if(ch)ch.innerHTML='<h4>Por pagamento</h4>'+reportRows(rep.byPay,v=>money(v))+'<h4>Por canal</h4>'+reportRows(rep.byChannel,v=>v+' pedido(s)')+'<h4>Por status</h4>'+reportRows(rep.byStatus,v=>v+' pedido(s)');
+ let disc=document.getElementById('reportDiscounts');if(disc)disc.innerHTML=`<div class="row"><span>Descontos dados (cupom + pontos + combo)</span><b>${money(rep.discounts)}</b></div><div class="row"><span>↳ só combo inteligente</span><b>${money(rep.comboDiscounts)}</b></div><div class="row"><span>Taxas de entrega cobradas</span><b>${money(rep.deliveryFees)}</b></div><div class="row"><span>Avaliação média</span><b>${reviewSummary().count?reviewSummary().avg.toFixed(1).replace('.',',')+' ⭐ ('+reviewSummary().count+')':'—'}</b></div>`;
+ let hours={};list.forEach(o=>{let h=orderDate(o).getHours();hours[h]=(hours[h]||0)+(Number(o.total)||0)});
+ let max=Math.max(1,...Object.values(hours));
+ let chart=document.getElementById('chart');if(chart)chart.innerHTML=Object.keys(hours).length?Object.keys(hours).sort((a,b)=>a-b).map(h=>`<div class="row"><span style="width:45px">${String(h).padStart(2,'0')}h</span><div class="bar" style="flex:1"><i style="width:${Math.round(hours[h]/max*100)}%"></i></div><b>${money(hours[h])}</b></div>`).join(''):'<p class="mini">Sem vendas no período.</p>';
+ let tbody=document.getElementById('tbody');if(tbody)tbody.innerHTML=list.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.customer)}</td><td>${esc(o.items)}</td><td>${esc(o.pay)}</td><td><span class="status">${esc(o.status)}</span></td><td><b>${money(o.total)}</b></td></tr>`).join('')}
+
+
+function round2(v){return Math.round((Number(v)||0)*100)/100}
+function parseBRMoney(v){let t=String(v??'').trim().replace(/R\$\s*/g,'');if(!t)return NaN;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');let n=parseFloat(t);return isNaN(n)?NaN:n}
+function persistGrowth(){try{localStorage.setItem(GROWTH_KEY,JSON.stringify(growth));return true}catch(e){return false}}
+function normalizeCouponCode(v){return String(v||'').trim().toUpperCase().replace(/\s+/g,'')}
+function couponByCode(code){let c=normalizeCouponCode(code);return growth.coupons.find(x=>normalizeCouponCode(x.code)===c)||null}
+function localDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function validateCoupon(code,subtotalValue,fee,at){let clean=normalizeCouponCode(code);if(!clean)return{ok:false,error:'Digite um cupom'};
+ let coupon=couponByCode(clean);if(!coupon)return{ok:false,error:'Cupom não encontrado'};
+ if(!coupon.active)return{ok:false,coupon,error:'Este cupom está pausado'};
+ if(coupon.expires&&localDateKey(at||new Date())>coupon.expires)return{ok:false,coupon,error:'Este cupom venceu em '+coupon.expires.split('-').reverse().join('/')};
+ if(subtotalValue<(Number(coupon.min)||0))return{ok:false,coupon,error:'Cupom válido em pedidos a partir de '+money(Number(coupon.min)||0)+' no subtotal'};
+ let discount=0;if(coupon.type==='percent')discount=subtotalValue*Math.min(90,Math.max(0,Number(coupon.value)||0))/100;
+ else if(coupon.type==='fixed')discount=Math.min(subtotalValue,Math.max(0,Number(coupon.value)||0));
+ else if(coupon.type==='free_delivery')discount=Math.max(0,Number(fee)||0);
+ return{ok:true,coupon,discount:round2(discount)}}
+function neighborhoodByName(name){return growth.neighborhoods.find(n=>n.active&&n.name===name)||null}
+function loyaltyAccount(phone){let key=normalizeWhats(phone);return key?(growth.loyalty.balances[key]||null):null}
+function loyaltyBalance(phone){let a=loyaltyAccount(phone);return a?Math.max(0,Math.floor(Number(a.points)||0)):0}
+function computePricing(opts){opts=opts||{};let sub=round2(opts.subtotalValue||0),type=opts.type||'Entrega',isDelivery=type==='Entrega';
+ let neigh=isDelivery?neighborhoodByName(opts.neighborhood):null;
+ let fee=isDelivery?(neigh?round2(neigh.fee):0):0;
+ let errors=[];
+ if(isDelivery&&!neigh)errors.push('Escolha um bairro atendido para calcular a entrega');
+ if(isDelivery&&neigh&&sub>0&&sub<(Number(neigh.min)||0))errors.push('Pedido mínimo para '+neigh.name+': '+money(Number(neigh.min)||0)+' no subtotal');
+ let combo=comboInfo(opts.items||[]),comboDiscount=combo.discount;
+ let couponResult=opts.couponCode?validateCoupon(opts.couponCode,sub,fee,opts.at):null;
+ let couponDiscount=couponResult&&couponResult.ok?couponResult.discount:0;
+ if(couponResult&&!couponResult.ok)errors.push(couponResult.error);
+ let balance=loyaltyBalance(opts.phone),redeemPoints=Math.max(1,Math.floor(Number(growth.loyalty.redeemPoints)||100));
+ let canRedeem=!!(growth.loyalty.enabled&&opts.phone&&balance>=redeemPoints);
+ let loyaltyDiscount=0,pointsUsed=0;
+ if(opts.useLoyalty&&canRedeem){loyaltyDiscount=round2(Math.min(Math.max(0,Number(growth.loyalty.redeemValue)||0),Math.max(0,sub+fee-couponDiscount-comboDiscount)));if(loyaltyDiscount>0)pointsUsed=redeemPoints}
+ let couponOnProducts=couponResult&&couponResult.ok&&couponResult.coupon.type!=='free_delivery'?couponDiscount:0;
+ let pointsBase=Math.max(0,sub-couponOnProducts-comboDiscount-loyaltyDiscount);
+ let pointsEarned=growth.loyalty.enabled&&opts.phone?Math.floor(pointsBase*Math.max(0,Number(growth.loyalty.pointsPerReal)||0)):0;
+ let total=round2(Math.max(0,sub+fee-couponDiscount-comboDiscount-loyaltyDiscount));
+ return{subtotal:sub,fee,neighborhood:neigh,eta:neigh?neigh.eta:'',coupon:couponResult&&couponResult.ok?couponResult.coupon:null,couponDiscount:round2(couponDiscount),comboDiscount:round2(comboDiscount),comboComplete:combo.complete,comboMissing:combo.missing,loyaltyDiscount,pointsUsed,pointsEarned,loyaltyBalance:balance,canRedeem,total,errors}}
+function validateSchedule(draft,at){if(!draft||draft.scheduleMode!=='scheduled')return{ok:true,scheduledFor:''};
+ if(!draft.scheduleAt)return{ok:false,error:'Escolha o dia e horário do pedido agendado'};
+ let when=new Date(draft.scheduleAt),now=at||new Date();
+ if(isNaN(when.getTime()))return{ok:false,error:'Horário agendado inválido'};
+ if(when.getTime()<now.getTime()+30*60000)return{ok:false,error:'Agende com pelo menos 30 minutos de antecedência'};
+ if(when.getTime()>now.getTime()+7*24*3600000)return{ok:false,error:'Agendamento máximo de 7 dias nesta demo'};
+ return{ok:true,scheduledFor:when.toISOString()}}
+function formatSchedule(iso){if(!iso)return'';let d=new Date(iso);return isNaN(d.getTime())?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function captureCheckoutDraft(){let get=id=>document.getElementById(id);
+ if(get('cname'))checkoutDraft={...checkoutDraft,name:get('cname').value,phone:get('cphone')?get('cphone').value:'',type:get('ctype').value,neighborhood:get('cneigh')?get('cneigh').value:checkoutDraft.neighborhood,address:get('caddr').value,obs:get('cobs').value,pay:get('cpay').value,coupon:get('ccoupon')?get('ccoupon').value:checkoutDraft.coupon,useLoyalty:get('cloyalty')?get('cloyalty').checked:false,consent:get('cconsent')?get('cconsent').checked:false,scheduleMode:get('cscheduleMode')?get('cscheduleMode').value:'now',scheduleAt:get('cscheduleAt')?get('cscheduleAt').value:''};
+ return checkoutDraft}
+function refreshCart(){captureCheckoutDraft();openCart()}
+function applyCouponFromCart(){captureCheckoutDraft();let p=computePricing({subtotalValue:subtotal(),items:cartItems(),type:checkoutDraft.type,neighborhood:checkoutDraft.neighborhood,couponCode:checkoutDraft.coupon,phone:checkoutDraft.phone,useLoyalty:checkoutDraft.useLoyalty});
+ if(!normalizeCouponCode(checkoutDraft.coupon))return toast('Digite um cupom 🎟️');
+ let v=validateCoupon(checkoutDraft.coupon,subtotal(),p.fee);if(!v.ok)return toast(v.error);
+ toast('🎟️ Cupom aplicado: -'+money(v.discount));openCart()}
+function removeCoupon(){captureCheckoutDraft();checkoutDraft.coupon='';openCart();toast('Cupom removido')}
+function couponLabel(c){if(c.type==='percent')return Number(c.value)+'% no subtotal';if(c.type==='fixed')return money(Number(c.value)||0)+' no subtotal';return'Frete grátis'}
+function setGrowthInput(id,value){let el=document.getElementById(id);if(el&&document.activeElement!==el){if(el.type==='checkbox')el.checked=!!value;else el.value=value??''}}
+function renderPromo(){let el=document.getElementById('promoBanner');if(!el)return;let active=growth.coupons.filter(c=>c.active&&validateCoupon(c.code,999999,10).ok).slice(0,3);
+ el.innerHTML=(active.length||growth.loyalty.enabled)?`<div class="promo"><b>🎁 Promoções da loja:</b> ${active.map(c=>'<b>'+esc(c.code)+'</b> — '+esc(couponLabel(c))+(Number(c.min)>0?' acima de '+money(Number(c.min)):'')).join(' • ')}${growth.loyalty.enabled?' • ⭐ Junte pontos pelo WhatsApp e troque por desconto':''}</div>`:''}
+function renderGrowth(){renderPromo();
+ setGrowthInput('gLoyaltyEnabled',growth.loyalty.enabled);setGrowthInput('gPointsPerReal',growth.loyalty.pointsPerReal);setGrowthInput('gRedeemPoints',growth.loyalty.redeemPoints);setGrowthInput('gRedeemValue',String(growth.loyalty.redeemValue).replace('.',','));
+ setGrowthInput('gRecoveryEnabled',growth.recovery.enabled);setGrowthInput('gRecoveryDelay',growth.recovery.delayMinutes);setGrowthInput('gRecoveryCoupon',growth.recovery.couponCode);setGrowthInput('gRecoveryMessage',growth.recovery.message);
+ let cl=document.getElementById('couponList');if(cl)cl.innerHTML=growth.coupons.length?growth.coupons.map((c,i)=>`<div class="order"><div class="row"><b>🎟️ ${esc(c.code)}</b><span class="tag ${c.active?'':'off'}">${c.active?'Ativo':'Pausado'}</span></div><p>${esc(couponLabel(c))}${Number(c.min)>0?' • mínimo '+money(Number(c.min)):''}${c.expires?' • vence '+esc(c.expires.split('-').reverse().join('/')):''}<br><small>Usos confirmados: ${Number(c.uses)||0}</small></p><button class="act" onclick="toggleCoupon(${i})">${c.active?'Pausar':'Ativar'}</button><button class="act" onclick="deleteCoupon(${i})">Excluir</button></div>`).join(''):'<p class="mini">Nenhum cupom criado.</p>';
+ let ll=document.getElementById('loyaltyList');if(ll){let rows=Object.entries(growth.loyalty.balances).sort((a,b)=>(b[1].points||0)-(a[1].points||0));
+  ll.innerHTML=rows.length?rows.map(([key,a])=>`<div class="order"><div class="row"><b>⭐ ${esc(a.name||'Cliente')}</b><b>${Math.floor(Number(a.points)||0)} pts</b></div><p>${esc(a.phone||key)} • ${Number(a.orders)||0} pedido(s)</p><button class="act" onclick="adjustPoints('${key}',10)">+10 pts</button><button class="act" onclick="adjustPoints('${key}',-10)">−10 pts</button></div>`).join(''):'<p class="mini">Nenhum cliente com pontos ainda.</p>'}
+ let nl=document.getElementById('neighList');if(nl)nl.innerHTML=growth.neighborhoods.length?growth.neighborhoods.map((n,i)=>`<div class="order"><div class="row"><b>📍 ${esc(n.name)}</b><span class="tag ${n.active?'':'off'}">${n.active?'Atende':'Pausado'}</span></div><p>Taxa <b>${money(Number(n.fee)||0)}</b>${Number(n.min)>0?' • mínimo '+money(Number(n.min)):''}${n.eta?' • '+esc(n.eta):''}</p><button class="act" onclick="toggleNeighborhood(${i})">${n.active?'Pausar bairro':'Ativar bairro'}</button><button class="act" onclick="deleteNeighborhood(${i})">Excluir</button></div>`).join(''):'<p class="mini">Nenhum bairro cadastrado.</p>';
+ let rl=document.getElementById('recoveryList');if(rl)rl.innerHTML=growth.leads.length?growth.leads.map(lead=>{let due=recoveryDue(lead),msg=recoveryMessage(lead),wa='https://wa.me/'+lead.phoneKey+'?text='+encodeURIComponent(msg);
+  return`<div class="order ${due?'due':''}"><div class="row"><b>💬 ${esc(lead.name||'Cliente')}</b><span class="tag ${lead.status==='recuperado'?'':due?'wait':''}">${esc(lead.status)}</span></div><p>${esc(lead.phone||'')} • ${esc(lead.items)}<br>Total montado: <b>${money(lead.total)}</b> • ${due?'<b>pronto para chamar</b>':'aguardando o tempo configurado'}<br><small>Última atualização: ${new Date(lead.updatedAt).toLocaleString('pt-BR')}</small></p><div class="wa">${esc(msg)}</div>${lead.status!=='recuperado'?`<a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${wa}" onclick="markRecoveryOpened('${lead.id}')">💬 Abrir WhatsApp do cliente</a><button class="act" onclick="copyRecovery('${lead.id}')">Copiar mensagem</button><button class="act" onclick="dismissRecovery('${lead.id}')">Descartar</button>`:''}</div>`}).join(''):'<p class="mini">Nenhum carrinho abandonado na lista. Use “Simular” para testar.</p>'}
+function addCoupon(){let code=normalizeCouponCode(document.getElementById('gCouponCode').value),type=document.getElementById('gCouponType').value;
+ let value=type==='free_delivery'?0:parseBRMoney(document.getElementById('gCouponValue').value);
+ let min=parseBRMoney(document.getElementById('gCouponMin').value||'0'),expires=document.getElementById('gCouponExpires').value;
+ if(code.length<3)return toast('Código do cupom precisa ter pelo menos 3 letras/números');
+ if(couponByCode(code))return toast('Já existe um cupom com esse código');
+ if(type==='percent'&&(!(value>0)||value>90))return toast('Desconto em % precisa ser de 1 a 90');
+ if(type==='fixed'&&!(value>0))return toast('Digite o valor do desconto em R$');
+ if(isNaN(min)||min<0)return toast('Pedido mínimo inválido');
+ growth.coupons.unshift({code,type,value:round2(value||0),min:round2(min),expires,active:true,uses:0});persistGrowth();
+ ['gCouponCode','gCouponValue','gCouponMin','gCouponExpires'].forEach(id=>document.getElementById(id).value='');renderGrowth();toast('🎟️ Cupom '+code+' criado')}
+function toggleCoupon(i){growth.coupons[i].active=!growth.coupons[i].active;persistGrowth();renderGrowth()}
+function deleteCoupon(i){let c=growth.coupons.splice(i,1)[0];persistGrowth();renderGrowth();toast('Cupom '+(c?c.code:'')+' excluído')}
+function saveLoyaltySettings(){let ppr=parseBRMoney(document.getElementById('gPointsPerReal').value),rp=parseInt(document.getElementById('gRedeemPoints').value,10),rv=parseBRMoney(document.getElementById('gRedeemValue').value);
+ if(!(ppr>0)||ppr>100)return toast('Pontos por R$ precisa ser maior que zero');
+ if(!(rp>0))return toast('Pontos para resgatar precisa ser maior que zero');
+ if(!(rv>0))return toast('Valor do resgate precisa ser maior que zero');
+ growth.loyalty={...growth.loyalty,enabled:document.getElementById('gLoyaltyEnabled').checked,pointsPerReal:ppr,redeemPoints:rp,redeemValue:round2(rv)};
+ persistGrowth();renderGrowth();toast('⭐ Fidelidade salva')}
+function adjustPoints(key,delta){let a=growth.loyalty.balances[key];if(!a)return;a.points=Math.max(0,Math.floor(Number(a.points)||0)+delta);persistGrowth();renderGrowth()}
+function addNeighborhood(){let name=document.getElementById('gNeighName').value.trim(),fee=parseBRMoney(document.getElementById('gNeighFee').value),min=parseBRMoney(document.getElementById('gNeighMin').value||'0'),eta=document.getElementById('gNeighEta').value.trim();
+ if(name.length<2)return toast('Digite o nome do bairro');
+ if(growth.neighborhoods.some(n=>n.name.toLowerCase()===name.toLowerCase()))return toast('Esse bairro já está cadastrado');
+ if(isNaN(fee)||fee<0)return toast('Taxa de entrega inválida');
+ if(isNaN(min)||min<0)return toast('Pedido mínimo inválido');
+ growth.neighborhoods.push({name,fee:round2(fee),min:round2(min),eta,active:true});persistGrowth();
+ ['gNeighName','gNeighFee','gNeighMin','gNeighEta'].forEach(id=>document.getElementById(id).value='');renderGrowth();toast('📍 Bairro '+name+' adicionado')}
+function toggleNeighborhood(i){growth.neighborhoods[i].active=!growth.neighborhoods[i].active;persistGrowth();renderGrowth()}
+function deleteNeighborhood(i){let n=growth.neighborhoods.splice(i,1)[0];persistGrowth();renderGrowth();toast('Bairro '+(n?n.name:'')+' excluído')}
+function saveRecoverySettings(){let delay=parseInt(document.getElementById('gRecoveryDelay').value,10),coupon=normalizeCouponCode(document.getElementById('gRecoveryCoupon').value),message=document.getElementById('gRecoveryMessage').value.trim();
+ if(!(delay>=0)||delay>10080)return toast('Tempo de espera inválido');
+ if(coupon&&!couponByCode(coupon))return toast('Crie primeiro o cupom '+coupon+' na lista de cupons');
+ if(message.length<20)return toast('Mensagem de recuperação muito curta');
+ growth.recovery={enabled:document.getElementById('gRecoveryEnabled').checked,delayMinutes:delay,couponCode:coupon,message};persistGrowth();renderGrowth();toast('💬 Recuperação salva')}
+function recoveryDue(lead,at){if(!lead||lead.status==='recuperado'||lead.status==='descartado')return false;return (at||Date.now())>=(lead.updatedAt+(Number(growth.recovery.delayMinutes)||0)*60000)}
+function recoveryMessage(lead){return String(growth.recovery.message||'').replaceAll('{nome}',lead.name||'cliente').replaceAll('{itens}',lead.items||'seu pedido').replaceAll('{total}',money(lead.total||0)).replaceAll('{cupom}',growth.recovery.couponCode||'')}
+function saveRecoveryLead(draft,pricing,items){if(!growth.recovery.enabled||!draft||!draft.consent||!items||!items.length)return null;
+ let phoneKey=normalizeWhats(draft.phone);if(!phoneKey)return null;
+ let summary=items.map(p=>p.q+'x '+p.name).join(', '),now=Date.now();
+ let lead=growth.leads.find(l=>l.phoneKey===phoneKey&&l.status!=='recuperado'&&l.status!=='descartado');
+ if(lead){lead.name=draft.name||lead.name;lead.phone=draft.phone;lead.items=summary;lead.total=pricing.total;lead.updatedAt=now;if(lead.status==='mensagem aberta')lead.status='aguardando'}
+ else{lead={id:'lead-'+now+'-'+Math.random().toString(36).slice(2,7),name:draft.name||'Cliente',phone:draft.phone,phoneKey,items:summary,total:pricing.total,status:'aguardando',createdAt:now,updatedAt:now,sentAt:null};growth.leads.unshift(lead)}
+ growth.leads=growth.leads.slice(0,50);persistGrowth();renderGrowth();return lead}
+function simulateAbandoned(){let delay=(Number(growth.recovery.delayMinutes)||0)*60000,now=Date.now();
+ let lead={id:'lead-demo-'+now,name:'Cliente demo',phone:'(11) 90000-0000',phoneKey:'5511900000000',items:'1x Smash da Casa, 1x Fritas com Cheddar',total:52.8,status:'aguardando',createdAt:now-delay-60000,updatedAt:now-delay-60000,sentAt:null};
+ growth.leads=growth.leads.filter(l=>l.phoneKey!==lead.phoneKey||l.status==='recuperado');growth.leads.unshift(lead);persistGrowth();renderGrowth();toast('🧪 Carrinho abandonado simulado — já está pronto para chamar')}
+function markRecoveryOpened(id){let lead=growth.leads.find(l=>l.id===id);if(!lead)return;lead.status='mensagem aberta';lead.sentAt=Date.now();persistGrowth();setTimeout(renderGrowth,300);toast('WhatsApp aberto — confira e toque em enviar por lá 💬')}
+function copyRecovery(id){let lead=growth.leads.find(l=>l.id===id);if(lead)copyText(recoveryMessage(lead),'Mensagem de recuperação copiada 💬')}
+function dismissRecovery(id){growth.leads=growth.leads.filter(l=>l.id!==id);persistGrowth();renderGrowth();toast('Recuperação descartada')}
+function applyOrderGrowth(meta){if(!meta)return;
+ if(meta.coupon){let c=couponByCode(meta.coupon);if(c)c.uses=(Number(c.uses)||0)+1}
+ let phoneKey=normalizeWhats(meta.phone);
+ if(phoneKey&&growth.loyalty.enabled){let a=growth.loyalty.balances[phoneKey]||{name:meta.customer||'Cliente',phone:meta.phone,points:0,orders:0};
+  a.name=meta.customer||a.name;a.phone=meta.phone;a.points=Math.max(0,Math.floor(Number(a.points)||0)-(Number(meta.pointsUsed)||0)+(Number(meta.pointsEarned)||0));a.orders=(Number(a.orders)||0)+1;growth.loyalty.balances[phoneKey]=a}
+ if(phoneKey)growth.leads.forEach(l=>{if(l.phoneKey===phoneKey&&l.status!=='descartado'){l.status='recuperado';l.recoveredAt=Date.now()}});
+ persistGrowth()}
+
 function cartItems(){return Object.entries(cart).map(([id,q])=>({...PRODUCTS.find(p=>p.id==id),q}))}
 function subtotal(){return cartItems().reduce((s,p)=>s+p.price*p.q,0)}
-function add(id){cart[id]=(cart[id]||0)+1;render();toast('Item adicionado ao carrinho ✅')}
+function add(id){cart[id]=(cart[id]||0)+1;render();let p=PRODUCTS.find(x=>x.id===id);if(p)trackEvent('add_to_cart',{value:p.price,items:[{item_id:p.id,item_name:p.name,price:p.price,quantity:1}]});toast('Item adicionado ao carrinho ✅')}
+function addComboSuggestion(id){cart[id]=(cart[id]||0)+1;let p=PRODUCTS.find(x=>x.id===id);render();if(p)trackEvent('add_to_cart',{value:p.price,items:[{item_id:p.id,item_name:p.name,price:p.price,quantity:1}]});openCart();toast('🍔 Item do combo adicionado')}
 function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render();openCart()}
-function openCart(){let items=cartItems();let fee=items.length?6:0;
-document.getElementById('modalBox').innerHTML=`<h2>🛒 Seu pedido</h2>
-${items.length?items.map(p=>`<div class="row"><span><b>${p.name}</b><br>${money(p.price)}</span><span class="qty"><button onclick="qty(${p.id},-1)">−</button> ${p.q} <button onclick="qty(${p.id},1)">+</button></span><b>${money(p.price*p.q)}</b></div>`).join(''):'<p>Carrinho vazio. Volte ao cardápio e adicione um lanche.</p>'}
-<label>Seu nome<input id="cname" value="Cliente teste"></label>
-<label>Entrega<select id="ctype"><option>Entrega</option><option>Retirada no balcão</option></select></label>
-<label>Endereço<input id="caddr" value="Rua Exemplo, 100 — Centro"></label>
-<label>Observação<textarea id="cobs" placeholder="Ex.: sem cebola, ponto da carne..."></textarea></label>
-<label>Pagamento<select id="cpay"><option>Pix simulado</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
-<div class="row"><span>Subtotal</span><b>${money(subtotal())}</b></div><div class="row"><span>Taxa de entrega (demo)</span><b>${money(fee)}</b></div>
-<div class="row"><span>Total</span><b style="font-size:22px">${money(subtotal()+fee)}</b></div>
-<button class="add" ${items.length?'':'disabled'} onclick="checkout()">Enviar pedido — WhatsApp simulado</button>
+function openCart(){captureCheckoutDraft();let items=cartItems(),d=checkoutDraft;
+let activeNeigh=growth.neighborhoods.filter(n=>n.active);
+if(d.type==='Entrega'&&activeNeigh.length&&!neighborhoodByName(d.neighborhood))d.neighborhood=activeNeigh[0].name;
+let pricing=computePricing({subtotalValue:subtotal(),items:cartItems(),type:d.type,neighborhood:d.neighborhood,couponCode:d.coupon,phone:d.phone,useLoyalty:d.useLoyalty});
+let balance=pricing.loyaltyBalance,redeemPoints=growth.loyalty.redeemPoints;
+let minSchedule=new Date(Date.now()+30*60000);minSchedule.setSeconds(0,0);
+let minLocal=minSchedule.getFullYear()+'-'+String(minSchedule.getMonth()+1).padStart(2,'0')+'-'+String(minSchedule.getDate()).padStart(2,'0')+'T'+String(minSchedule.getHours()).padStart(2,'0')+':'+String(minSchedule.getMinutes()).padStart(2,'0');
+let suggestions=comboSuggestion(items);
+document.getElementById('modalBox').innerHTML=`<h2>🛒 Seu pedido${d.table&&d.type==='Na mesa'?' — Mesa '+d.table:''}</h2>
+${items.length?items.map(p=>`<div class="row"><span><b>${esc(p.name)}</b><br>${money(p.price)}</span><span class="qty"><button onclick="qty(${p.id},-1)">−</button> ${p.q} <button onclick="qty(${p.id},1)">+</button></span><b>${money(p.price*p.q)}</b></div>`).join(''):'<p>Carrinho vazio. Volte ao cardápio e adicione um lanche.</p>'}
+${items.length?(pricing.comboComplete?`<div class="comboBox">✅ <b>Combo inteligente aplicado:</b> lanche + porção + bebida com <b>10% de desconto</b> nesses itens (−${money(pricing.comboDiscount)}).</div>`:suggestions&&suggestions.length?`<div class="comboBox">🍔🍟🥤 <b>Complete o combo e ganhe 10% de desconto</b> no lanche + porção + bebida.<br>Falta: <b>${pricing.comboMissing.join(' + ')}</b><br>${suggestions.map(p=>`<button class="act orange" onclick="addComboSuggestion(${p.id})">➕ ${esc(p.name)} — ${money(p.price)}</button>`).join('')}</div>`:''):''}
+<label>Seu nome<input id="cname" value="${esc(d.name)}"></label>
+<label>Seu WhatsApp <small>(para pontos de fidelidade e aviso do pedido)</small><input id="cphone" inputmode="tel" placeholder="(11) 99999-9999" value="${esc(d.phone)}" onchange="refreshCart()"></label>
+${growth.loyalty.enabled?`<div class="promo">⭐ <b>Fidelidade:</b> ${d.phone?('você tem <b>'+balance+' pontos</b>'+(pricing.canRedeem?' — já dá para trocar '+redeemPoints+' pts por '+money(growth.loyalty.redeemValue):' — faltam '+Math.max(0,redeemPoints-balance)+' pts para trocar por '+money(growth.loyalty.redeemValue))):'informe seu WhatsApp para juntar pontos'}${pricing.pointsEarned?' • este pedido rende <b>+'+pricing.pointsEarned+' pts</b>':''}
+${pricing.canRedeem?`<label class="check"><input type="checkbox" id="cloyalty" ${d.useLoyalty?'checked':''} onchange="refreshCart()"><span>Usar ${redeemPoints} pontos neste pedido (−${money(growth.loyalty.redeemValue)})</span></label>`:'<input type="hidden" id="cloyalty">'}
+</div>`:'<input type="hidden" id="cloyalty">'}
+<label>Como vai receber?<select id="ctype" onchange="refreshCart()">${d.table?`<option value="Na mesa" ${d.type==='Na mesa'?'selected':''}>📷 Na mesa ${d.table} (QR na mesa)</option>`:''}<option ${d.type==='Entrega'?'selected':''}>Entrega</option><option ${d.type==='Retirada no balcão'?'selected':''}>Retirada no balcão</option></select></label>
+${d.type==='Entrega'?`<label>Bairro da entrega<select id="cneigh" onchange="refreshCart()">${activeNeigh.map(n=>`<option value="${esc(n.name)}" ${d.neighborhood===n.name?'selected':''}>${esc(n.name)} — taxa ${money(Number(n.fee)||0)}${Number(n.min)>0?' • mínimo '+money(Number(n.min)):''}${n.eta?' • '+esc(n.eta):''}</option>`).join('')}</select></label>`:'<input type="hidden" id="cneigh" value="">'}
+${d.type==='Na mesa'?`<div class="promo">📷 Pedido da <b>Mesa ${d.table}</b> — sem taxa de entrega. A cozinha vê o número da mesa.</div><input type="hidden" id="caddr" value="Mesa ${d.table}">`:`<label>Endereço<input id="caddr" value="${esc(d.address)}"></label>`}
+<label>Quando?<select id="cscheduleMode" onchange="refreshCart()"><option value="now" ${d.scheduleMode==='now'?'selected':''}>Agora — o quanto antes</option><option value="scheduled" ${d.scheduleMode==='scheduled'?'selected':''}>📅 Agendar para depois</option></select></label>
+${d.scheduleMode==='scheduled'?`<label>Dia e horário do pedido<input id="cscheduleAt" type="datetime-local" min="${minLocal}" value="${esc(d.scheduleAt)}"></label><p class="mini">Agende com pelo menos 30 minutos de antecedência. O pedido entra na cozinha como <b>Agendado</b>.</p>`:'<input type="hidden" id="cscheduleAt" value="">'}
+<label>Observação<textarea id="cobs" placeholder="Ex.: sem cebola, ponto da carne...">${esc(d.obs)}</textarea></label>
+<label>Pagamento<select id="cpay"><option ${d.pay==='Pix'?'selected':''}>Pix</option><option ${d.pay==='Cartão na entrega'?'selected':''}>Cartão na entrega</option><option ${d.pay==='Dinheiro'?'selected':''}>Dinheiro</option></select></label>
+<label>🎟️ Cupom de desconto<input id="ccoupon" placeholder="Ex.: BEMVINDO10" value="${esc(d.coupon)}" autocomplete="off"></label>
+${pricing.coupon?`<p class="discount"><b>✅ Cupom ${esc(pricing.coupon.code)} aplicado.</b> <button class="act" onclick="removeCoupon()">Remover cupom</button></p>`:`<button class="act orange" onclick="applyCouponFromCart()">Aplicar cupom</button>`}
+<div class="row"><span>Subtotal</span><b>${money(pricing.subtotal)}</b></div>
+${pricing.couponDiscount?`<div class="row discount"><span>Cupom ${esc(pricing.coupon.code)}</span><b>−${money(pricing.couponDiscount)}</b></div>`:''}
+${pricing.comboDiscount?`<div class="row discount"><span>🍔 Combo inteligente (10%)</span><b>−${money(pricing.comboDiscount)}</b></div>`:''}
+${pricing.loyaltyDiscount?`<div class="row discount"><span>⭐ Pontos de fidelidade (${pricing.pointsUsed} pts)</span><b>−${money(pricing.loyaltyDiscount)}</b></div>`:''}
+<div class="row"><span>${d.type==='Entrega'?'Taxa de entrega — '+esc(d.neighborhood)+(pricing.eta?' ('+esc(pricing.eta)+')':''):d.type==='Na mesa'?'Na Mesa '+d.table+' (QR na mesa)':'Retirada no balcão'}</span><b>${pricing.fee?money(pricing.fee):'Grátis'}</b></div>
+<div class="row"><span>Total</span><b style="font-size:22px">${money(pricing.total)}</b></div>
+${pricing.errors.length&&items.length?`<div class="warn">⚠️ ${pricing.errors.map(esc).join('<br>⚠️ ')}</div>`:''}
+<label class="check"><input type="checkbox" id="cconsent" ${d.consent?'checked':''}><span>Se eu não finalizar, a lanchonete pode me chamar no WhatsApp para ajudar com este pedido.</span></label>
+<button class="add" ${items.length?'':'disabled'} onclick="checkout()">Finalizar pedido</button>
 <button class="act" onclick="closeModal()">Continuar comprando</button>`;
 document.getElementById('modal').classList.add('on')}
-function closeModal(){document.getElementById('modal').classList.remove('on')}
-function checkout(){let items=cartItems(),fee=6,total=subtotal()+fee;
-let name=document.getElementById('cname').value||'Cliente',addr=document.getElementById('caddr').value,pay=document.getElementById('cpay').value,obs=document.getElementById('cobs').value,type=document.getElementById('ctype').value;
-let msg=`Olá, Lanchonete Sabor da Esquina! Quero pedir:\n${items.map(p=>`${p.q}x ${p.name} — ${money(p.price*p.q)}`).join('\n')}\nEntrega: ${money(fee)}\nTotal: ${money(total)}\nNome: ${name}\n${type}: ${addr}\nPagamento: ${pay}${obs?'\nObs.: '+obs:''}`;
-let pix=pay.includes('Pix')?`<h3>Pix simulado</h3><div class="qr"><span>QR DEMO</span></div><p style="text-align:center">Código copia e cola fictício:<br><code>00020126DEMO-MORDIDA-CERTA-${seq}</code></p><button class="act green" onclick="toast('Pagamento Pix simulado confirmado ✅')">Simular “já paguei”</button>`:'';
-document.getElementById('modalBox').innerHTML=`<h2>💬 Pedido pelo WhatsApp <small>(simulado)</small></h2>
-<p>Na versão real, esta mensagem abriria no WhatsApp da loja. Aqui nada é enviado.</p><div class="wa">${msg}</div>${pix}
-<p><button class="act green" onclick='confirmOrder(${JSON.stringify(name)},${JSON.stringify(items.map(p=>p.q+"x "+p.name).join(", "))},${total},${JSON.stringify(pay)},${JSON.stringify(type==="Entrega"?addr:"Retirada no balcão")})'>Confirmar e mandar para a cozinha</button>
-<button class="act" onclick="openCart()">Voltar</button></p>`}
-function confirmOrder(customer,items,total,pay,address){monthOrders++;orders.unshift({id:seq++,customer,items,total,pay,status:'Novo',address,rider:'Não atribuído',time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});cart={};closeModal();render();toast('Pedido recebido pela cozinha! 👨‍🍳');document.querySelectorAll('.nav button')[1].click()}
-function advance(id){let o=orders.find(x=>x.id===id);if(NEXT[o.status])o.status=NEXT[o.status];if(o.status==='Saiu para entrega'&&o.rider==='Não atribuído')o.rider=(riders.find(r=>r.active)||{}).name||'Não atribuído';save();render();toast('Pedido #'+id+': '+o.status)}
+
+function closeModal(){let wasCart=!!document.getElementById('cname');captureCheckoutDraft();let items=cartItems();if(wasCart&&items.length&&checkoutDraft.consent&&normalizeWhats(checkoutDraft.phone)){let pricing=computePricing({subtotalValue:subtotal(),items:cartItems(),type:checkoutDraft.type,neighborhood:checkoutDraft.neighborhood,couponCode:checkoutDraft.coupon,phone:checkoutDraft.phone,useLoyalty:checkoutDraft.useLoyalty});saveRecoveryLead(checkoutDraft,pricing,items)}document.getElementById('modal').classList.remove('on')}
+function checkout(){captureCheckoutDraft();let items=cartItems(),d=checkoutDraft;
+if(!items.length)return toast('Carrinho vazio');
+let pricing=computePricing({subtotalValue:subtotal(),items:cartItems(),type:d.type,neighborhood:d.neighborhood,couponCode:d.coupon,phone:d.phone,useLoyalty:d.useLoyalty});
+let schedule=validateSchedule(d);
+if(pricing.errors.length)return toast(pricing.errors[0]);
+if(!schedule.ok)return toast(schedule.error);
+let name=d.name||'Cliente',addr=d.type==='Na mesa'?'Mesa '+d.table+' (QR na mesa)':d.address,pay=d.pay,obs=d.obs,type=d.type,total=pricing.total,fee=pricing.fee;
+let orderNo=seq;
+pendingCheckout={orderNo,customer:name,phone:d.phone,itemsText:items.map(p=>p.q+'x '+p.name).join(', '),items:eventItems(items),total,subtotal:pricing.subtotal,fee,neighborhood:type==='Entrega'?d.neighborhood:'',eta:pricing.eta,coupon:pricing.coupon?pricing.coupon.code:'',couponDiscount:pricing.couponDiscount,comboDiscount:pricing.comboDiscount,table:type==='Na mesa'?d.table:0,channel:type==='Na mesa'?'QR na mesa':type,itemsDetail:items.map(p=>({name:p.name,q:p.q,price:p.price})),loyaltyDiscount:pricing.loyaltyDiscount,pointsUsed:pricing.pointsUsed,pointsEarned:pricing.pointsEarned,pay,address:type==='Entrega'||type==='Na mesa'?addr:'Retirada no balcão',scheduledFor:schedule.scheduledFor};
+pendingOrderEvent={order_id:orderNo,value:total,payment_method:pay,items:eventItems(items),coupon:pendingCheckout.coupon};trackEvent('begin_checkout',pendingOrderEvent);
+saveRecoveryLead(d,pricing,items);
+let scheduleLine=schedule.scheduledFor?'\n📅 Agendado para: '+formatSchedule(schedule.scheduledFor):'';
+let discountLines=(pricing.comboDiscount?'\nCombo inteligente (10%): -'+money(pricing.comboDiscount):'')+(pricing.couponDiscount?'\nCupom '+pricing.coupon.code+': -'+money(pricing.couponDiscount):'')+(pricing.loyaltyDiscount?'\nPontos de fidelidade ('+pricing.pointsUsed+' pts): -'+money(pricing.loyaltyDiscount):'');
+let pointsLine=pricing.pointsEarned?'\n⭐ Pontos que vou ganhar: +'+pricing.pointsEarned:'';
+let msg=`Olá! Quero pedir:\n${items.map(p=>`${p.q}x ${p.name} — ${money(p.price*p.q)}`).join('\n')}\nSubtotal: ${money(pricing.subtotal)}${discountLines}\n${type==='Entrega'?'Entrega ('+d.neighborhood+'): '+money(fee):type==='Na mesa'?'Na Mesa '+d.table+' (QR na mesa): sem taxa':'Retirada no balcão: grátis'}\nTotal: ${money(total)}\nNome: ${name}${d.phone?'\nWhatsApp: '+d.phone:''}\n${type}: ${addr}\nPagamento: ${pay}${scheduleLine}${pointsLine}${obs?'\nObs.: '+obs:''}`;
+pendingCheckout.msg=msg;
+if(pay==='Pix'&&!pixConfigured()){
+document.getElementById('modalBox').innerHTML=`<h2>💠 Falta cadastrar o Pix da loja</h2>
+<div class="warn">A lanchonete ainda não cadastrou a chave Pix, então não dá para gerar o código de pagamento deste pedido.</div>
+<p>Dono da loja: cadastre a chave uma vez em <b>Pix da loja</b>. Depois o cliente copia o código já com o valor e manda o comprovante no seu WhatsApp.</p>
+<button class="add" onclick="closeModal();document.getElementById('pixNav').click()">Cadastrar Pix da loja</button>
+<button class="act" onclick="openCart()">Voltar ao pedido</button>`;return}
+let pixHtml='',payLabel=pay;
+if(pay==='Pix'){payLabel='Pix — aguardando comprovante';
+ let code=pixPayload(total,'MC'+orderNo);trackEvent('pix_generated',{value:total,order_id:orderNo,payment_method:'Pix',items:eventItems(items),coupon:pendingCheckout.coupon});
+ let receiptMsg=`Olá! Fiz o pedido #${orderNo} (${money(total)}) e paguei no Pix para ${pixStore.name}. Segue o comprovante anexado. Pode conferir, por favor?\n\n${msg}`;
+ let wa=waLink(receiptMsg);
+ pixHtml=`<div class="pixBox"><h3>💠 Pague ${money(total)} no Pix</h3>
+ <p>Recebedor: <b>${esc(pixStore.name)}</b><br>Chave Pix: <b>${esc(pixStore.key)}</b><br><small>O dinheiro cai direto na conta da lanchonete. Confira o nome do recebedor no seu banco antes de confirmar.</small></p>
+ <label>Código Pix copia e cola (valor já preenchido)<textarea id="pixCode" readonly onclick="this.select()">${code}</textarea></label>
+ <button class="act green" onclick="copyPixCode(${total},${orderNo})">📋 Copiar código Pix</button>
+ ${wa?`<a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${wa}">💬 Enviar comprovante no WhatsApp</a><p><small>O WhatsApp abre com a mensagem pronta; <b>anexe o comprovante</b> antes de enviar. A loja confere no banco e libera o preparo.</small></p>`:'<p>⚠️ A loja não cadastrou o WhatsApp do comprovante. Envie o comprovante pelo canal da loja.</p>'}
+ </div>`}
+pendingCheckout.payLabel=payLabel;
+let waOrder=waLink(msg);
+document.getElementById('modalBox').innerHTML=`<h2>🧾 Pedido #${orderNo}${schedule.scheduledFor?' 📅 agendado':''}</h2><div class="wa">${esc(msg)}</div>${pixHtml}
+<p>${waOrder&&pay!=='Pix'?`<a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${waOrder}">💬 Enviar pedido no WhatsApp da loja</a>`:''}
+<button class="act green" onclick="confirmOrder()">${pay==='Pix'?'Já paguei — mandar para a cozinha':'Confirmar e mandar para a cozinha'}</button>
+<button class="act" onclick="openCart()">Voltar</button></p>
+${pay==='Pix'?'<p><small>Ao confirmar, o pedido entra como <b>aguardando comprovante</b>. A cozinha só libera o preparo depois de conferir o Pix no banco da loja.</small></p>':''}
+${schedule.scheduledFor?'<p><small>Pedido <b>agendado para '+esc(formatSchedule(schedule.scheduledFor))+'</b>: entra na fila como Agendado e a cozinha libera no horário.</small></p>':''}`}
+function confirmOrder(){if(!pendingCheckout)return toast('Monte o pedido de novo para confirmar');
+let meta=pendingCheckout,orderId=seq;monthOrders++;
+orders.unshift({id:seq++,customer:meta.customer,phone:meta.phone,items:meta.itemsText,total:meta.total,subtotal:meta.subtotal,deliveryFee:meta.fee,neighborhood:meta.neighborhood,eta:meta.eta,coupon:meta.coupon,couponDiscount:meta.couponDiscount,comboDiscount:meta.comboDiscount,table:meta.table||0,channel:meta.channel||'',itemsDetail:meta.itemsDetail||[],createdAt:new Date().toISOString(),loyaltyDiscount:meta.loyaltyDiscount,pointsUsed:meta.pointsUsed,pointsEarned:meta.pointsEarned,scheduledFor:meta.scheduledFor,pay:meta.payLabel||meta.pay,status:meta.scheduledFor?'Agendado':'Novo',address:meta.address,rider:'Não atribuído',source:campaignData.utm_source||'',campaign:campaignData.utm_campaign||'',time:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});
+applyOrderGrowth(meta);
+trackEvent('purchase',{value:meta.total,order_id:orderId,payment_method:meta.pay,items:meta.items,coupon:meta.coupon});
+pendingOrderEvent=null;pendingCheckout=null;cart={};checkoutDraft.coupon='';checkoutDraft.useLoyalty=false;checkoutDraft.scheduleMode='now';checkoutDraft.scheduleAt='';
+document.getElementById('modal').classList.remove('on');render();
+toast(meta.scheduledFor?'📅 Pedido agendado para '+formatSchedule(meta.scheduledFor):'Pedido recebido pela cozinha! 👨‍🍳');
+document.querySelectorAll('.nav button')[1].click()}
+
+function advance(id){let o=orders.find(x=>x.id===id);if(o.status==='Pronto'&&(o.table||/retirada|mesa/i.test(o.address||'')))o.status='Entregue';else if(NEXT[o.status])o.status=NEXT[o.status];if(o.status==='Saiu para entrega'&&o.rider==='Não atribuído')o.rider=(riders.find(r=>r.active)||{}).name||'Não atribuído';save();render();toast('Pedido #'+id+': '+o.status)}
 function assign(id){let o=orders.find(x=>x.id===id);let act=riders.filter(r=>r.active);let i=act.findIndex(r=>r.name===o.rider);o.rider=act[(i+1)%act.length].name;save();render();toast('Motoboy atribuído: '+o.rider)}
 function orderCard(o,delivery=false){return `<div class="order"><div class="row"><b>#${o.id} • ${o.customer}</b><span class="status">${o.status}</span></div>
-<p>${o.items}<br>🕒 ${o.time} • ${o.pay} • <b>${money(o.total)}</b><br>📍 ${o.address}<br>🛵 Motoboy: ${o.rider}</p>
-${NEXT[o.status]?`<button class="act orange" onclick="advance(${o.id})">${o.status==='Novo'?'Começar preparo':o.status==='Preparando'?'Marcar pronto':o.status==='Pronto'?'Saiu para entrega':'Confirmar entrega'} →</button>`:''}
+<p>${o.items}<br>🕒 ${o.time} • ${o.pay} • <b>${money(o.total)}</b>${o.scheduledFor?'<br>📅 <b>Agendado para '+esc(formatSchedule(o.scheduledFor))+'</b>':''}${o.neighborhood?'<br>📍 Bairro: '+esc(o.neighborhood)+' • taxa '+money(Number(o.deliveryFee)||0)+(o.eta?' • '+esc(o.eta):''):''}${o.table?'<br>📷 <b>Mesa '+o.table+' (QR na mesa)</b>':''}${o.comboDiscount?'<br>🍔 Combo inteligente (−'+money(Number(o.comboDiscount)||0)+')':''}${o.coupon?'<br>🎟️ Cupom '+esc(o.coupon)+' (−'+money(Number(o.couponDiscount)||0)+')':''}${o.loyaltyDiscount?'<br>⭐ Pontos usados: '+o.pointsUsed+' (−'+money(Number(o.loyaltyDiscount)||0)+')':''}${o.pointsEarned?'<br>⭐ Pontos ganhos: +'+o.pointsEarned:''}${o.phone?'<br>💬 Cliente: '+esc(o.phone):''}<br>📍 ${o.address}<br>🛵 Motoboy: ${o.rider}</p>
+${NEXT[o.status]?`<button class="act orange" onclick="advance(${o.id})">${o.status==='Agendado'?'Liberar para a cozinha':o.status==='Novo'?'Começar preparo':o.status==='Preparando'?'Marcar pronto':o.status==='Pronto'?(o.table?'Servir na mesa':/retirada/i.test(o.address||'')?'Entregar no balcão':'Saiu para entrega'):'Confirmar entrega'} →</button>`:''}
 ${o.status==='Pronto'?`<div style="margin-top:10px"><label>Chamar motoboy<select id="call-${o.id}">${riders.filter(r=>r.active).map(r=>`<option ${o.rider===r.name?'selected':''}>${r.name}</option>`).join('')}</select></label><button class="act green" onclick="callRider(${o.id})">🛵 Chamar motoboy</button></div>`:''}
+${o.tracking&&o.tracking.sharing?`<p>📍 <b>Rastreio ligado</b>${o.tracking.mode==='simulacao'?' (rota simulada da demo)':''}${o.tracking.updatedAt?' • último ponto '+new Date(o.tracking.updatedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):''}</p>`:o.status==='Saiu para entrega'?'<p>📍 Rastreio ainda desligado — motoboy precisa permitir a localização na tela dele.</p>':''}
+${['Pronto','Saiu para entrega','Entregue'].includes(o.status)&&o.address!=='Retirada no balcão'?`<a class="act green" style="display:inline-block;text-decoration:none" target="_blank" href="rastreio.html?pedido=${o.id}">👀 Rastreio do cliente ↗</a><button class="act" onclick="copyTracking(${o.id})">🔗 Copiar link de rastreio</button>`:''}
 ${o.rider&&o.rider!=='Não atribuído'&&o.rider!=='—'?`<a class="act" style="display:inline-block;text-decoration:none" target="_blank" href="motoboy.html?motoboy=${encodeURIComponent(o.rider)}">Abrir tela do motoboy ↗</a>`:''}
+${o.status==='Entregue'?`<button class="act orange" onclick="openReview(${o.id})">⭐ ${extras.reviews.some(r=>r.orderId===o.id)?'Ver / editar avaliação':'Avaliar pedido'}</button><button class="act" onclick="copyReviewLink(${o.id})">🔗 Copiar link de avaliação</button>`:''}
 ${delivery?`<button class="act" onclick="assign(${o.id})">Trocar motoboy</button>`:''}</div>`}
 function addRider(){let n=document.getElementById('rName').value.trim();if(!n)return toast('Digite o nome do motoboy');riders.push({name:n,phone:document.getElementById('rPhone').value,plate:document.getElementById('rPlate').value,active:true});save();render();toast('Motoboy cadastrado: '+n)}
 function toggleRider(i){riders[i].active=!riders[i].active;save();render()}
 function riderLink(name){return location.href.replace(/index\.html.*$/,'').replace(/\?.*$/,'')+'motoboy.html?motoboy='+encodeURIComponent(name)}
 function copyLink(name){navigator.clipboard&&navigator.clipboard.writeText(riderLink(name));toast('Link do motoboy copiado 🔗')}
+function copyTracking(id){let link=location.href.replace(/index\.html.*$/,'').replace(/\?.*$/,'')+'rastreio.html?pedido='+id;if(navigator.clipboard)navigator.clipboard.writeText(link);toast('🔗 Link de rastreio do pedido #'+id+' copiado — mande para o cliente')}
+window.addEventListener('storage',e=>{if(e.key===EXTRAS_KEY){try{let saved=JSON.parse(localStorage.getItem(EXTRAS_KEY));if(saved)extras={...extras,...saved}}catch(err){}renderTables();renderReviews();return}if(e.key===GROWTH_KEY){try{let saved=JSON.parse(localStorage.getItem(GROWTH_KEY));if(saved)growth={...growth,...saved,loyalty:{...growth.loyalty,...(saved.loyalty||{})},recovery:{...growth.recovery,...(saved.recovery||{})}}}catch(err){}renderGrowth();return}if(e.key===PIXEL_KEY){try{let saved=JSON.parse(localStorage.getItem(PIXEL_KEY));if(saved)pixelCfg={...pixelCfg,...saved,events:{...pixelCfg.events,...(saved.events||{})}}}catch(err){}initPixels();renderPixels();return}if(e.key===PIX_STORE_KEY){try{pixStore={key:'',name:'',city:'',whats:'',...(JSON.parse(localStorage.getItem(PIX_STORE_KEY))||{})}}catch(err){}renderPixStore();return}if(e.key===MENU_KEY){try{productEdits=JSON.parse(localStorage.getItem(MENU_KEY))||{}}catch(err){}applyEdits();render();return}if(e.key!=='mordida-certa-demo')return;let active=document.querySelector('.view.on');if(active&&(active.id==='delivery'||active.id==='kitchen')){load();render()}});
 function callRider(id){let o=orders.find(x=>x.id===id);o.rider=document.getElementById('call-'+id).value;o.status='Saiu para entrega';save();render();toast('🛵 '+o.rider+' chamado para o pedido #'+id+' (WhatsApp simulado)')}
 function setPlan(v){plan=v;save();render()}
 function simulateOrders(){monthOrders+=50;save();render();toast('Contador: '+monthOrders+' pedidos no mês')}
@@ -167,13 +776,84 @@ document.getElementById('planSel').value=plan;
 document.getElementById('planBox').innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos no mês</span><b>${monthOrders}</b><small>limite ${p.limit===Infinity?'sem limite':p.limit}</small></div><div class="kpi"><span>Motoboys ativos</span><b>${riders.filter(r=>r.active).length}</b><small>limite ${p.riders===Infinity?'sem limite':p.riders}</small></div><div class="kpi"><span>Lojas</span><b>${storeCount}</b></div><div class="kpi"><span>Assinatura</span><b>${money(p.price)}</b><small>por mês</small></div></div>
 <div class="bar"><i style="width:${pct}%"></i></div><p>${Math.round(pct)}% do limite de pedidos do plano ${p.name}.</p>
 ${over?`<div style="background:#fef2f2;border:2px solid #ef4444;padding:16px;border-radius:14px"><b>⚠️ Passou do tamanho do plano ${p.name}.</b><br>Pelos pedidos/motoboys/lojas, esta lanchonete já é <b>${PLANS[need].name}</b>. Faça upgrade para <b>${money(PLANS[need].price)}/mês</b> para continuar sem travar.<br><button class="act orange" onclick="setPlan('${need}')">Fazer upgrade agora (demo)</button></div>`:`<div style="background:#f0fdf4;padding:14px;border-radius:14px">✅ Dentro do plano ${p.name}. Próxima cobrança da assinatura: ${money(p.price)} no vencimento mensal.</div>`}`}
-function render(){save();renderRiders();renderPlan();renderCats();renderProducts();document.getElementById('cartTotal').textContent=money(subtotal());
+function render(){save();renderPixStore();renderPixels();renderGrowth();renderTables();renderReviews();renderTableBanner();renderComboBanner();renderRiders();renderPlan();renderCats();renderProducts();document.getElementById('cartTotal').textContent=money(subtotal());
 let active=orders.filter(o=>o.status!=='Entregue');document.getElementById('kCount').textContent=active.length?`(${active.length})`:'';
 document.getElementById('ordersKitchen').innerHTML=active.length?active.map(o=>orderCard(o)).join(''):'<p>Nenhum pedido ativo.</p>';
 document.getElementById('ordersDelivery').innerHTML=orders.filter(o=>['Pronto','Saiu para entrega','Entregue'].includes(o.status)).map(o=>orderCard(o,true)).join('')||'<p>Nada para entregar agora.</p>';
-let total=orders.reduce((s,o)=>s+o.total,0),pix=orders.filter(o=>o.pay.includes('Pix')).reduce((s,o)=>s+o.total,0);
-document.getElementById('kpis').innerHTML=[['Pedidos hoje',orders.length],['Faturamento demo',money(total)],['Ticket médio',money(total/orders.length)],['Recebido via Pix simulado',money(pix)],['Em preparo/entrega',active.length]].map(x=>`<div class="kpi"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
-document.getElementById('tbody').innerHTML=orders.map(o=>`<tr><td>#${o.id}</td><td>${o.customer}</td><td>${o.items}</td><td>${o.pay}</td><td><span class="status">${o.status}</span></td><td><b>${money(o.total)}</b></td></tr>`).join('');
-document.getElementById('chart').innerHTML=[['18h',35],['19h',82],['20h',64],['21h',48],['22h',25]].map(x=>`<div class="row"><span style="width:45px">${x[0]}</span><div class="bar" style="flex:1"><i style="width:${x[1]}%"></i></div><b>${x[1]}%</b></div>`).join('')}
-render();
-</script></body></html>
+renderReport()}
+initPixels();render();if(!pageViewSent){pageViewSent=true;trackEvent('page_view',{})}
+if(TABLE_FROM_QR)setTimeout(()=>toast('📷 Mesa '+TABLE_FROM_QR+' — monte seu pedido pelo cardápio'),400);
+let reviewParam=parseInt(URL_PARAMS.get('avaliar'),10);if(reviewParam)setTimeout(()=>openReview(reviewParam),500);
+</script>
+<script>
+(function(){
+const KEY='mordida-certa-funcionarios-v1';
+const $e=id=>document.getElementById(id);
+const escE=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const moneyE=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const seed=()=>({employees:[{id:'helena',name:'Helena',phone:'',role:'Atendente / caixa'},{id:'rafael',name:'Rafael',phone:'',role:'Cozinha'}],
+assignments:[{id:'a1',employeeId:'helena',client:'Ana (exemplo)',item:'Smash da Casa',price:24.9,when:'Hoje às 19h • retirada',status:'pendente'},
+{id:'a2',employeeId:'rafael',client:'Carlos (exemplo)',item:'Combo Família',price:89.9,when:'Hoje às 19h20 • entrega',status:'confirmado'}]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){data=seed()}
+if(!Array.isArray(data.employees)||!Array.isArray(data.assignments))data=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function catalog(){try{return PRODUCTS.map(x=>({name:x.name,price:+x.price||0}))}catch(e){return[]}}
+function empLink(emp){const u=new URL(location.href);u.search='';u.hash='funcionarios';u.searchParams.set('funcionario',emp.name);return u.toString()}
+function statusLabel(s){return s==='confirmado'?'✅ Confirmado':s==='concluido'?'🏁 Concluído':'⏳ Aguardando confirmação'}
+function empFillPrice(){const item=catalog().find(x=>x.name===$e('empItem').value);if(item)$e('empPrice').value=item.price.toFixed(2).replace('.',',')};
+window.empAdd=function(){const name=$e('empName').value.trim();if(!name)return toast('Digite o nome do funcionário(a)');
+ if(data.employees.some(e=>e.name.toLowerCase()===name.toLowerCase()))return toast('Já existe funcionário(a) com esse nome');
+ data.employees.push({id:'e'+Date.now(),name:name.slice(0,60),phone:$e('empPhone').value.trim().slice(0,30),role:($e('empRole').value.trim()||'Equipe').slice(0,60)});
+ $e('empName').value=$e('empPhone').value=$e('empRole').value='';save();empRender();toast('✅ '+name+' cadastrado(a). Copie o link dele(a) abaixo.')};
+window.empAssign=function(){const client=$e('empClient').value.trim(),employeeId=$e('empAssignTo').value,item=$e('empItem').value;
+ const price=parseFloat($e('empPrice').value.trim().replace(/\./g,'').replace(',','.'));
+ if(!client)return toast('Digite o nome do cliente');if(!employeeId)return toast('Cadastre/escolha um funcionário(a)');
+ if(!item||!(price>0))return toast('Escolha o item/pedido e confira o preço');
+ const emp=data.employees.find(e=>e.id===employeeId);
+ data.assignments.unshift({id:'a'+Date.now(),employeeId,client:client.slice(0,80),item,price:Math.round(price*100)/100,when:($e('empWhen').value.trim()||'Hoje').slice(0,80),status:'pendente'});
+ $e('empClient').value='';save();empRender();toast('➡️ '+client+' passou para '+(emp?emp.name:'')+' — aguardando confirmação no celular.')};
+window.empSetStatus=function(id,status){const a=data.assignments.find(x=>x.id===id);if(!a)return;a.status=status;save();empRender();
+ toast(status==='confirmado'?'✅ Confirmado: '+a.item+' — '+moneyE(a.price):status==='concluido'?'🏁 Concluído: '+a.client:'⏳ Voltou para aguardando confirmação')};
+window.empRemove=function(id){data.assignments=data.assignments.filter(x=>x.id!==id);save();empRender();toast('Cliente removido desta lista')};
+window.empCopyLink=function(id){const emp=data.employees.find(e=>e.id===id);if(!emp)return;const link=empLink(emp);
+ if(navigator.clipboard)navigator.clipboard.writeText(link);toast('🔗 Link de '+emp.name+' copiado — mande para o celular dele(a)')};
+function empRender(){
+ const assignSel=$e('empAssignTo'),filter=$e('empFilter'),itemSel=$e('empItem');if(!assignSel)return;
+ const curAssign=assignSel.value,curFilter=filter.value,curItem=itemSel.value;
+ assignSel.innerHTML=data.employees.map(e=>`<option value="${escE(e.id)}">${escE(e.name)} — ${escE(e.role)}</option>`).join('');
+ if(data.employees.some(e=>e.id===curAssign))assignSel.value=curAssign;
+ filter.innerHTML='<option value="">Todos os funcionários (visão do dono)</option>'+data.employees.map(e=>`<option value="${escE(e.id)}">📱 Tela de ${escE(e.name)}</option>`).join('');
+ if(data.employees.some(e=>e.id===curFilter))filter.value=curFilter;
+ itemSel.innerHTML=catalog().map(x=>`<option value="${escE(x.name)}">${escE(x.name)} — ${moneyE(x.price)}</option>`).join('');
+ if(catalog().some(x=>x.name===curItem))itemSel.value=curItem;else if(!$e('empPrice').value)empFillPrice();
+ const shown=data.employees.filter(e=>!filter.value||e.id===filter.value);
+ $e('empList').innerHTML=shown.length?shown.map(emp=>{
+  const list=data.assignments.filter(a=>a.employeeId===emp.id);
+  const pending=list.filter(a=>a.status==='pendente').length;
+  const total=list.filter(a=>a.status!=='pendente').reduce((s,a)=>s+(+a.price||0),0);
+  const digits=String(emp.phone||'').replace(/\D/g,'');
+  const wa=digits.length>=10?`https://wa.me/${digits.startsWith('55')?digits:'55'+digits}?text=${encodeURIComponent('Oi, '+emp.name+'! Você tem cliente novo. Abra sua tela e confirme o item/pedido e o preço: '+empLink(emp))}`:'';
+  return `<div class="card" style="padding:16px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">📱 ${escE(emp.name)} <small class="mini">${escE(emp.role)}</small></h3>
+  <p class="mini" style="margin:6px 0">${list.length} cliente(s) • <b>${pending} aguardando confirmação</b> • confirmados/concluídos: <b>${moneyE(total)}</b></p></div>
+  <div><button class="act" onclick="empCopyLink('${escE(emp.id)}')">🔗 Copiar link do celular</button>
+  <a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${escE(empLink(emp))}">Abrir tela dele(a) ↗</a>
+  ${wa?`<a class="act green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${escE(wa)}">💬 Avisar no WhatsApp</a>`:''}</div></div>
+  ${list.length?list.map(a=>`<div style="border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0"><b>${escE(a.client)}</b> <span class="tag">${statusLabel(a.status)}</span><br>
+   <span class="mini">${escE(a.item)} • <b>${moneyE(a.price)}</b> • ${escE(a.when)}</span><br>
+   ${a.status==='pendente'?`<button class="act green" onclick="empSetStatus('${escE(a.id)}','confirmado')">✅ Confirmo item/pedido e preço</button>`:''}
+   ${a.status==='confirmado'?`<button class="act green" onclick="empSetStatus('${escE(a.id)}','concluido')">🏁 Concluir</button> <button class="act" onclick="empSetStatus('${escE(a.id)}','pendente')">Voltar p/ pendente</button>`:''}
+   <button class="act" onclick="empRemove('${escE(a.id)}')">Remover</button></div>`).join(''):'<p class="mini">Nenhum cliente passado para ele(a) ainda.</p>'}
+  </div>`}).join(''):'<p class="mini">Cadastre o primeiro funcionário(a) acima.</p>';
+};
+window.empFillPrice=empFillPrice;window.empRender=empRender;
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(err){}empRender()});
+empRender();
+const wanted=new URLSearchParams(location.search).get('funcionario');
+if(wanted){const emp=data.employees.find(e=>e.name.toLowerCase()===wanted.toLowerCase());
+ if(emp){$e('empFilter').value=emp.id;empRender();
+  $e('empPhoneBanner').innerHTML='<div class="card" style="padding:16px;margin:12px 0"><h3>📱 Tela de '+escE(emp.name)+'</h3><p class="mini">Estes são só os seus clientes. Confira <b>item/pedido e preço</b> e toque em <b>Confirmo</b>.</p></div>';
+  setTimeout(()=>{const b=document.querySelector('[onclick*=\"funcionarios\"]');if(b)b.click()},50);}}
+})();
+</script>
+<script src="backend-config.js"></script><script src="backend.js"></script>
+</body></html>
