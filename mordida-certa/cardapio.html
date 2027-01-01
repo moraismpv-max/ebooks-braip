@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio — Mordida Certa</title>
+<meta name="description" content="Cardápio digital compartilhável da lanchonete.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#fff7ed;color:#1f2937}button{cursor:pointer;border:0;font:inherit}
+.top{background:#111827;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:24px}.logo span{color:#f97316}.share{background:#16a34a;color:#fff;padding:11px 16px;border-radius:999px;font-weight:900}
+.hero{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;padding:48px 22px}
+.hero h1{font-size:clamp(32px,6vw,54px);margin:0;max-width:720px;line-height:1}.hero p{font-size:18px;max-width:640px}
+.wrap{max-width:1180px;margin:auto;padding:22px}.cats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.cats button{padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #fed7aa;font-weight:700}.cats button.on{background:#111827;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.08)}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:15px}
+.price{color:#ea580c;font-size:22px;font-weight:900}.add{background:#f97316;color:#fff;width:100%;padding:12px;border-radius:12px;font-weight:900}
+#cartBtn{position:fixed;right:18px;bottom:18px;background:#16a34a;color:#fff;padding:16px 20px;border-radius:999px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:30}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;align-items:center;justify-content:center;padding:16px}.modal.on{display:flex}.box{background:#fff;max-width:620px;width:100%;max-height:92vh;overflow:auto;border-radius:22px;padding:22px}
+input,textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:11px;margin:6px 0 12px;font:inherit}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.qty button{width:32px;height:32px;border-radius:50%;background:#ffedd5;font-weight:900}
+.act{background:#111827;color:#fff;padding:12px 16px;border-radius:11px;font-weight:900;margin:6px 6px 0 0}.act.green{background:#16a34a}.mini{font-size:13px;color:#6b7280}.banner{background:#fff;border:2px dashed #f97316;border-radius:16px;padding:14px;margin:14px 0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;padding:13px 18px;border-radius:999px;display:none;z-index:60;font-weight:800;text-align:center;max-width:92vw}
+@media(max-width:640px){.hero{padding:36px 18px}}
+</style></head><body>
+<header class="top"><div class="logo">🍔 Mordida<span>Certa</span></div><button class="share" onclick="shareMenu()">🔗 Compartilhar cardápio</button></header>
+<section class="hero"><h1 id="storeTitle">Cardápio da lanchonete</h1><p>Escolha os itens, monte seu pedido e envie para a loja. Este link mostra <b>só o cardápio</b>.</p><p id="tableInfo"></p></section>
+<main class="wrap"><div id="shareBox" class="banner"></div><div class="cats" id="cats"></div><div class="grid" id="products"></div>
+<p class="mini">Preços e fotos editados pela loja neste navegador aparecem aqui. Na versão com conta da loja, o mesmo link vale em qualquer aparelho.</p></main>
+<button id="cartBtn" onclick="openCart()">🛒 Carrinho • <span id="cartTotal">R$ 0,00</span></button>
+<div class="toast" id="toast"></div><div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const PRODUCTS=[
+{id:1,cat:'Lanches',name:'Smash da Casa',desc:'Dois smash 90g, queijo, alface, tomate e molho secreto.',price:24.9,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'},
+{id:2,cat:'Lanches',name:'X-Bacon Crocante',desc:'Burger 160g, bacon, cheddar cremoso e cebola caramelizada.',price:32.9,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80'},
+{id:3,cat:'Lanches',name:'Frango Crocante',desc:'Peito empanado, maionese de ervas e picles.',price:26.9,img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80'},
+{id:4,cat:'Combos',name:'Combo Família',desc:'4 lanches, fritas grande e refrigerante 2L.',price:89.9,img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=80'},
+{id:5,cat:'Porções',name:'Fritas com Cheddar',desc:'Batata crocante, cheddar e bacon em cubos.',price:21.9,img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80'},
+{id:6,cat:'Bebidas',name:'Milk-shake Morango',desc:'400ml, feito com sorvete e calda de morango.',price:17.9,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80'},
+{id:7,cat:'Bebidas',name:'Suco Natural Laranja',desc:'500ml, espremido na hora.',price:11.9,img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80'},
+{id:8,cat:'Sobremesas',name:'Brownie com Sorvete',desc:'Brownie quente, sorvete de creme e chocolate.',price:18.9,img:'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?auto=format&fit=crop&w=800&q=80'}];
+const ORIGINALS=JSON.parse(JSON.stringify(PRODUCTS));
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function applyEdits(){let edits={};try{edits=JSON.parse(localStorage.getItem('mordida-certa-cardapio'))||{}}catch(e){}
+ PRODUCTS.forEach(p=>{let o=ORIGINALS.find(x=>x.id===p.id);p.price=o.price;p.img=o.img;let e=edits[p.id];if(e){if(typeof e.price==='number'&&e.price>=0)p.price=e.price;if(e.img)p.img=e.img}})}
+applyEdits();
+let cart={},cat='Todos';
+const params=new URLSearchParams(location.search);
+const table=params.get('mesa')||'';
+const storeName=params.get('loja')||'Lanchonete Sabor da Esquina';
+function onlyDigits(v){return String(v||'').replace(/\D/g,'')}
+function storeWhats(){let d=onlyDigits(params.get('whats')||'');
+ if(!d){try{d=onlyDigits((JSON.parse(localStorage.getItem('mordida-certa-pix-loja'))||{}).whats)}catch(e){}}
+ if(d.length===10||d.length===11)d='55'+d;return(d.length===12||d.length===13)?d:''}
+function menuLink(){return location.href.split('#')[0]}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
+function copyText(text,msg){let done=()=>toast(msg||'Copiado ✅');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));else fallbackCopy(text,done)}
+function fallbackCopy(text,done){let ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Selecione o link e copie manualmente')}ta.remove()}
+async function shareMenu(){let data={title:'Cardápio — '+storeName,text:'Veja o cardápio e monte seu pedido:',url:menuLink()};
+ if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
+ copyText(menuLink(),'🔗 Link só do cardápio copiado — cole no WhatsApp, Instagram ou onde quiser')}
+function cartItems(){return Object.entries(cart).map(([id,q])=>({...PRODUCTS.find(p=>p.id==id),q}))}
+function subtotal(){return cartItems().reduce((s,p)=>s+p.price*p.q,0)}
+function add(id){cart[id]=(cart[id]||0)+1;render();toast('Item adicionado ✅')}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render();openCart()}
+function render(){document.getElementById('storeTitle').textContent='Cardápio — '+storeName;
+ document.title='Cardápio — '+storeName;
+ document.getElementById('tableInfo').textContent=table?'📍 Você está na Mesa '+table+'.':'';
+ document.getElementById('shareBox').innerHTML='<b>🔗 Link só do cardápio:</b><br><small style="word-break:break-all">'+esc(menuLink())+'</small><br><button class="act green" onclick="shareMenu()">Compartilhar</button><button class="act" onclick="copyText(menuLink(),\'🔗 Link só do cardápio copiado\')">Copiar link</button>';
+ let cats=['Todos',...new Set(PRODUCTS.map(p=>p.cat))];
+ document.getElementById('cats').innerHTML=cats.map(c=>'<button class="'+(c===cat?'on':'')+'" onclick="cat=\''+c+'\';render()">'+esc(c)+'</button>').join('');
+ document.getElementById('products').innerHTML=PRODUCTS.filter(p=>cat==='Todos'||p.cat===cat).map(p=>'<article class="card"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+'"><div><small>'+esc(p.cat)+'</small><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><p class="price">'+money(p.price)+'</p><button class="add" onclick="add('+p.id+')">Adicionar</button></div></article>').join('');
+ document.getElementById('cartTotal').textContent=money(subtotal())}
+function orderText(){let name=(document.getElementById('cname')||{}).value||'';let obs=(document.getElementById('cobs')||{}).value||'';
+ let lines=['Olá, '+storeName+'! Quero fazer este pedido pelo cardápio:',''];
+ cartItems().forEach(p=>lines.push(p.q+'x '+p.name+' — '+money(p.price*p.q)));
+ lines.push('','Total: '+money(subtotal()));
+ if(table)lines.push('Mesa: '+table);
+ if(name.trim())lines.push('Nome: '+name.trim());
+ if(obs.trim())lines.push('Observação: '+obs.trim());
+ return lines.join('\n')}
+function openCart(){let items=cartItems();let box=document.getElementById('modalBox');
+ if(!items.length){box.innerHTML='<h2>🛒 Carrinho vazio</h2><p>Escolha um item do cardápio para começar.</p><button class="act" onclick="closeModal()">Voltar ao cardápio</button>'}
+ else{let wa=storeWhats();
+  box.innerHTML='<h2>🛒 Seu pedido</h2>'+items.map(p=>'<div class="row"><span><b>'+p.q+'x '+esc(p.name)+'</b><br><small>'+money(p.price)+' cada</small></span><span class="qty"><button onclick="qty('+p.id+',-1)">−</button> '+p.q+' <button onclick="qty('+p.id+',1)">+</button></span><b>'+money(p.price*p.q)+'</b></div>').join('')
+  +'<div class="row"><b>Total</b><b>'+money(subtotal())+'</b></div>'
+  +(table?'<p class="mini">📍 Mesa '+esc(table)+'</p>':'')
+  +'<label>Seu nome<input id="cname" placeholder="Ex.: Ana Paula"></label><label>Observação<textarea id="cobs" rows="3" placeholder="Ex.: sem cebola, ponto da carne..."></textarea></label>'
+  +(wa?'<button class="act green" onclick="sendWhats()">💬 Enviar pedido no WhatsApp da loja</button>':'<p class="mini">A loja ainda não cadastrou o WhatsApp neste aparelho. Copie o pedido e envie para a loja.</p>')
+  +'<button class="act" onclick="copyText(orderText(),\'Pedido copiado ✅\')">Copiar pedido</button><button class="act" onclick="closeModal()">Continuar escolhendo</button>'}
+ document.getElementById('modal').classList.add('on')}
+function sendWhats(){let wa=storeWhats();if(!wa)return toast('WhatsApp da loja não cadastrado neste aparelho');
+ window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(orderText()),'_blank')}
+function closeModal(){document.getElementById('modal').classList.remove('on')}
+window.addEventListener('storage',e=>{if(e.key==='mordida-certa-cardapio'){applyEdits();render()}});
+render();
+</script></body></html>
