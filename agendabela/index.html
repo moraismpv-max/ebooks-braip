@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:6px 0 10px;letter-spacing:-1px}
 .muted{color:#7a5a68;line-height:1.55}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .kpi{background:linear-gradient(135deg,#fff,#fff0f5);border:1px solid #f8d7e3;border-radius:18px;padding:16px}.kpi b{font-size:26px;display:block}.kpi span{font-size:13px;color:#7a5a68}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;position:relative;z-index:30}.tab{position:relative;z-index:31;touch-action:manipulation}
 .tab{border:1px solid #f0c9d8;background:#fff;padding:10px 14px;border-radius:999px;font-weight:800;color:#7a3552}
 .tab.active{background:#2b1220;color:#fff;border-color:#2b1220}
 .panel{display:none}.panel.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -43,7 +43,7 @@ label{font-size:13px;font-weight:800;color:#6b4254}
 .bar{height:12px;background:#fde7ef;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e91e63,#ff7aa8);border-radius:999px}
 table{width:100%;border-collapse:collapse}td,th{padding:11px 8px;border-bottom:1px solid #f3e0e7;text-align:left;font-size:14px}
 .price{font-size:28px;font-weight:900;color:#c2185b}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2b1220;color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;z-index:50;transition:.3s;max-width:92vw;text-align:center}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#2b1220;color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;z-index:50;transition:.3s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .modal{display:none;position:fixed;inset:0;background:rgba(43,18,32,.55);z-index:40;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}.modalbox{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:22px;max-height:92vh;overflow:auto}
@@ -214,11 +214,15 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <footer>AgendaBela — demonstração clicável. Fotos ilustrativas (Unsplash). Nenhuma integração real de WhatsApp, pagamento ou banco de dados nesta demo.<br><a href="pagina-de-vendas.html" style="color:#c2185b;font-weight:800">Ver página de vendas →</a></footer>
 
 <section id="linkpublico" class="panel"><div class="grid2">
-<div class="card"><h2>🔗 Seu link público de agendamento</h2>
-<p class="muted">Compartilhe na bio do Instagram, no status e no WhatsApp. A cliente escolhe o serviço, vê <b>só os horários livres de verdade</b> (marcado, almoço e fechado nem aparecem), agenda sozinha e cai na sua agenda.</p>
-<p><a class="btn green" href="agendar.html" target="_blank" style="text-decoration:none;display:inline-block">Abrir minha página de agendamento</a></p>
-<p class="muted" id="publicLink"></p>
-<button class="btn ghost" onclick="copyPublicLink()">Copiar link para compartilhar</button>
+<div class="card"><h2>🔗 Compartilhar só serviços e agendamento</h2>
+<p class="muted">Este link abre <b>só os serviços e o agendamento</b> para a cliente — sem painel, sem agenda interna e sem financeiro. <b>Escolha os serviços que você presta</b> para aparecerem nele. O link já vai com o <b>pixel ativo embutido</b> (Meta/Google/TikTok/GTM salvos em 📣 Anúncios / Pixel), nome do salão, horários, WhatsApp e Pix, para funcionar no celular da cliente e no anúncio. Cole na bio, no status ou mande no WhatsApp.</p>
+<h3 style="margin:16px 0 8px">Serviços que aparecem no link</h3>
+<div id="shareServiceList"></div>
+<p class="muted" id="sharePixelStatus" style="font-size:13px"></p>
+<div class="row"><button class="btn green" onclick="shareBookingOnly()">Compartilhar só serviços/agendamento</button>
+<button class="btn ghost" onclick="copyBookingOnlyLink()">Copiar link</button>
+<a class="btn ghost" id="bookingOnlyOpenLink" href="agendar.html" target="_blank" rel="noopener" onclick="return openBookingOnly(event)" style="text-decoration:none">Abrir só agendamento ↗</a></div>
+<p class="muted" id="publicLink" style="word-break:break-all;font-size:13px"></p>
 <h3 style="margin-top:18px">Agendamentos que vieram pelo link</h3><div id="linkBookings"><p class="muted">Nenhum ainda. Abra a página, agende um horário e volte aqui.</p></div></div>
 <div class="card"><h2>⚙️ Seus dados (simples, sem gateway)</h2>
 <label>Nome do salão / profissional</label><input id="cfgShop" placeholder="Ex.: Studio Bella">
@@ -528,10 +532,10 @@ function savePixels(){const raw={meta:$('pixelMeta').value,googleAds:$('pixelGoo
  const err=validPixelCfg(cfg);if(err)return toast('⚠️ '+err);
  if(!cfg.meta&&!cfg.googleAds&&!cfg.ga4&&!cfg.tiktok&&!cfg.gtm)return toast('⚠️ Cole pelo menos um ID de pixel/tag');
  pixelCfg=cfg;try{localStorage.setItem(PIXEL_KEY,JSON.stringify(pixelCfg))}catch(e){return toast('⚠️ Não consegui salvar neste navegador')}
- initPixels();renderPixels();toast('✅ Pixels salvos: '+pixelDestinations().join(', ')+'. Já valem na página pública de agendamento.')}
+ initPixels();renderPixels();if(typeof renderShareBooking==='function')renderShareBooking();toast('✅ Pixels salvos: '+pixelDestinations().join(', ')+'. Já valem na página pública de agendamento.')}
 function clearPixels(){pixelCfg={enabled:true,meta:'',metaTest:'',googleAds:'',googleLabel:'',ga4:'',tiktok:'',gtm:'',
  events:{view:true,checkout:true,schedule:true,lead:true}};
- try{localStorage.removeItem(PIXEL_KEY)}catch(e){}renderPixels();
+ try{localStorage.removeItem(PIXEL_KEY)}catch(e){}renderPixels();if(typeof renderShareBooking==='function')renderShareBooking();
  toast('IDs de pixel apagados (recarregue para descarregar scripts já abertos)')}
 function clearPixelLog(){pixelLog=[];try{localStorage.removeItem(PIXEL_LOG_KEY)}catch(e){}renderPixelLog()}
 function testPixelEvent(){initPixels();trackBookingEvent('page_view',{test:true});
@@ -628,8 +632,15 @@ function refreshFreeSlots(){freeSlots=computeFreeSlots(45);return freeSlots}
 function toggleLunchInputs(){const on=$('cfgLunchOn').checked;$('cfgLunchStart').disabled=!on;$('cfgLunchEnd').disabled=!on}
 function openHoursConfig(){showTab('linkpublico',document.querySelectorAll('.tab')[8]);setTimeout(()=>$('cfgOpen').focus(),80)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3400)}
-function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');
- document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:document.querySelector('.tabs').offsetTop-80,behavior:'smooth'})}
+function showTab(id,btn){var panel=$(id);if(!panel)return false;
+ var modal=$('modal');if(modal)modal.classList.remove('open');
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));panel.classList.add('active');
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ var activeBtn=btn||document.querySelector('.tab[onclick*="\''+id+'\'"]');if(activeBtn)activeBtn.classList.add('active');
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ /* Sem rolagem automática: trocar de aba nunca prende nem joga a tela de volta. */
+ return true}
+window.addEventListener('hashchange',function(){var id=(location.hash||'').slice(1);if(id&&$(id)&&$(id).classList.contains('panel'))showTab(id)});
 function renderAgenda(){
  const f=$('filterPro').value;const list=appts.filter(a=>!f||a.pro===f).sort((a,b)=>a.time.localeCompare(b.time));
  $('agendaList').innerHTML=list.length?list.map(a=>{const i=appts.indexOf(a);return `<div class="appt"><div class="time">${a.time}</div>
@@ -775,6 +786,7 @@ function refreshServiceSelects(){renderServices();
   wait.innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)}</option>`).join('');
   if(services.some(s=>s.name===cur))wait.value=cur}
  if(typeof renderPromo==='function'&&$('promoList'))renderPromo();
+ if(typeof renderShareBooking==='function')renderShareBooking();
  if(typeof renderAgenda==='function')renderAgenda()}
 let svcPhotoData='';
 function setSvcPhotoPreview(){const img=$('svcPhotoPreview');if(!img)return;
@@ -836,21 +848,109 @@ $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long
 applyShopName();renderAgenda();renderServices();resetChat();renderPixels();
 
 let monthExtra=0;
-function publicUrl(){return location.href.replace(/index\.html.*$/,'')+'agendar.html'}
-function copyPublicLink(){navigator.clipboard&&navigator.clipboard.writeText(publicUrl());toast('🔗 Link copiado! Cole na bio do Instagram e no WhatsApp.')}
+/* ===== Compartilhar só serviços/agendamento, pixel já embutido =====
+   Igual ao cardápio da Mordida Certa: a dona escolhe os serviços que presta
+   e o link sai com serviços/preços/horários + IDs públicos de pixel, para
+   medir no celular da cliente sem depender do navegador do salão. */
+const PUBLIC_BOOKING_BASE='https://moraismpv-max.github.io/ebooks-braip/agendabela/';
+const SHARE_SERVICES_KEY='agendabela_share_services_v1';
+function bookingBase(){try{const u=new URL(location.href);
+ const preview=/(sandbox|preview|srcdoc|blob)/i.test(u.hostname+u.pathname)||u.pathname.includes('/workspace/');
+ if((u.protocol==='http:'||u.protocol==='https:')&&!preview)
+  return u.href.split('#')[0].split('?')[0].replace(/[^/]*\.html$/,'')}catch(e){}
+ return PUBLIC_BOOKING_BASE}
+function shareSelectionNames(){try{const saved=JSON.parse(localStorage.getItem(SHARE_SERVICES_KEY));
+ if(Array.isArray(saved)&&saved.length)return saved}catch(e){}
+ return services.map(s=>s.name)}
+function selectedShareServices(){const names=shareSelectionNames();
+ const picked=services.filter(s=>names.includes(s.name));
+ return picked.length?picked:services.slice(0,1)}
+function toggleShareService(i,on){const name=services[i]&&services[i].name;if(!name)return;
+ let names=shareSelectionNames().filter(n=>services.some(s=>s.name===n));
+ if(on&&!names.includes(name))names.push(name);
+ if(!on)names=names.filter(n=>n!==name);
+ if(!names.length){toast('⚠️ Deixe pelo menos 1 serviço no link para a cliente agendar.');
+  renderShareBooking();return}
+ try{localStorage.setItem(SHARE_SERVICES_KEY,JSON.stringify(names))}catch(e){}
+ renderShareBooking()}
+function encodeShareServices(list){const compact=list.map(s=>[s.name,s.price,s.dur,s.cat||'Outro',
+ /^https?:\/\//.test(s.img||'')?s.img:'']);
+ const bytes=new TextEncoder().encode(JSON.stringify(compact));let bin='';
+ bytes.forEach(b=>bin+=String.fromCharCode(b));
+ return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function shareBookingLink(extra){const q=new URLSearchParams();const c=rawConfig(),h=scheduleConfig(c);
+ q.set('servicos',encodeShareServices(selectedShareServices()));
+ q.set('loja',(c.shop||'Studio Bella').slice(0,60));
+ if(c.whats)q.set('whats',c.whats);if(c.pix)q.set('pix',c.pix);
+ q.set('sinal',String(c.signalPercent==null?30:c.signalPercent));
+ q.set('abre',h.openTime);q.set('fecha',h.closeTime);q.set('almoco',h.lunchOn?'1':'0');
+ if(h.lunchOn){q.set('almoco_inicio',h.lunchStart);q.set('almoco_fim',h.lunchEnd)}
+ q.set('intervalo',String(h.slotMinutes));
+ try{const g=growthCfg();if(g.instagram)q.set('instagram',g.instagram);
+  if(g.google)q.set('google',g.google)}catch(e){}
+ /* Pixel ativo já no link compartilhado: só IDs públicos salvos pelo salão. */
+ try{if(pixelCfg&&pixelCfg.enabled){
+  if(pixelCfg.meta)q.set('px_meta',pixelCfg.meta);
+  if(pixelCfg.metaTest)q.set('px_meta_test',pixelCfg.metaTest);
+  if(pixelCfg.googleAds)q.set('px_ads',pixelCfg.googleAds);
+  if(pixelCfg.googleLabel)q.set('px_label',pixelCfg.googleLabel);
+  if(pixelCfg.ga4)q.set('px_ga4',pixelCfg.ga4);
+  if(pixelCfg.tiktok)q.set('px_tt',pixelCfg.tiktok);
+  if(pixelCfg.gtm)q.set('px_gtm',pixelCfg.gtm);
+  const off=Object.keys(pixelCfg.events||{}).filter(k=>!pixelCfg.events[k]);
+  if(off.length)q.set('px_off',off.join(','))}}catch(e){}
+ if(extra)for(const k in extra)q.set(k,extra[k]);
+ return bookingBase()+'agendar.html?'+q.toString()}
+function publicUrl(){return shareBookingLink()}
+async function copyBookingText(text,msg){const done=()=>toast(msg);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  try{await navigator.clipboard.writeText(text);done();return true}catch(e){}}
+ const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';
+ ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+ if(ok)done();return ok}
+async function copyBookingOnlyLink(){const link=shareBookingLink();
+ const ok=await copyBookingText(link,'🔗 Link só de serviços/agendamento copiado — já com pixel embutido');
+ if(!ok)window.prompt('Copie o link só de serviços/agendamento:',link)}
+function copyPublicLink(){copyBookingOnlyLink()}
+async function shareBookingOnly(){const link=shareBookingLink();
+ const data={title:'Agendar — '+shopName(),text:'Escolha o serviço e agende seu horário:',url:link};
+ if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+  try{await navigator.share(data);toast('✅ Link de agendamento compartilhado');return}
+  catch(e){if(e&&e.name==='AbortError')return}}
+ const ok=await copyBookingText(link,'🔗 Link copiado — cole no WhatsApp ou Instagram');
+ if(!ok)window.prompt('Copie o link só de serviços/agendamento:',link)}
+function openBookingOnly(ev){const link=shareBookingLink();let w=null;
+ try{w=window.open(link,'_blank','noopener')}catch(e){}
+ if(!w){toast('Abrindo o agendamento nesta aba…');location.href=link}
+ if(ev)ev.preventDefault();return false}
+function renderShareBooking(){const list=$('shareServiceList');if(!list)return;
+ const names=shareSelectionNames();
+ list.innerHTML=services.map((s,i)=>`<label class="check" style="display:flex;gap:10px;align-items:center;border:1px solid #f3d7e0;border-radius:12px;padding:10px 12px;margin:8px 0">
+ <input type="checkbox" data-share-service="${i}" ${names.includes(s.name)?'checked':''} onchange="toggleShareService(${i},this.checked)" style="width:auto">
+ <span style="flex:1"><b>${esc(s.name)}</b><br><small class="muted">${esc(s.cat)} • ${fmtDur(s.dur)}</small></span>
+ <b>${moneyBR(s.price)}</b></label>`).join('');
+ const link=shareBookingLink(),dests=pixelDestinations();
+ const st=$('sharePixelStatus');
+ if(st)st.innerHTML=dests.length?'📣 <b>Pixel ativo neste link:</b> '+esc(dests.join(' • '))+
+  ' — a cliente abre, escolhe o serviço e o anúncio mede.'
+  :'📣 Sem pixel neste link ainda — salve um ID em <b>Anúncios / Pixel</b> e compartilhe de novo.';
+ const el=$('publicLink');
+ if(el)el.innerHTML='Link da cliente: <a href="'+esc(link)+'" target="_blank" rel="noopener" onclick="return openBookingOnly(event)" style="color:#c2185b;font-weight:800">'+esc(link)+'</a>';
+ const a=$('bookingOnlyOpenLink');if(a)a.href=link}
 function loadConfig(){const c=rawConfig(),h=scheduleConfig(c);
  $('cfgShop').value=c.shop||'';applyShopName();$('cfgPix').value=c.pix||'';$('cfgWhats').value=c.whats||'';
  $('cfgSignal').value=c.signalPercent==null?30:c.signalPercent;
  $('cfgOpen').value=h.openTime;$('cfgClose').value=h.closeTime;$('cfgLunchOn').checked=h.lunchOn;
  $('cfgLunchStart').value=h.lunchStart;$('cfgLunchEnd').value=h.lunchEnd;$('cfgSlotMinutes').value=String(h.slotMinutes);
- toggleLunchInputs();$('publicLink').textContent=publicUrl();renderLinkBookings();renderPlan();renderAgenda();}
+ toggleLunchInputs();renderShareBooking();renderLinkBookings();renderPlan();renderAgenda();}
 function saveConfig(){const hours={openTime:$('cfgOpen').value,closeTime:$('cfgClose').value,lunchOn:$('cfgLunchOn').checked,
  lunchStart:$('cfgLunchStart').value,lunchEnd:$('cfgLunchEnd').value,slotMinutes:+$('cfgSlotMinutes').value||45};
  const err=validateSchedule(hours);$('cfgHoursError').textContent=err?'⚠️ '+err:'';
  if(err){toast('⚠️ '+err);return}
  const c={...rawConfig(),shop:($('cfgShop').value.trim()||'Studio Bella').slice(0,60),pix:$('cfgPix').value.trim(),whats:$('cfgWhats').value.trim(),
  signalPercent:Math.max(0,Math.min(100,+$('cfgSignal').value||0)),...hours};
- localStorage.setItem('agendabela_config',JSON.stringify(c));applyShopName();renderAgenda();if(typeof renderGrowth==='function')renderGrowth();
+ localStorage.setItem('agendabela_config',JSON.stringify(c));applyShopName();renderShareBooking();renderAgenda();if(typeof renderGrowth==='function')renderGrowth();
  toast('✅ Dados e horários salvos. A página pública já mostra só os horários livres.')}
 function linkBookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
 function renderLinkBookings(){const list=linkBookings();if(list.length)$('linkBookings').innerHTML=list.map(b=>`<p>✅ <b>${b.client}</b> — ${b.service}, ${b.date.split('-').reverse().join('/')} às ${b.time} — R$ ${b.price}${b.signalAmount?' • sinal Pix R$ '+Number(b.signalAmount).toFixed(2).replace('.',',')+' '+(b.signalStatus==='pago'?'pago ✓':'pendente'):''}</p>`).join('')}
@@ -1074,7 +1174,7 @@ function confirmEncaixe(id,slot){const w=waitlist();const e=w.find(x=>x.id===id)
  toast('⚡ Encaixe confirmado: '+e.name+' hoje às '+slot+' com '+pros[0]+' ('+e.service+'). Já está na Agenda!')}
 function saveGrowthCfg(){const c=growthCfg();const g=$('cfgGoogle').value.trim();const insta=$('cfgInsta').value.trim().replace(/^@/,'');
  if(g&&!/^https?:\/\//i.test(g)){toast('Cole o link completo do Google, começando com https://');return}
- c.google=g;c.instagram=insta;saveGrowthCfgRaw(c);renderGrowth();
+ c.google=g;c.instagram=insta;saveGrowthCfgRaw(c);renderGrowth();if(typeof renderShareBooking==='function')renderShareBooking();
  toast('✅ Salvo. '+(g?'Link do Google pronto para pedir avaliação. ':'')+(insta?'Instagram @'+insta+' ligado à página pública.':''))}
 function askReview(name){const c=growthCfg();
  if(!c.google){toast('Cole primeiro seu link de avaliação do Google aqui em cima ⭐');$('cfgGoogle').focus();return}
@@ -1083,7 +1183,7 @@ function askReview(name){const c=growthCfg();
  if(navigator.clipboard)navigator.clipboard.writeText(msg);
  c.reviewSent=c.reviewSent||{};c.reviewSent[name]=Date.now();saveGrowthCfgRaw(c);renderGrowth();
  toast('⭐ Mensagem de avaliação copiada para '+name+'. Cole no WhatsApp dela (demo: nada foi enviado sozinho).')}
-function instaUrl(){return publicUrl()+'?origem=instagram'}
+function instaUrl(){return shareBookingLink({origem:'instagram'})}
 function copyInstaLink(){if(navigator.clipboard)navigator.clipboard.writeText(instaUrl());toast('📸 Link da bio copiado! Cole em Editar perfil → Links no Instagram.')}
 function copyBioText(){const c=growthCfg();const txt='💅 Agende seu horário online 👇\n'+instaUrl()+(c.instagram?'\n@'+c.instagram:'');
  if(navigator.clipboard)navigator.clipboard.writeText(txt);toast('📸 Texto da bio copiado.')}
