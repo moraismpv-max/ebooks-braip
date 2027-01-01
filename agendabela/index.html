@@ -68,7 +68,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <button class="btn ghost" onclick="showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda de hoje</button></div>
 <p class="muted" style="font-size:13px">Nesta demo nada é enviado de verdade. É uma simulação rotulada para você sentir o fluxo antes de contratar.</p>
 </div>
-<div class="card"><h3>Hoje no Studio Bella (exemplo)</h3><div class="kpis" style="grid-template-columns:1fr 1fr">
+<div class="card"><h3 id="shopToday">Hoje no Studio Bella (exemplo)</h3><div class="kpis" style="grid-template-columns:1fr 1fr">
 <div class="kpi"><b id="kpiAppts">6</b><span>agendamentos hoje</span></div>
 <div class="kpi"><b id="kpiMoney">R$ 660</b><span>previsto hoje</span></div>
 <div class="kpi"><b>2</b><span>faltas evitadas*</span></div>
@@ -87,6 +87,10 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <button class="tab" onclick="showTab('financeiro',this)">💰 Financeiro</button>
 <button class="tab" onclick="showTab('linkpublico',this)">🔗 Link de agendamento</button>
 <button class="tab" onclick="showTab('plano',this)">📦 Plano &amp; cobrança</button>
+<button class="tab" onclick="showTab('clientes',this)">💖 Clientes, sinal e fidelidade</button>
+<button class="tab" onclick="showTab('gestao',this)">📊 Gestão: comissão, estoque e relatório</button>
+<button class="tab" onclick="showTab('crescer',this)">🌟 Espera, encaixe, Google e Insta</button>
+<button class="tab" onclick="showTab('funcionarios',this)">👩‍💼 Funcionários</button>
 </nav>
 
 <!-- AGENDA -->
@@ -94,7 +98,8 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="card"><div class="row between"><div><h2>Agenda de hoje</h2><p class="muted" id="todayLabel"></p></div>
 <select id="filterPro" style="width:auto;margin:0" onchange="renderAgenda()"><option value="">Todas profissionais</option><option>Camila</option><option>Renata</option><option>Juliana</option></select></div>
 <div id="agendaList"></div></div>
-<div class="card"><h2>Horários livres</h2><p class="muted">Toque num horário para agendar na hora (demo).</p><div id="slots"></div>
+<div class="card"><h2>Horários livres</h2><p class="muted" id="hoursSummary"></p><p class="muted">Só aparecem horários livres: marcados, almoço e fora do funcionamento saem da lista. Toque para agendar.</p><div id="slots"></div>
+<p><button class="btn ghost small" onclick="openHoursConfig()">⚙️ Ajustar abrir, almoço e fechar</button></p>
 <hr style="border:0;border-top:1px solid #f3d7e0;margin:18px 0">
 <h3>Resumo rápido</h3><p class="muted">Confirmados: <b id="sumConfirmed">—</b><br>Aguardando confirmação: <b id="sumWaiting">—</b><br>Próxima cliente: <b id="sumNext">—</b></p>
 <button class="btn" onclick="openModal()">+ Agendar cliente</button></div>
@@ -103,7 +108,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <!-- WHATSAPP -->
 <section id="whats" class="panel"><div class="grid2">
 <div><div class="phone"><div class="screen">
-<div class="wahead"><img class="avatar" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=200&auto=format&fit=crop" alt="Studio Bella (foto ilustrativa)"><div><b>Studio Bella</b><br><small id="waStatus">online • atendimento automático (simulado)</small></div></div>
+<div class="wahead"><img class="avatar" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=200&auto=format&fit=crop" alt="Studio Bella (foto ilustrativa)"><div><b id="waShopName">Studio Bella</b><br><small id="waStatus">online • atendimento automático (simulado)</small></div></div>
 <div class="chat" id="chat"></div>
 <div class="quick" id="quick"></div>
 </div></div><p style="text-align:center"><span class="sim">⚠️ Conversa 100% simulada nesta página — nenhuma mensagem real é enviada</span></p></div>
@@ -122,7 +127,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div id="reminderList"></div>
 <div class="grid3" style="margin-top:16px">
 <div class="kpi"><b>24h antes</b><span>“Oi, Ana! Amanhã às 14h é seu horário 💅 Confirma?”</span></div>
-<div class="kpi"><b>2h antes</b><span>“Te esperamos às 14h no Studio Bella 📍”</span></div>
+<div class="kpi"><b>2h antes</b><span id="reminderShopExample">“Te esperamos às 14h no Studio Bella 📍”</span></div>
 <div class="kpi"><b>Se faltar</b><span>Mensagem gentil para remarcar, sem constrangimento.</span></div></div>
 </div></section>
 
@@ -130,20 +135,45 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <section id="retorno" class="panel"><div class="card">
 <h2>Quem está na hora de voltar 🔁</h2><p class="muted">O sistema lembra pelo tempo do serviço: raiz em ~30 dias, unha toda semana, progressiva em ~60 dias. Você só toca em “chamar”.</p>
 <div id="returnList"></div>
-<p><span class="sim">Chamada simulada nesta demo</span></p></div></section>
+<p><span class="sim">Chamada simulada nesta demo — na versão real sai pela API oficial do WhatsApp, só para quem autorizou</span></p>
+<p class="muted">Retorno <b>automático</b>: ligue na aba <b>💖 Clientes</b>, escolha os dias de cada área e a fila se monta sozinha quando vence o prazo.</p></div></section>
 
 <!-- PACOTES -->
-<section id="pacotes" class="panel"><div class="grid3" id="packageGrid"></div>
+<section id="pacotes" class="panel"><div class="card" style="margin-bottom:14px"><h2>🎁 Pacotes com sessões controladas</h2>
+<p class="muted">Venda para uma cliente e o sistema conta as sessões restantes e a validade. Toque em “Usar 1 sessão” quando ela vier.</p>
+<label>Cliente que vai comprar</label><input id="pkgClient" value="Ana Paula" style="max-width:340px"></div>
+<div class="grid3" id="packageGrid"></div>
 <div class="card" style="margin-top:14px"><h3>Pacotes vendidos (demo)</h3><div id="soldPackages"><p class="muted">Nenhum ainda. Toque em “Vender pacote” num card acima.</p></div></div></section>
 
 <!-- EQUIPE -->
 <section id="equipe" class="panel"><div class="grid3" id="teamGrid"></div></section>
 
 <!-- SERVIÇOS -->
-<section id="servicos" class="panel"><div class="card">
-<div class="row between"><div><h2>Serviços e preços</h2><p class="muted">Preços de exemplo — cada salão coloca os seus.</p></div>
+<section id="servicos" class="panel"><div class="grid2">
+<div class="card">
+<div class="row between"><div><h2>Serviços e preços</h2><p class="muted">Edite nome, preço e duração do seu jeito. Salvou, já vale no painel, no WhatsApp simulado e na página pública de agendamento.</p></div>
 <input id="searchService" placeholder="🔎 Buscar serviço..." style="width:240px;margin:0" oninput="renderServices()"></div>
-<div id="serviceList"></div></div></section>
+<div id="serviceList"></div>
+<p class="muted" style="font-size:13px">Nesta demo fica salvo neste navegador. Na versão real, fica na conta do seu salão.</p></div>
+<div class="card"><h2>✏️ Editar serviço e nome do salão</h2>
+<label>Nome do salão / profissional</label>
+<div class="row"><input id="svcShopName" placeholder="Ex.: Studio Bella" style="flex:1;margin:0">
+<button class="btn green" onclick="saveShopName()">Salvar nome</button></div>
+<p class="muted" style="font-size:13px">O nome aparece no painel, no WhatsApp simulado, nos lembretes e na página que a cliente abre.</p>
+<hr style="border:0;border-top:1px solid #f3d7e0;margin:18px 0">
+<h3 id="svcEditorTitle">Novo serviço</h3>
+<input type="hidden" id="svcEditIndex" value="-1">
+<label>Nome do serviço</label><input id="svcName" placeholder="Ex.: Unha em gel">
+<div class="grid3" style="gap:10px">
+<div><label>Categoria</label><select id="svcCat"><option>Cabelo</option><option>Unhas</option><option>Estética</option><option>Outro</option></select></div>
+<div><label>Preço (R$)</label><input id="svcPrice" inputmode="decimal" placeholder="Ex.: 120 ou 89,90"></div>
+<div><label>Duração (minutos)</label><input id="svcDur" type="number" min="5" max="480" step="5" placeholder="Ex.: 60"></div></div>
+<p class="muted" id="svcError" style="color:#b91c1c;font-weight:800"></p>
+<div class="row"><button class="btn" onclick="saveService()">Salvar serviço</button>
+<button class="btn ghost" onclick="clearServiceEditor()">Novo / limpar</button>
+<button class="btn ghost" onclick="restoreServices()">↩️ Voltar serviços de exemplo</button></div>
+<p class="muted" style="font-size:13px">A duração manda nos horários livres: serviço de 2h só aparece onde cabe 2h antes do almoço ou de fechar. Toque em <b>Editar</b> na tabela para mudar um serviço que já existe.</p>
+</div></div></section>
 
 <!-- FINANCEIRO -->
 <section id="financeiro" class="panel"><div class="grid2">
@@ -152,7 +182,9 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="kpi"><b id="finToday">R$ 660</b><span>previsto hoje</span></div>
 <div class="kpi"><b>R$ 8.420</b><span>este mês (exemplo)</span></div>
 <div class="kpi"><b>R$ 1.180</b><span>pacotes vendidos (exemplo)</span></div>
-<div class="kpi"><b>3</b><span>horários vagos p/ preencher</span></div></div>
+<div class="kpi"><b>3</b><span>horários vagos p/ preencher</span></div>
+<div class="kpi"><b id="finSignalPaid">R$ 0</b><span>sinais Pix recebidos (demo)</span></div>
+<div class="kpi"><b id="finSignalDue">R$ 0</b><span>sinais Pix aguardando</span></div></div>
 <h3 style="margin-top:18px">Por profissional (hoje)</h3><div id="finByPro"></div></div>
 <div class="card"><h3>Últimos recebimentos (exemplo)</h3>
 <table><tr><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Status</th></tr>
@@ -168,7 +200,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 
 <section id="linkpublico" class="panel"><div class="grid2">
 <div class="card"><h2>🔗 Seu link público de agendamento</h2>
-<p class="muted">Compartilhe na bio do Instagram, no status e no WhatsApp. A cliente escolhe o serviço, vê os <b>horários livres de verdade</b> (ocupado aparece riscado), agenda sozinha e cai na sua agenda.</p>
+<p class="muted">Compartilhe na bio do Instagram, no status e no WhatsApp. A cliente escolhe o serviço, vê <b>só os horários livres de verdade</b> (marcado, almoço e fechado nem aparecem), agenda sozinha e cai na sua agenda.</p>
 <p><a class="btn green" href="agendar.html" target="_blank" style="text-decoration:none;display:inline-block">Abrir minha página de agendamento</a></p>
 <p class="muted" id="publicLink"></p>
 <button class="btn ghost" onclick="copyPublicLink()">Copiar link para compartilhar</button>
@@ -176,9 +208,89 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="card"><h2>⚙️ Seus dados (simples, sem gateway)</h2>
 <label>Nome do salão / profissional</label><input id="cfgShop" placeholder="Ex.: Studio Bella">
 <label>Sua chave Pix (o dinheiro cai direto na sua conta)</label><input id="cfgPix" placeholder="Ex.: seu@email.com ou CPF/telefone">
+<label>Seu WhatsApp (comprovante do sinal)</label><input id="cfgWhats" placeholder="(11) 99999-9999">
+<label>Sinal para reservar o horário (% do serviço, 0 = sem sinal)</label><input id="cfgSignal" type="number" min="0" max="100" value="30">
+<h3 style="margin-top:18px">🕘 Horários de funcionamento</h3>
+<p class="muted">A AgendaBela lê estes horários, retira os já marcados e mostra para a cliente <b>só os livres</b> — no painel, no WhatsApp simulado e na página pública.</p>
+<div class="grid3" style="gap:10px">
+<div><label>Abre às</label><input id="cfgOpen" type="time" value="09:00"></div>
+<div><label>Fecha às</label><input id="cfgClose" type="time" value="19:00"></div>
+<div><label>Intervalo entre inícios</label><select id="cfgSlotMinutes"><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 hora</option></select></div>
+</div>
+<label><input type="checkbox" id="cfgLunchOn" checked style="width:auto" onchange="toggleLunchInputs()"> Tem pausa para almoço</label>
+<div class="grid3" style="gap:10px">
+<div><label>Almoço começa</label><input id="cfgLunchStart" type="time" value="12:00"></div>
+<div><label>Almoço termina / reabre</label><input id="cfgLunchEnd" type="time" value="13:00"></div>
+</div>
+<p class="muted" id="cfgHoursError" style="color:#b91c1c;font-weight:800"></p>
 <p class="muted">Sem gateway de pagamento: a cliente vê seu Pix ao confirmar e manda o comprovante no seu WhatsApp. Nada de taxa de plataforma sobre o serviço.</p>
-<button class="btn" onclick="saveConfig()">Salvar meus dados</button>
+<button class="btn" onclick="saveConfig()">Salvar dados e horários</button>
 <p class="muted" style="font-size:13px">Nesta demo os dados ficam salvos neste navegador. Na versão real, ficam na sua conta.</p></div>
+</div></section>
+<section id="clientes" class="panel"><div class="grid2">
+<div class="card"><h2>🔁 Retorno automático</h2>
+<p class="muted">O sistema vigia o prazo de cada serviço e monta a fila sozinho. Na demo o disparo é simulado; na versão real sai pela API oficial do WhatsApp, só para cliente que autorizou.</p>
+<label><input type="checkbox" id="retOn" style="width:auto"> Ligar retorno automático</label>
+<div class="grid3" style="gap:10px">
+<div><label>Unhas (dias)</label><input id="retUnhas" type="number" min="1" value="7"></div>
+<div><label>Cabelo (dias)</label><input id="retCabelo" type="number" min="1" value="30"></div>
+<div><label>Estética (dias)</label><input id="retEstetica" type="number" min="1" value="30"></div></div>
+<button class="btn" onclick="saveReturnCfg()">Salvar e montar fila</button>
+<h3 style="margin-top:16px">Fila de hoje</h3><div id="returnQueue"></div></div>
+
+<div class="card"><h2>💠 Sinal Pix para reservar</h2>
+<p class="muted">Cliente paga um sinal direto na sua chave Pix para segurar o horário — menos falta, sem gateway e sem taxa. Configure o % em <b>Link de agendamento</b>; na agenda, cada horário mostra o sinal e o botão de conferir.</p>
+<div class="kpis" style="grid-template-columns:1fr 1fr">
+<div class="kpi"><b id="sigPaid">R$ 0</b><span>sinais recebidos</span></div>
+<div class="kpi"><b id="sigDue">R$ 0</b><span>aguardando comprovante</span></div></div>
+<p class="muted" style="font-size:13px">Confira sempre no extrato do banco, nunca só no print do comprovante. Confirmação automática entra com gateway/backend na versão real.</p>
+<h3>Como a cliente vê</h3><p class="muted">Ao agendar pelo link, ela recebe o valor do sinal, o Pix copia e cola já com o valor e o botão de mandar o comprovante no seu WhatsApp.</p></div>
+
+<div class="card"><h2>⭐ Fidelidade</h2>
+<p class="muted">Cada atendimento concluído vira ponto: <b>1 ponto por R$ 1</b>. Com <b>100 pontos</b>, a cliente ganha <b>R$ 10</b> de desconto. Conclua um atendimento na Agenda para ver os pontos entrarem.</p>
+<div id="loyaltyList"></div>
+<p class="muted" id="couponOut" style="font-size:14px"></p></div>
+
+<div class="card"><h2>🎂 Aniversariantes</h2>
+<p class="muted">Quem faz aniversário nos próximos 30 dias, com cupom de <b>15% OFF</b> pronto para chamar de volta. Na demo o envio é simulado.</p>
+<div id="birthdayList"></div>
+<h3 style="margin-top:16px">Cadastrar cliente</h3>
+<label>Nome</label><input id="newClientName" placeholder="Ex.: Maria Silva">
+<label>Aniversário (dia/mês)</label><input id="newClientBirth" placeholder="Ex.: 25/12" maxlength="5">
+<button class="btn" onclick="addClient()">Cadastrar cliente</button></div>
+</div></section>
+<section id="gestao" class="panel"><div class="grid2">
+<div class="card"><h2>💇 Comissão das profissionais</h2>
+<p class="muted">Defina o % de cada uma. O sistema calcula sobre os atendimentos de hoje na agenda: <b>previsto</b> (tudo que está marcado) e <b>realizado</b> (só concluídos). Sem conta de cabeça no fim do dia.</p>
+<div id="commissionList"></div>
+<p class="muted" style="font-size:13px">Nesta demo os % ficam salvos neste navegador. Na versão real, fechamento por período com recibo para cada profissional.</p></div>
+
+<div class="card"><h2>🧴 Estoque do salão</h2>
+<p class="muted">Controle simples do que não pode faltar. Quando chega no mínimo, aparece o alerta <b>“comprar”</b> antes de acabar no meio do atendimento.</p>
+<div id="stockList"></div>
+<h3 style="margin-top:16px">Adicionar produto</h3>
+<label>Produto</label><input id="stkName" placeholder="Ex.: Esmalte vermelho">
+<div class="grid3" style="gap:10px">
+<div><label>Quantidade</label><input id="stkQty" type="number" min="0" value="5"></div>
+<div><label>Mínimo</label><input id="stkMin" type="number" min="0" value="2"></div>
+<div><label>Custo un. (R$)</label><input id="stkCost" type="number" min="0" step="0.01" value="10"></div></div>
+<button class="btn" onclick="addStock()">Adicionar ao estoque</button></div>
+
+<div class="card"><h2>🔥 Horário vazio vira promoção</h2>
+<p class="muted">Horário livre é dinheiro parado. Escolha o desconto e o serviço: o sistema monta a mensagem pronta para divulgar e preencher a agenda.</p>
+<div class="grid3" style="gap:10px;grid-template-columns:1fr 1fr">
+<div><label>Desconto</label><select id="promoDiscount" onchange="setPromoDiscount(this.value)"><option value="10">10% OFF</option><option value="20">20% OFF</option><option value="30">30% OFF</option></select></div>
+<div><label>Serviço da promoção</label><select id="promoService" onchange="renderPromo()"></select></div></div>
+<div id="promoList"></div>
+<p><span class="sim">Divulgação simulada nesta demo — na versão real sai para clientes que autorizaram, pela API oficial do WhatsApp</span></p></div>
+
+<div class="card"><h2>📊 Relatório do dia</h2>
+<p class="muted">O resumo que a dona do salão quer ver: quanto entrou, quanto é comissão, quanto sobra e onde está o gargalo.</p>
+<div id="reportBox"></div>
+<div class="row" style="margin-top:14px">
+<button class="btn" onclick="exportReportCSV()">⬇ Baixar relatório (CSV)</button>
+<button class="btn ghost" onclick="copyReport()">Copiar resumo p/ WhatsApp</button></div>
+<p class="muted" style="font-size:13px">CSV abre no Excel/Google Planilhas. Na versão real: relatório por período, com PDF e envio automático para a dona.</p></div>
 </div></section>
 <section id="plano" class="panel"><div class="card"><h2>📦 Plano medido pelo sistema</h2>
 <p class="muted">Você não declara tamanho: o sistema conta os <b>agendamentos do mês</b>. Passou do limite, ele avisa para subir de plano — sem travar a agenda da cliente.</p>
@@ -194,31 +306,114 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="card"><h3>Salão</h3><p><b>R$ 89,90/mês</b></p><p class="muted">Acima de 250 agendamentos/mês<br>Equipe maior<br>Pacotes + financeiro</p></div></div>
 <p class="muted" style="font-size:13px">Cobrança da assinatura: Pix recorrente ou cartão, quando o sistema real estiver no ar. Nesta demo é simulação rotulada.</p>
 </div></section>
+<section id="crescer" class="panel"><div class="grid2">
+<div class="card"><h2>⏳ Lista de espera</h2>
+<p class="muted">Agenda cheia não é cliente perdida: quem não achou horário entra na fila (aqui ou na página pública) e é chamada quando abre um encaixe. Na demo o aviso é simulado; na versão real sai pela API oficial do WhatsApp.</p>
+<label>Nome da cliente</label><input id="waitName" placeholder="Ex.: Juliana Prado">
+<label>WhatsApp dela</label><input id="waitPhone" placeholder="(11) 99999-9999">
+<label>Serviço que ela quer</label><select id="waitService"></select>
+<label>Período preferido</label><select id="waitPeriod"><option>Qualquer horário</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select>
+<button class="btn" onclick="addWait()">Colocar na lista de espera</button>
+<h3 style="margin-top:18px">Fila agora (<span id="waitCount">0</span>)</h3><div id="waitList"></div></div>
+
+<div class="card"><h2>⚡ Encaixe quando libera horário</h2>
+<p class="muted">Cancelou ou sobrou um buraco? O sistema cruza os <b>horários livres de hoje</b> com a lista de espera, na ordem da fila. Ofereça e confirme — a cliente entra na Agenda na hora.</p>
+<div id="encaixeList"></div>
+<p class="muted" style="font-size:13px">Dica de teste: cancele um horário na aba Agenda e volte aqui — ele aparece como encaixe para a primeira da fila.</p></div>
+
+<div class="card"><h2>⭐ Avaliação no Google</h2>
+<p class="muted">Cliente feliz atendida vira estrela no Google — é isso que faz cliente nova te achar na busca. Cole o link de avaliação do seu <b>Perfil da Empresa no Google</b> (Google Maps → seu negócio → “Pedir avaliações”).</p>
+<label>Seu link de avaliação do Google</label><input id="cfgGoogle" placeholder="Ex.: https://g.page/r/SEU-LINK/review">
+<button class="btn" onclick="saveGrowthCfg()">Salvar link do Google</button>
+<h3 style="margin-top:18px">Quem já foi atendida hoje</h3>
+<p class="muted" style="font-size:13px">Conclua o atendimento na aba Agenda (botão “Concluir + pontos”) e peça a avaliação aqui. Na demo a mensagem é copiada para você colar no WhatsApp; nada é enviado sozinho.</p>
+<div id="reviewList"></div></div>
+
+<div class="card"><h2>📸 Agendar pelo Instagram</h2>
+<p class="muted">Um link só na bio: a seguidora toca, vê os horários livres e agenda sem chamar no direct. O sistema marca que ela veio do Instagram.</p>
+<label>Seu @ do Instagram</label><input id="cfgInsta" placeholder="Ex.: @studiobella.unhas">
+<button class="btn" onclick="saveGrowthCfg()">Salvar Instagram</button>
+<h3 style="margin-top:18px">Link para a bio</h3>
+<p class="muted" id="instaLink" style="word-break:break-all"></p>
+<div class="row"><button class="btn green" onclick="copyInstaLink()">Copiar link da bio</button>
+<button class="btn ghost" onclick="copyBioText()">Copiar texto da bio</button>
+<a class="btn ghost" id="instaOpen" href="agendar.html?origem=instagram" target="_blank" style="text-decoration:none">Abrir como a seguidora vê</a></div>
+<p class="muted" id="instaCount" style="margin-top:14px"></p>
+<p class="muted" style="font-size:13px">Cole o link em Editar perfil → Links. Nos Stories, use o adesivo de link com o mesmo endereço. Sem API do Instagram: é o link público da AgendaBela, então funciona hoje.</p></div>
+</div></section>
+
+<section id="funcionarios" class="panel"><h2>👩‍💼 Funcionários e suas clientes</h2>
+<p class="muted"><b>Dona do salão:</b> jogue a cliente para a funcionária certa — ex.: <b>Ana para a Helena fazer a unha</b>. A Helena abre o <b>link dela no celular</b>, vê só as clientes dela e confirma <b>serviço e preço</b> com um toque. Sem embolar.</p>
+<div id="empPhoneBanner"></div>
+<div class="grid2">
+<div class="card" style="padding:18px"><h3>1) Cadastrar funcionário(a)</h3>
+<label>Nome<input id="empName" placeholder="Ex.: Helena"></label>
+<label>WhatsApp (para receber o link)<input id="empPhone" inputmode="tel" placeholder="(11) 99999-9999"></label>
+<label>Função<input id="empRole" placeholder="Ex.: Manicure"></label>
+<button class="btn green" onclick="empAdd()">➕ Cadastrar funcionário(a)</button>
+<p class="muted" style="font-size:13px">Cada funcionário tem um link próprio. Na demo, os dados ficam neste navegador; na versão paga, cada um entra com login na conta do salão e vê só os clientes dele em qualquer aparelho.</p></div>
+<div class="card" style="padding:18px"><h3>2) Dona joga a cliente para a funcionária</h3>
+<label>Cliente<input id="empClient" placeholder="Ex.: Ana Paula"></label>
+<label>Para quem vai?<select id="empAssignTo"></select></label>
+<label>Serviço<select id="empItem" onchange="empFillPrice()"></select></label>
+<label>Preço confirmado (R$)<input id="empPrice" inputmode="decimal" placeholder="Ex.: 120 ou 89,90"></label>
+<label>Horário<input id="empWhen" placeholder="Ex.: Hoje às 14h"></label>
+<button class="btn green" onclick="empAssign()">➡️ Passar cliente e avisar no link dela</button>
+<p class="muted" style="font-size:13px">O preço já vem do serviço cadastrado; se combinou outro valor, é só corrigir antes de passar. A funcionária confirma esse preço na tela dela.</p></div>
+</div>
+<div class="card" style="padding:18px;margin-top:16px"><h3>3) Tela de cada funcionário(a)</h3>
+<label>Ver como:<select id="empFilter" onchange="empRender()"><option value="">Todos os funcionários (visão da dona)</option></select></label>
+<div id="empList"></div></div>
+</section>
 <div class="modal" id="modal"><div class="modalbox">
 <div class="row between"><h2>Novo agendamento</h2><button class="btn ghost small" onclick="closeModal()">✕ Fechar</button></div>
 <label>Nome da cliente</label><input id="fName" placeholder="Ex.: Maria Silva">
-<label>Serviço</label><select id="fService"></select>
-<label>Profissional</label><select id="fPro"><option>Camila</option><option>Renata</option><option>Juliana</option></select>
-<label>Horário</label><select id="fTime"><option>09:00</option><option>10:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option></select>
-<button class="btn" style="width:100%" onclick="saveAppt()">Salvar na agenda (demo)</button>
-<p class="muted" style="font-size:13px">Fica salvo só nesta página, enquanto ela estiver aberta.</p>
+<label>Serviço</label><select id="fService" onchange="refreshModalTimes()"></select>
+<label>Profissional</label><select id="fPro" onchange="refreshModalTimes()"><option>Camila</option><option>Renata</option><option>Juliana</option></select>
+<label>Horário livre</label><select id="fTime"></select>
+<p class="muted" id="fTimeHint" style="font-size:13px"></p>
+<button class="btn" id="saveApptBtn" style="width:100%" onclick="saveAppt()">Salvar na agenda (demo)</button>
+<p class="muted" style="font-size:13px">Horário marcado, almoço e fora do funcionamento não aparecem aqui.</p>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
 const money=v=>'R$ '+v.toLocaleString('pt-BR');
-const services=[
- {name:'Corte feminino',price:90,time:'45 min',cat:'Cabelo'},
- {name:'Escova modelada',price:80,time:'40 min',cat:'Cabelo'},
- {name:'Coloração / raiz',price:220,time:'2h',cat:'Cabelo'},
- {name:'Progressiva / selagem',price:280,time:'2h30',cat:'Cabelo'},
- {name:'Manicure + pedicure',price:65,time:'1h',cat:'Unhas'},
- {name:'Alongamento de unhas',price:150,time:'1h30',cat:'Unhas'},
- {name:'Design de sobrancelha',price:45,time:'30 min',cat:'Estética'},
- {name:'Limpeza de pele',price:160,time:'1h',cat:'Estética'},
- {name:'Massagem relaxante',price:140,time:'1h',cat:'Estética'},
+function signalPercent(){try{const c=JSON.parse(localStorage.getItem('agendabela_config'))||{};return c.signalPercent==null?30:+c.signalPercent}catch(e){return 30}}
+function signalAmount(a){const pct=signalPercent();return pct?Math.max(1,Math.round(a.price*pct/100)):0}
+const DEFAULT_SERVICES=[
+ {name:'Corte feminino',price:90,dur:45,cat:'Cabelo'},
+ {name:'Escova modelada',price:80,dur:40,cat:'Cabelo'},
+ {name:'Coloração / raiz',price:220,dur:120,cat:'Cabelo'},
+ {name:'Progressiva / selagem',price:280,dur:150,cat:'Cabelo'},
+ {name:'Manicure + pedicure',price:65,dur:60,cat:'Unhas'},
+ {name:'Alongamento de unhas',price:150,dur:90,cat:'Unhas'},
+ {name:'Design de sobrancelha',price:45,dur:30,cat:'Estética'},
+ {name:'Limpeza de pele',price:160,dur:60,cat:'Estética'},
+ {name:'Massagem relaxante',price:140,dur:60,cat:'Estética'},
 ];
+function validService(s){return s&&typeof s.name==='string'&&s.name.trim()&&isFinite(+s.price)&&+s.price>0&&isFinite(+s.dur)&&+s.dur>=5&&+s.dur<=480}
+function cleanService(s){return{name:String(s.name).trim().slice(0,60),price:Math.round(+s.price*100)/100,dur:Math.round(+s.dur),cat:['Cabelo','Unhas','Estética','Outro'].includes(s.cat)?s.cat:'Outro'}}
+function loadServices(){try{const list=JSON.parse(localStorage.getItem('agendabela_services_v1'));
+ if(Array.isArray(list)&&list.length&&list.every(validService))return list.map(cleanService)}catch(e){}
+ return DEFAULT_SERVICES.map(s=>({...s}))}
+let services=loadServices();
+function persistServices(){try{localStorage.setItem('agendabela_services_v1',JSON.stringify(services))}catch(e){}}
+function fmtDur(min){min=+min||0;if(min<60)return min+' min';const h=Math.floor(min/60),m=min%60;return m?h+'h'+String(m).padStart(2,'0'):h+'h'}
+function moneyBR(v){return 'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:Number(v)%1?2:0,maximumFractionDigits:2})}
+function shopName(){try{return (JSON.parse(localStorage.getItem('agendabela_config'))||{}).shop||'Studio Bella'}catch(e){return'Studio Bella'}}
+function applyShopName(){const name=shopName();
+ if($('shopToday'))$('shopToday').textContent='Hoje no '+name;
+ if($('waShopName'))$('waShopName').textContent=name;
+ if($('reminderShopExample'))$('reminderShopExample').textContent='“Te esperamos às 14h no '+name+' 📍”';
+ if($('svcShopName')&&document.activeElement!==$('svcShopName'))$('svcShopName').value=name==='Studio Bella'?'':name;
+ if($('cfgShop')&&document.activeElement!==$('cfgShop'))$('cfgShop').value=name==='Studio Bella'?'':name}
+function saveShopName(){const name=($('svcShopName').value||'').trim();
+ if(!name){toast('⚠️ Escreva o nome do salão para salvar.');$('svcShopName').focus();return}
+ const c={...rawConfig(),shop:name.slice(0,60)};
+ try{localStorage.setItem('agendabela_config',JSON.stringify(c))}catch(e){}
+ applyShopName();toast('✅ Nome salvo: '+c.shop+'. Já aparece no painel e na página da cliente.')}
 let appts=[
  {time:'09:00',client:'Ana Paula',service:'Escova modelada',pro:'Camila',price:80,status:'confirmado',img:'photo-1494790108377-be9c29b29330'},
  {time:'10:30',client:'Mariana Costa',service:'Manicure + pedicure',pro:'Renata',price:65,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'},
@@ -227,7 +422,53 @@ let appts=[
  {time:'16:00',client:'Beatriz Rocha',service:'Corte feminino',pro:'Camila',price:90,status:'aguardando',img:'photo-1517841905240-472988babdf9'},
  {time:'17:30',client:'Larissa Mendes',service:'Design de sobrancelha',pro:'Juliana',price:45,status:'confirmado',img:'photo-1524504388940-b1c1722653e1'},
 ];
-const freeSlots=['11:30','15:00','18:30'];
+let freeSlots=[];
+const PROS=['Camila','Renata','Juliana'];
+const PUBLIC_SERVICE_MINUTES={'Manicure':45,'Pedicure':45,'Unha em gel':90,'Esmaltação em gel':45,'Corte feminino':60,'Escova':45,'Escova modelada':40,'Progressiva':120,'Progressiva / selagem':150,'Design de sobrancelha':30,'Limpeza de pele':60,'Manicure + pedicure':60,'Alongamento de unhas':90,'Coloração / raiz':120,'Massagem relaxante':60};
+function rawConfig(){try{return JSON.parse(localStorage.getItem('agendabela_config'))||{}}catch(e){return{}}}
+function timeToMin(t){const m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));if(!m)return null;const v=+m[1]*60+(+m[2]);return v>=0&&v<1440?v:null}
+function minToTime(v){return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}
+function scheduleConfig(c){c=c||rawConfig();
+ const cfg={openTime:c.openTime||'09:00',closeTime:c.closeTime||'19:00',lunchOn:c.lunchOn!==false,lunchStart:c.lunchStart||'12:00',lunchEnd:c.lunchEnd||'13:00',slotMinutes:[30,45,60].includes(+c.slotMinutes)?+c.slotMinutes:45};
+ const o=timeToMin(cfg.openTime),f=timeToMin(cfg.closeTime),ls=timeToMin(cfg.lunchStart),le=timeToMin(cfg.lunchEnd);
+ if(o===null||f===null||o>=f||(cfg.lunchOn&&(ls===null||le===null||ls<=o||ls>=le||le>=f)))
+  return{openTime:'09:00',closeTime:'19:00',lunchOn:true,lunchStart:'12:00',lunchEnd:'13:00',slotMinutes:45};
+ return cfg}
+function validateSchedule(cfg){const o=timeToMin(cfg.openTime),f=timeToMin(cfg.closeTime),ls=timeToMin(cfg.lunchStart),le=timeToMin(cfg.lunchEnd);
+ if(o===null||f===null)return'Informe a hora de abrir e de fechar.';
+ if(o>=f)return'A hora de fechar precisa ser depois da hora de abrir.';
+ if(cfg.lunchOn){if(ls===null||le===null)return'Informe o começo e o fim do almoço, ou desmarque a pausa.';
+  if(ls<=o)return'O almoço precisa começar depois da abertura.';
+  if(ls>=le)return'O fim do almoço precisa ser depois do começo.';
+  if(le>=f)return'A reabertura depois do almoço precisa ser antes de fechar.'}
+ return''}
+function hoursText(cfg){cfg=scheduleConfig(cfg);return '🕘 Aberto '+cfg.openTime+'–'+(cfg.lunchOn?cfg.lunchStart+' • almoço '+cfg.lunchStart+'–'+cfg.lunchEnd+' • reabre '+cfg.lunchEnd+'–':'')+cfg.closeTime}
+function serviceMinutes(name){const svc=services.find(s=>s.name===name);
+ if(svc&&+svc.dur)return +svc.dur;
+ if(PUBLIC_SERVICE_MINUTES[name])return PUBLIC_SERVICE_MINUTES[name];
+ return 45}
+function localISODate(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function busyIntervals(pro){const today=localISODate();let list=[];
+ try{list=JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){}
+ const fromLink=list.filter(b=>b.date===today).map(b=>({time:b.time,service:b.service,pro:b.pro||'Camila',dur:b.dur||serviceMinutes(b.service)}));
+ return [...appts.map(a=>({time:a.time,service:a.service,pro:a.pro,dur:serviceMinutes(a.service)})),...fromLink]
+  .filter(a=>!pro||a.pro===pro)
+  .map(a=>{const start=timeToMin(a.time);return start===null?null:{start,end:start+(+a.dur||45),pro:a.pro}}).filter(Boolean)}
+function fitsSchedule(start,dur,cfg){cfg=scheduleConfig(cfg);const end=start+dur;
+ if(start<timeToMin(cfg.openTime)||end>timeToMin(cfg.closeTime))return false;
+ if(cfg.lunchOn&&start<timeToMin(cfg.lunchEnd)&&end>timeToMin(cfg.lunchStart))return false;
+ return true}
+function isFreeAt(time,dur,pro){const start=timeToMin(time);if(start===null||!fitsSchedule(start,dur))return false;
+ const end=start+dur;return !busyIntervals(pro).some(b=>start<b.end&&end>b.start)}
+function freeProsAt(time,dur){return PROS.filter(pro=>isFreeAt(time,dur,pro))}
+function computeFreeSlots(duration,pro){duration=+duration||45;const cfg=scheduleConfig();const out=[];
+ for(let start=timeToMin(cfg.openTime);start+duration<=timeToMin(cfg.closeTime);start+=cfg.slotMinutes){
+  if(!fitsSchedule(start,duration,cfg))continue;const time=minToTime(start);
+  if(pro?isFreeAt(time,duration,pro):freeProsAt(time,duration).length)out.push(time)}
+ return out}
+function refreshFreeSlots(){freeSlots=computeFreeSlots(45);return freeSlots}
+function toggleLunchInputs(){const on=$('cfgLunchOn').checked;$('cfgLunchStart').disabled=!on;$('cfgLunchEnd').disabled=!on}
+function openHoursConfig(){showTab('linkpublico',document.querySelectorAll('.tab')[8]);setTimeout(()=>$('cfgOpen').focus(),80)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3400)}
 function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:document.querySelector('.tabs').offsetTop-80,behavior:'smooth'})}
@@ -236,10 +477,17 @@ function renderAgenda(){
  $('agendaList').innerHTML=list.length?list.map(a=>{const i=appts.indexOf(a);return `<div class="appt"><div class="time">${a.time}</div>
  <img class="avatar" src="https://images.unsplash.com/${a.img}?q=80&w=200&auto=format&fit=crop" alt="">
  <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} • com ${a.pro} • ${money(a.price)}</span></div>
- <span class="pill ${a.status==='confirmado'?'':'wait'}">${a.status==='confirmado'?'✓ Confirmado':'⏳ Aguardando'}</span>
- ${a.status!=='confirmado'?`<button class="btn small green" onclick="confirmAppt(${i})">Confirmar</button>`:''}
+ <span class="pill ${a.status==='confirmado'||a.status==='concluido'?'':'wait'}">${a.status==='concluido'?'⭐ Concluído':a.status==='confirmado'?'✓ Confirmado':'⏳ Aguardando'}</span>
+ <span class="pill ${a.signal==='pago'?'':'pink'}">💠 Sinal ${money(signalAmount(a))} ${a.signal==='pago'?'pago ✓':'pendente'}</span>
+ ${a.status!=='confirmado'&&a.status!=='concluido'?`<button class="btn small green" onclick="confirmAppt(${i})">Confirmar</button>`:''}
+ ${a.signal!=='pago'?`<button class="btn small ghost" onclick="paySignal(${i})">Sinal pago</button>`:''}
+ ${a.status!=='concluido'?`<button class="btn small dark" onclick="finishAppt(${i})">Concluir + pontos</button>`:''}
  <button class="btn small ghost" onclick="cancelAppt(${i})">Cancelar</button></div>`}).join(''):'<p class="muted">Nenhum agendamento para este filtro.</p>';
- $('slots').innerHTML=freeSlots.map(s=>`<button class="slot" onclick="openModal('${s}')">🟢 ${s} livre</button>`).join('');
+ refreshFreeSlots();$('hoursSummary').textContent=hoursText();
+ const slotList=f?computeFreeSlots(45,f):freeSlots;
+ $('slots').innerHTML=slotList.length?slotList.map(s=>{const pros=f?[f]:freeProsAt(s,45);
+  return `<button class="slot" onclick="openModal('${s}','${pros[0]}')">🟢 ${s} livre${f?'':' • '+pros.join('/')}</button>`}).join('')
+  :'<p class="muted">Nenhum horário livre hoje neste filtro. Marcados e almoço já foram retirados.</p>';
  const total=appts.reduce((s,a)=>s+a.price,0);
  $('kpiAppts').textContent=appts.length;$('kpiMoney').textContent=money(total);$('finToday').textContent=money(total);
  $('sumConfirmed').textContent=appts.filter(a=>a.status==='confirmado').length;
@@ -248,50 +496,66 @@ function renderAgenda(){
  const pros=['Camila','Renata','Juliana'];const max=Math.max(1,...pros.map(p=>appts.filter(a=>a.pro===p).reduce((s,a)=>s+a.price,0)));
  $('finByPro').innerHTML=pros.map(p=>{const v=appts.filter(a=>a.pro===p).reduce((s,a)=>s+a.price,0);
   return `<p style="margin:12px 0 4px"><b>${p}</b> <span class="muted">${money(v)} hoje</span></p><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`}).join('');
- renderReminders();
+ renderReminders();if(typeof renderSignalKpis==='function')renderSignalKpis();
 }
 function confirmAppt(i){appts[i].status='confirmado';renderAgenda();toast('✅ '+appts[i].client+' confirmada para '+appts[i].time+' (demo)')}
-function cancelAppt(i){const a=appts.splice(i,1)[0];if(!freeSlots.includes(a.time))freeSlots.push(a.time);freeSlots.sort();renderAgenda();toast('Horário '+a.time+' liberado. Na versão real, a cliente é avisada no WhatsApp.')}
-function openModal(time){$('fService').innerHTML=services.map(s=>`<option value="${s.name}">${s.name} — ${money(s.price)}</option>`).join('');
- if(time)$('fTime').value=[...$('fTime').options].some(o=>o.value===time)?time:'09:00';$('modal').classList.add('open')}
+function cancelAppt(i){const a=appts.splice(i,1)[0];renderAgenda();const w=typeof waitlist==='function'?waitlist():[];if(typeof renderGrowth==='function')renderGrowth();toast('Horário '+a.time+' liberado.'+(w.length?' ⚡ Encaixe: ofereça para '+w[0].name+', 1ª da lista de espera (aba Espera).':' Na versão real, a cliente é avisada no WhatsApp.'))}
+function refreshModalTimes(preferred){const svc=services.find(s=>s.name===$('fService').value)||services[0];
+ const dur=serviceMinutes(svc.name),pro=$('fPro').value,slots=computeFreeSlots(dur,pro);
+ $('fTime').innerHTML=slots.length?slots.map(s=>`<option value="${s}">${s} livre</option>`).join(''):'<option value="">Sem horário livre hoje</option>';
+ if(preferred&&slots.includes(preferred))$('fTime').value=preferred;
+ $('saveApptBtn').disabled=!slots.length;$('saveApptBtn').style.opacity=slots.length?1:.45;
+ $('fTimeHint').textContent=slots.length?hoursText()+' • '+svc.name+' leva '+dur+' min com '+pro+'. Só horários que cabem e estão livres.'
+  :'Sem horário livre hoje para '+svc.name+' ('+dur+' min) com '+pro+'. Troque a profissional/serviço ou use a lista de espera.';
+ return slots}
+function openModal(time,pro){const current=$('fService').value;
+ $('fService').innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)} • ${fmtDur(s.dur)}</option>`).join('');
+ if(current&&services.some(s=>s.name===current))$('fService').value=current;
+ if(pro&&PROS.includes(pro))$('fPro').value=pro;
+ refreshModalTimes(time);$('modal').classList.add('open')}
 function closeModal(){$('modal').classList.remove('open')}
+function openModalForService(i){openModal();if(services[i]){$('fService').value=services[i].name;refreshModalTimes()}}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 function saveAppt(){const name=$('fName').value.trim()||'Cliente nova';const svc=services.find(s=>s.name===$('fService').value);
- appts.push({time:$('fTime').value,client:name,service:svc.name,pro:$('fPro').value,price:svc.price,status:'aguardando',img:'photo-1494790108377-be9c29b29330'});
- const idx=freeSlots.indexOf($('fTime').value);if(idx>-1)freeSlots.splice(idx,1);
- closeModal();renderAgenda();toast('📅 '+name+' agendada às '+$('fTime').value+'! Veja na agenda.');showTab('agenda',document.querySelectorAll('.tab')[0])}
+ const time=$('fTime').value,pro=$('fPro').value,dur=serviceMinutes(svc.name);
+ if(!time||!isFreeAt(time,dur,pro)){refreshModalTimes();toast('⚠️ Esse horário não está mais livre ou não cabe antes do almoço/fechar. Escolha um dos livres.');return}
+ appts.push({time,client:name,service:svc.name,pro,price:svc.price,status:'aguardando',img:'photo-1494790108377-be9c29b29330'});
+ closeModal();renderAgenda();toast('📅 '+name+' agendada às '+time+'! O horário saiu dos livres.');showTab('agenda',document.querySelectorAll('.tab')[0])}
 
 /* WhatsApp simulado */
 let wa={};
 function addMsg(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=text;$('chat').appendChild(d);$('chat').scrollTop=99999}
 function setQuick(opts){$('quick').innerHTML=opts.map(o=>`<button onclick="waStep('${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
-function resetChat(){wa={};$('chat').innerHTML='';addMsg('Oi! 💖 Sou a assistente do <b>Studio Bella</b>. Quer agendar um horário?');
+function waServiceOptions(){return services.slice(0,3).map(s=>s.name+' — '+moneyBR(s.price))}
+function resetChat(){wa={};$('chat').innerHTML='';addMsg('Oi! 💖 Sou a assistente do <b>'+esc(shopName())+'</b>. Quer agendar um horário?');
  setQuick(['Quero agendar ✂️','Ver preços','Falar com atendente'])}
 function waStep(choice){addMsg(choice,'me');
  setTimeout(()=>{
-  if(choice.startsWith('Quero agendar')){addMsg('Perfeito! Qual serviço você quer?');setQuick(['Corte feminino — R$ 90','Manicure + pedicure — R$ 65','Limpeza de pele — R$ 160'])}
-  else if(choice.startsWith('Ver preços')){addMsg('Corte R$ 90 • Escova R$ 80 • Coloração R$ 220 • Manicure+pedicure R$ 65 • Limpeza de pele R$ 160 💅');setQuick(['Quero agendar ✂️','Falar com atendente'])}
+  if(choice.startsWith('Quero agendar')){addMsg('Perfeito! Qual serviço você quer?');setQuick(waServiceOptions())}
+  else if(choice.startsWith('Ver preços')){addMsg(services.map(s=>esc(s.name)+' '+moneyBR(s.price)).join(' • ')+' 💅');setQuick(['Quero agendar ✂️','Falar com atendente'])}
   else if(choice.startsWith('Falar')){addMsg('Claro! Já chamo a Camila aqui. Enquanto isso, quer ver os horários livres? 😊');setQuick(['Quero agendar ✂️'])}
-  else if(choice.includes(' — R$')){wa.service=choice.split(' — ')[0];wa.price=+choice.split('R$ ')[1];
+  else if(choice.includes(' — R$')){wa.service=choice.split(' — ')[0];const found=services.find(x=>x.name===wa.service);wa.price=found?found.price:0;
     addMsg(`Ótima escolha: <b>${wa.service}</b>! Com qual profissional?`);setQuick(['Camila','Renata','Qualquer uma'])}
   else if(['Camila','Renata','Qualquer uma'].includes(choice)){wa.pro=choice==='Qualquer uma'?'Camila':choice;
-    addMsg(`Com a <b>${wa.pro}</b>, tenho estes horários hoje:`);setQuick(['11:30','15:00','18:30'])}
+    const opts=computeFreeSlots(serviceMinutes(wa.service),wa.pro).slice(0,3);addMsg(opts.length?`Com a <b>${wa.pro}</b>, só estes estão livres hoje:`:'Hoje lotou para esse serviço 😔 Quer entrar na lista de espera?');setQuick(opts.length?opts:['Falar com atendente'])}
   else if(/^\d\d:\d\d$/.test(choice)){wa.time=choice;
     addMsg(`Fechado? <b>${wa.service}</b> com <b>${wa.pro}</b>, hoje às <b>${wa.time}</b> — ${money(wa.price)}.`);setQuick(['Confirmar ✅','Trocar horário'])}
-  else if(choice.startsWith('Trocar')){addMsg('Sem problema! Escolhe outro:');setQuick(['11:30','15:00','18:30'])}
+  else if(choice.startsWith('Trocar')){const opts=computeFreeSlots(serviceMinutes(wa.service),wa.pro).filter(t=>t!==wa.time).slice(0,3);addMsg(opts.length?'Sem problema! Só os livres:':'Não sobrou outro horário livre hoje.');setQuick(opts.length?opts:['Falar com atendente'])}
   else if(choice.startsWith('Confirmar')){
+    if(!isFreeAt(wa.time,serviceMinutes(wa.service),wa.pro)){const opts=computeFreeSlots(serviceMinutes(wa.service),wa.pro).slice(0,3);
+     addMsg('⚠️ Esse horário acabou de ser marcado. Só restaram estes livres:');setQuick(opts.length?opts:['Falar com atendente']);return}
     appts.push({time:wa.time,client:'Cliente do WhatsApp (demo)',service:wa.service,pro:wa.pro,price:wa.price,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'});
-    const idx=freeSlots.indexOf(wa.time);if(idx>-1)freeSlots.splice(idx,1);renderAgenda();
+    renderAgenda();
     addMsg(`✅ <b>Agendado!</b> Te esperamos hoje às ${wa.time} 💖<br>Vou te lembrar 2h antes. Se precisar remarcar, é só me chamar aqui.`);
     setQuick(['Quero agendar outro','Obrigada! 💖']);toast('💬 Agendamento do WhatsApp entrou na agenda! Confira na aba Agenda.')}
-  else if(choice.startsWith('Quero agendar outro')){addMsg('Vamos lá! Qual serviço?');setQuick(['Corte feminino — R$ 90','Manicure + pedicure — R$ 65','Limpeza de pele — R$ 160'])}
+  else if(choice.startsWith('Quero agendar outro')){addMsg('Vamos lá! Qual serviço?');setQuick(waServiceOptions())}
   else{addMsg('Por nada! 💖 Até logo.');setQuick(['Quero agendar ✂️','Ver preços'])}
  },450)}
 /* Lembretes */
 function renderReminders(){
  $('reminderList').innerHTML=appts.map((a,i)=>`<div class="appt"><div class="time">${a.time}</div>
  <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} com ${a.pro}</span><br>
- <span style="font-size:13px">💬 “Oi, ${a.client.split(' ')[0]}! Lembrando do seu horário hoje às ${a.time} no Studio Bella 💅 Confirma?”</span></div>
+ <span style="font-size:13px">💬 “Oi, ${esc(a.client.split(' ')[0])}! Lembrando do seu horário hoje às ${a.time} no ${esc(shopName())} 💅 Confirma?”</span></div>
  <span class="pill ${a.status==='confirmado'?'':'wait'}">${a.status==='confirmado'?'✓ Confirmou':'⏳ Sem resposta'}</span>
  <button class="btn small green" onclick="toast('🔔 Lembrete simulado enviado para ${a.client} (nada saiu de verdade)')">Enviar lembrete</button></div>`).join('');
 }
@@ -310,18 +574,23 @@ function callReturn(i){const b=$('ret'+i);b.textContent='✓ Mensagem simulada e
  toast('💬 Simulação: “Oi, '+returns[i].name.split(' ')[0]+'! Já faz '+returns[i].days+' dias do seu '+returns[i].what.toLowerCase()+'. Quer que eu reserve seu horário?”')}
 /* Pacotes */
 const packages=[
- {name:'Unhas do mês',desc:'4 manicures + 2 pedicures',price:160,old:210,img:'photo-1604654894610-df63bc536371'},
- {name:'Cabelo sempre lindo',desc:'2 escovas + 1 hidratação',price:190,old:250,img:'photo-1562322140-8baeececf3df'},
- {name:'Pele renovada',desc:'3 limpezas de pele',price:390,old:480,img:'photo-1570172619644-dfd03ed5d881'},
+ {name:'Unhas do mês',desc:'4 manicures + 2 pedicures',price:160,old:210,sessions:6,validity:30,img:'photo-1604654894610-df63bc536371'},
+ {name:'Cabelo sempre lindo',desc:'2 escovas + 1 hidratação',price:190,old:250,sessions:3,validity:45,img:'photo-1562322140-8baeececf3df'},
+ {name:'Pele renovada',desc:'3 limpezas de pele',price:390,old:480,sessions:3,validity:90,img:'photo-1570172619644-dfd03ed5d881'},
 ];
-let sold=[];
-$('packageGrid').innerHTML=packages.map((p,i)=>`<div class="card"><img class="img" src="https://images.unsplash.com/${p.img}?q=80&w=900&auto=format&fit=crop" alt="Foto ilustrativa">
-<h3 style="margin-top:12px">${p.name}</h3><p class="muted">${p.desc}</p>
-<p><span class="price">${money(p.price)}</span> <s class="muted">${money(p.old)}</s></p>
-<button class="btn" onclick="sellPackage(${i})">Vender pacote (demo)</button></div>`).join('');
-function sellPackage(i){sold.push(packages[i]);$('soldPackages').innerHTML=sold.map(p=>`<p>🎁 <b>${p.name}</b> — ${money(p.price)} <span class="pill">sessões a usar</span></p>`).join('')+
- `<p class="muted">Total em pacotes nesta demo: <b>${money(sold.reduce((s,p)=>s+p.price,0))}</b></p>`;
- toast('🎁 Pacote "'+packages[i].name+'" vendido (demo). O sistema controla as sessões restantes.')}
+function renderSold(){const list=state.soldPackages;
+ $('soldPackages').innerHTML=list.length?list.map((p,i)=>{const left=p.total-p.used;const exp=new Date(p.expires).toLocaleDateString('pt-BR');
+ return `<div class="appt"><div style="flex:1"><b>🎁 ${p.name}</b> — ${p.client}<br><span class="muted" style="font-size:13px">${money(p.price)} • validade até ${exp}</span>
+ <div class="bar" style="margin-top:8px"><i style="width:${p.total?Math.round(p.used/p.total*100):0}%"></i></div></div>
+ <span class="pill ${left?'':'wait'}">${left} de ${p.total} sessões restantes</span>
+ <button class="btn small green" ${left?'':'disabled style="opacity:.45"'} onclick="useSession(${i})">Usar 1 sessão</button></div>`}).join('')+
+ `<p class="muted">Total em pacotes: <b>${money(list.reduce((t,p)=>t+p.price,0))}</b></p>`:'<p class="muted">Nenhum ainda. Toque em “Vender pacote” num card acima.</p>'}
+function sellPackage(i){const client=($('pkgClient').value||'').trim()||'Cliente';const p=packages[i];
+ state.soldPackages.push({name:p.name,client,price:p.price,total:p.sessions,used:0,expires:Date.now()+p.validity*864e5});
+ addPoints(client,p.price);saveState();renderSold();renderClients();
+ toast('🎁 Pacote "'+p.name+'" vendido para '+client+' (demo): '+p.sessions+' sessões, validade '+p.validity+' dias.')}
+function useSession(i){const p=state.soldPackages[i];if(!p||p.used>=p.total)return;p.used++;saveState();renderSold();
+ toast('💅 Sessão usada: '+p.client+' tem '+(p.total-p.used)+' restante(s) do pacote '+p.name+'.')}
 /* Equipe */
 const team=[
  {name:'Camila Duarte',role:'Cabeleireira • cor e corte',img:'photo-1594744803329-e58b31de8bf5',today:4},
@@ -332,28 +601,409 @@ $('teamGrid').innerHTML=team.map(t=>`<div class="card" style="text-align:center"
 <h3 style="margin-top:10px">${t.name}</h3><p class="muted">${t.role}</p><p><span class="pill pink">${t.today} clientes hoje (exemplo)</span></p>
 <button class="btn ghost small" onclick="document.getElementById('filterPro').value='${t.name.split(' ')[0]}';renderAgenda();showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda dela</button></div>`).join('');
 /* Serviços */
-function renderServices(){const q=($('searchService').value||'').toLowerCase();
- const list=services.filter(s=>(s.name+' '+s.cat).toLowerCase().includes(q));
+function renderServices(){const q=(($('searchService')||{}).value||'').toLowerCase();
+ const list=services.map((s,i)=>({s,i})).filter(({s})=>(s.name+' '+s.cat).toLowerCase().includes(q));
  $('serviceList').innerHTML='<table><tr><th>Serviço</th><th>Categoria</th><th>Duração</th><th>Preço</th><th></th></tr>'+
- list.map(s=>`<tr><td><b>${s.name}</b></td><td>${s.cat}</td><td>${s.time}</td><td><b>${money(s.price)}</b></td>
- <td><button class="btn small" onclick="openModal();document.getElementById('fService').value='${s.name}'">Agendar</button></td></tr>`).join('')+'</table>'+
+ list.map(({s,i})=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cat)}</td><td>${fmtDur(s.dur)}</td><td><b>${moneyBR(s.price)}</b></td>
+ <td style="white-space:nowrap"><button class="btn small ghost" onclick="editService(${i})">✏️ Editar</button>
+ <button class="btn small" onclick="openModalForService(${i})">Agendar</button>
+ <button class="btn small ghost" onclick="deleteService(${i})">Excluir</button></td></tr>`).join('')+'</table>'+
  (list.length?'':'<p class="muted">Nenhum serviço encontrado.</p>')}
+function refreshServiceSelects(){renderServices();
+ const promo=$('promoService');if(promo){const cur=promo.value;
+  promo.innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)}</option>`).join('');
+  if(services.some(s=>s.name===cur))promo.value=cur}
+ const wait=$('waitService');if(wait){const cur=wait.value;
+  wait.innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)}</option>`).join('');
+  if(services.some(s=>s.name===cur))wait.value=cur}
+ if(typeof renderPromo==='function'&&$('promoList'))renderPromo();
+ if(typeof renderAgenda==='function')renderAgenda()}
+function clearServiceEditor(){$('svcEditIndex').value='-1';$('svcName').value='';$('svcCat').value='Cabelo';
+ $('svcPrice').value='';$('svcDur').value='';$('svcError').textContent='';
+ $('svcEditorTitle').textContent='Novo serviço';$('svcName').focus()}
+function editService(i){const s=services[i];if(!s)return;
+ $('svcEditIndex').value=String(i);$('svcName').value=s.name;$('svcCat').value=s.cat;
+ $('svcPrice').value=String(s.price).replace('.',',');$('svcDur').value=s.dur;
+ $('svcError').textContent='';$('svcEditorTitle').textContent='Editar: '+s.name;
+ $('svcName').focus();$('svcName').scrollIntoView({behavior:'smooth',block:'center'})}
+function saveService(){const i=+$('svcEditIndex').value;
+ const name=$('svcName').value.trim();
+ const price=parseFloat(String($('svcPrice').value).replace(/[^0-9,.-]/g,'').replace(',','.'));
+ const dur=Math.round(+$('svcDur').value);
+ let err='';
+ if(!name)err='Escreva o nome do serviço.';
+ else if(services.some((s,j)=>j!==i&&s.name.toLowerCase()===name.toLowerCase()))err='Já existe um serviço com esse nome. Mude o nome ou edite o que já existe.';
+ else if(!isFinite(price)||price<=0)err='Preço precisa ser maior que zero. Ex.: 120 ou 89,90.';
+ else if(!isFinite(dur)||dur<5||dur>480)err='Duração precisa ser de 5 a 480 minutos. Ex.: 60 para 1 hora.';
+ $('svcError').textContent=err?'⚠️ '+err:'';
+ if(err){toast('⚠️ '+err);return}
+ const svc=cleanService({name,price,dur,cat:$('svcCat').value});
+ if(i>=0&&services[i])services[i]=svc;else services.push(svc);
+ persistServices();refreshServiceSelects();clearServiceEditor();
+ toast('✅ Serviço salvo: '+svc.name+' — '+moneyBR(svc.price)+' • '+fmtDur(svc.dur)+'. Já vale na página da cliente.')}
+function deleteService(i){const s=services[i];if(!s)return;
+ if(services.length<=1){toast('⚠️ Precisa ficar pelo menos 1 serviço para a cliente agendar.');return}
+ services.splice(i,1);persistServices();refreshServiceSelects();clearServiceEditor();
+ toast('🗑️ Serviço excluído: '+s.name+'. Agendamentos já marcados não mudam.')}
+function restoreServices(){services=DEFAULT_SERVICES.map(s=>({...s}));persistServices();
+ refreshServiceSelects();clearServiceEditor();
+ toast('↩️ Serviços de exemplo restaurados. Edite do seu jeito quando quiser.')}
 $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-renderAgenda();renderServices();resetChat();
+applyShopName();renderAgenda();renderServices();resetChat();
 
 let monthExtra=0;
 function publicUrl(){return location.href.replace(/index\.html.*$/,'')+'agendar.html'}
 function copyPublicLink(){navigator.clipboard&&navigator.clipboard.writeText(publicUrl());toast('🔗 Link copiado! Cole na bio do Instagram e no WhatsApp.')}
-function loadConfig(){try{const c=JSON.parse(localStorage.getItem('agendabela_config'))||{};$('cfgShop').value=c.shop||'';$('cfgPix').value=c.pix||''}catch(e){}
- $('publicLink').textContent=publicUrl();renderLinkBookings();renderPlan();}
-function saveConfig(){localStorage.setItem('agendabela_config',JSON.stringify({shop:$('cfgShop').value.trim(),pix:$('cfgPix').value.trim()}));toast('✅ Dados salvos. Sua página pública já mostra seu nome e seu Pix.')}
+function loadConfig(){const c=rawConfig(),h=scheduleConfig(c);
+ $('cfgShop').value=c.shop||'';applyShopName();$('cfgPix').value=c.pix||'';$('cfgWhats').value=c.whats||'';
+ $('cfgSignal').value=c.signalPercent==null?30:c.signalPercent;
+ $('cfgOpen').value=h.openTime;$('cfgClose').value=h.closeTime;$('cfgLunchOn').checked=h.lunchOn;
+ $('cfgLunchStart').value=h.lunchStart;$('cfgLunchEnd').value=h.lunchEnd;$('cfgSlotMinutes').value=String(h.slotMinutes);
+ toggleLunchInputs();$('publicLink').textContent=publicUrl();renderLinkBookings();renderPlan();renderAgenda();}
+function saveConfig(){const hours={openTime:$('cfgOpen').value,closeTime:$('cfgClose').value,lunchOn:$('cfgLunchOn').checked,
+ lunchStart:$('cfgLunchStart').value,lunchEnd:$('cfgLunchEnd').value,slotMinutes:+$('cfgSlotMinutes').value||45};
+ const err=validateSchedule(hours);$('cfgHoursError').textContent=err?'⚠️ '+err:'';
+ if(err){toast('⚠️ '+err);return}
+ const c={...rawConfig(),shop:($('cfgShop').value.trim()||'Studio Bella').slice(0,60),pix:$('cfgPix').value.trim(),whats:$('cfgWhats').value.trim(),
+ signalPercent:Math.max(0,Math.min(100,+$('cfgSignal').value||0)),...hours};
+ localStorage.setItem('agendabela_config',JSON.stringify(c));applyShopName();renderAgenda();if(typeof renderGrowth==='function')renderGrowth();
+ toast('✅ Dados e horários salvos. A página pública já mostra só os horários livres.')}
 function linkBookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
-function renderLinkBookings(){const list=linkBookings();if(list.length)$('linkBookings').innerHTML=list.map(b=>`<p>✅ <b>${b.client}</b> — ${b.service}, ${b.date.split('-').reverse().join('/')} às ${b.time} — R$ ${b.price}</p>`).join('')}
+function renderLinkBookings(){const list=linkBookings();if(list.length)$('linkBookings').innerHTML=list.map(b=>`<p>✅ <b>${b.client}</b> — ${b.service}, ${b.date.split('-').reverse().join('/')} às ${b.time} — R$ ${b.price}${b.signalAmount?' • sinal Pix R$ '+Number(b.signalAmount).toFixed(2).replace('.',',')+' '+(b.signalStatus==='pago'?'pago ✓':'pendente'):''}</p>`).join('')}
 function renderPlan(){const count=62+linkBookings().length+monthExtra;let name,price,limit;
  if(count<=80){name='Essencial';price='R$ 29,90';limit=80}else if(count<=250){name='Profissional';price='R$ 49,90';limit=250}else{name='Salão';price='R$ 89,90';limit=400}
  $('planCount').textContent=count;$('planName').textContent=name;$('planPrice').textContent=price;
  $('planFill').style.width=Math.min(100,count/limit*100)+'%';
  $('planHint').textContent=count>250?'Você passou de 250 agendamentos: plano Salão indicado. A agenda continua funcionando.':`Faltam ${limit-count} agendamentos para o próximo plano.`}
 function simulateMonth(){monthExtra+=40;renderPlan();toast('Simulação: +40 agendamentos no mês. Veja o plano mudar sozinho.')}
-loadConfig();
-</script></body></html>
+
+/* ===== Clientes: retorno automático, sinal Pix, fidelidade, aniversário ===== */
+function relBirth(days){const d=new Date(Date.now()+days*864e5);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')}
+function seedState(){return{clients:[
+ {name:'Ana Paula',points:120,birth:relBirth(0),consent:true},
+ {name:'Mariana Costa',points:85,birth:relBirth(5),consent:true},
+ {name:'Fernanda Lima',points:40,birth:relBirth(18),consent:true},
+ {name:'Cláudia Ferreira',points:210,birth:relBirth(64),consent:true,lastWhat:'Raiz / coloração',cat:'cabelo',lastDays:34},
+ {name:'Sônia Almeida',points:150,birth:relBirth(120),consent:true,lastWhat:'Progressiva',cat:'cabelo',lastDays:62},
+ {name:'Vanessa Prado',points:95,birth:relBirth(40),consent:true,lastWhat:'Manicure semanal',cat:'unhas',lastDays:9},
+ {name:'Roberta Nunes',points:60,birth:relBirth(200),consent:false,lastWhat:'Limpeza de pele',cat:'estetica',lastDays:41}],
+ soldPackages:[],returnCfg:{on:true,unhas:7,cabelo:30,estetica:30},returnSent:{},birthdaySent:{}}}
+let state;try{state=JSON.parse(localStorage.getItem('agendabela_clientes_v1'))||seedState()}catch(e){state=seedState()}
+if(!state.clients)state=seedState();
+function saveState(){try{localStorage.setItem('agendabela_clientes_v1',JSON.stringify(state))}catch(e){}}
+function esc(t){return String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function findClient(name){let c=state.clients.find(x=>x.name.toLowerCase()===String(name).trim().toLowerCase());
+ if(!c){c={name:String(name).trim(),points:0,birth:'',consent:true};state.clients.push(c)}return c}
+function addPoints(name,value){const c=findClient(name);c.points+=Math.round(value);return c}
+function signalPercent(){try{const c=JSON.parse(localStorage.getItem('agendabela_config'))||{};return c.signalPercent==null?30:+c.signalPercent}catch(e){return 30}}
+function signalAmount(a){const pct=signalPercent();return pct?Math.max(1,Math.round(a.price*pct/100)):0}
+function paySignal(i){appts[i].signal='pago';renderAgenda();toast('💠 Sinal de '+money(signalAmount(appts[i]))+' marcado como pago para '+appts[i].client+'. Confira no extrato do banco.')}
+function finishAppt(i){const a=appts[i];a.status='concluido';const c=addPoints(a.client,a.price);saveState();renderAgenda();renderClients();if(typeof renderGrowth==='function')renderGrowth();
+ toast('⭐ Atendimento concluído: '+a.client+' ganhou '+Math.round(a.price)+' pontos (saldo '+c.points+').')}
+function renderSignalKpis(){const paid=appts.filter(a=>a.signal==='pago').reduce((t,a)=>t+signalAmount(a),0);
+ const due=appts.filter(a=>a.signal!=='pago').reduce((t,a)=>t+signalAmount(a),0);
+ ['sigPaid','finSignalPaid'].forEach(id=>{if($(id))$(id).textContent=money(paid)});
+ ['sigDue','finSignalDue'].forEach(id=>{if($(id))$(id).textContent=money(due)})}
+function returnDue(){const cfg=state.returnCfg;return state.clients.filter(c=>c.lastWhat&&c.consent&&c.lastDays>=(cfg[c.cat]||30)&&!state.returnSent[c.name])}
+function renderReturnQueue(){const cfg=state.returnCfg;$('retOn').checked=!!cfg.on;$('retUnhas').value=cfg.unhas;$('retCabelo').value=cfg.cabelo;$('retEstetica').value=cfg.estetica;
+ const due=returnDue();
+ $('returnQueue').innerHTML=!cfg.on?'<p class="muted">Retorno automático desligado. Ligue acima para a fila se montar sozinha.</p>'
+ :due.length?due.map(c=>`<div class="appt"><div style="flex:1"><b>${esc(c.name)}</b><br><span class="muted" style="font-size:13px">${esc(c.lastWhat)} • há ${c.lastDays} dias (prazo ${cfg[c.cat]} dias)</span></div>
+ <span class="pill pink">Na fila automática</span>
+ <button class="btn small green" onclick="sendReturn('${esc(c.name)}')">Disparar agora (simulação)</button></div>`).join('')
+ :'<p class="muted">Ninguém vencido na fila agora. 🎉</p>'}
+function saveReturnCfg(){state.returnCfg={on:$('retOn').checked,unhas:Math.max(1,+$('retUnhas').value||7),cabelo:Math.max(1,+$('retCabelo').value||30),estetica:Math.max(1,+$('retEstetica').value||30)};
+ saveState();renderReturnQueue();toast(state.returnCfg.on?'🔁 Retorno automático ligado: a fila se monta sozinha quando vence o prazo.':'Retorno automático desligado.')}
+function sendReturn(name){state.returnSent[name]=Date.now();saveState();renderReturnQueue();
+ toast('💬 Simulação: mensagem de retorno enviada para '+name+'. Na versão real sai pela API oficial do WhatsApp.')}
+function daysToBirthday(birth){const m=/^(\d{2})\/(\d{2})$/.exec(birth||'');if(!m)return null;
+ const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ let next=new Date(now.getFullYear(),+m[2]-1,+m[1]);if(next<today)next=new Date(now.getFullYear()+1,+m[2]-1,+m[1]);
+ return Math.round((next-today)/864e5)}
+function renderClients(){renderReturnQueue();renderSignalKpis();
+ const sorted=[...state.clients].sort((a,b)=>b.points-a.points);
+ $('loyaltyList').innerHTML=sorted.map(c=>`<div class="appt"><div style="flex:1"><b>${esc(c.name)}</b><br>
+ <span class="muted" style="font-size:13px">⭐ ${c.points} pontos${c.points>=100?' • já pode trocar por R$ 10':' • faltam '+(100-c.points)+' p/ R$ 10'}</span>
+ <div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,c.points)}%"></i></div></div>
+ <button class="btn small ${c.points>=100?'green':'ghost'}" ${c.points>=100?'':'disabled style="opacity:.45"'} onclick="redeemPoints('${esc(c.name)}')">Trocar 100 pts por R$ 10</button></div>`).join('');
+ const bdays=state.clients.map(c=>({c,d:daysToBirthday(c.birth)})).filter(x=>x.d!==null&&x.d<=30).sort((a,b)=>a.d-b.d);
+ $('birthdayList').innerHTML=bdays.length?bdays.map(({c,d})=>`<div class="appt"><div style="flex:1"><b>🎂 ${esc(c.name)}</b><br>
+ <span class="muted" style="font-size:13px">${c.birth} • ${d===0?'<b>é hoje!</b>':'em '+d+' dia(s)'} • cupom ANIVER15 (15% OFF)</span></div>
+ ${state.birthdaySent[c.name]?'<span class="pill">✓ Mensagem simulada</span>':`<button class="btn small green" onclick="sendBirthday('${esc(c.name)}')">Enviar parabéns (simulação)</button>`}</div>`).join('')
+ :'<p class="muted">Nenhum aniversário nos próximos 30 dias.</p>'}
+function redeemPoints(name){const c=findClient(name);if(c.points<100)return;c.points-=100;saveState();renderClients();
+ const code='FIDELIDADE10-'+name.split(' ')[0].toUpperCase();
+ $('couponOut').innerHTML='🎟️ Cupom de <b>'+esc(name)+'</b>: <b>'+code+'</b> — R$ 10 de desconto no próximo atendimento.';
+ toast('⭐ '+name+' trocou 100 pontos por R$ 10. Cupom: '+code)}
+function sendBirthday(name){state.birthdaySent[name]=Date.now();saveState();renderClients();
+ toast('🎂 Simulação: parabéns + cupom ANIVER15 enviados para '+name+'.')}
+function addClient(){const name=$('newClientName').value.trim();const birth=$('newClientBirth').value.trim();
+ if(!name){toast('Escreva o nome da cliente.');return}
+ if(birth&&daysToBirthday(birth)===null){toast('Aniversário no formato dia/mês, ex.: 25/12.');return}
+ const c=findClient(name);if(birth)c.birth=birth;saveState();renderClients();
+ $('newClientName').value='';$('newClientBirth').value='';toast('💖 '+name+' cadastrada.')}
+
+/* ===== Gestão: comissão, estoque, horário vazio (promoção) e relatório ===== */
+function seedGestao(){return{rates:{Camila:40,Renata:50,Juliana:40},promoDiscount:20,promoSent:{},stock:[
+ {name:'Esmalte (cores sortidas)',qty:18,min:10,unit:'un',cost:12},
+ {name:'Coloração / tintura',qty:3,min:6,unit:'un',cost:28},
+ {name:'Shampoo profissional 1L',qty:4,min:3,unit:'un',cost:45},
+ {name:'Creme de hidratação',qty:5,min:3,unit:'un',cost:38},
+ {name:'Luvas descartáveis (caixa)',qty:2,min:4,unit:'cx',cost:22},
+ {name:'Algodão e descartáveis',qty:8,min:5,unit:'pct',cost:9}]}}
+let gestao;try{gestao=JSON.parse(localStorage.getItem('agendabela_gestao_v1'))||seedGestao()}catch(e){gestao=seedGestao()}
+if(!gestao.rates||!gestao.stock)gestao=seedGestao();
+function saveGestao(){try{localStorage.setItem('agendabela_gestao_v1',JSON.stringify(gestao))}catch(e){}}
+function money2(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function proNames(){return team.map(t=>t.name.split(' ')[0])}
+function commissionRows(){return proNames().map(pro=>{
+ const list=appts.filter(a=>a.pro===pro);
+ const gross=list.reduce((t,a)=>t+a.price,0);
+ const done=list.filter(a=>a.status==='concluido').reduce((t,a)=>t+a.price,0);
+ const rate=Math.max(0,Math.min(100,+gestao.rates[pro]||0));
+ return{pro,count:list.length,gross,done,rate,commission:gross*rate/100,doneCommission:done*rate/100,net:gross-gross*rate/100}})}
+function renderCommission(){const rows=commissionRows();
+ const totC=rows.reduce((t,r)=>t+r.commission,0),totG=rows.reduce((t,r)=>t+r.gross,0);
+ $('commissionList').innerHTML='<table><tr><th>Profissional</th><th>Hoje</th><th>% comissão</th><th>Comissão prevista</th><th>Já realizado</th></tr>'+
+ rows.map(r=>`<tr><td><b>${r.pro}</b><br><span class="muted" style="font-size:12px">${r.count} atendimento(s)</span></td>
+ <td>${money(r.gross)}</td>
+ <td><input type="number" min="0" max="100" value="${r.rate}" style="width:74px;margin:0;padding:8px" onchange="setRate('${r.pro}',this.value)" aria-label="Percentual de comissão de ${r.pro}"> %</td>
+ <td><b>${money2(r.commission)}</b><br><span class="muted" style="font-size:12px">sobra p/ salão ${money2(r.net)}</span></td>
+ <td>${money2(r.doneCommission)}<br><span class="muted" style="font-size:12px">de ${money(r.done)} concluído</span></td></tr>`).join('')+'</table>'+
+ `<p class="muted">Total previsto hoje: <b>${money(totG)}</b> • comissões: <b>${money2(totC)}</b> • sobra para o salão: <b>${money2(totG-totC)}</b> (antes dos custos).</p>`}
+function setRate(pro,v){gestao.rates[pro]=Math.max(0,Math.min(100,+v||0));saveGestao();renderGestao();
+ toast('💇 Comissão de '+pro+' ajustada para '+gestao.rates[pro]+'%. Relatório atualizado.')}
+function lowStock(){return gestao.stock.filter(i=>i.qty<=i.min)}
+function renderStock(){const low=lowStock();
+ $('stockList').innerHTML=(low.length?`<p><span class="pill wait">⚠️ ${low.length} item(ns) no mínimo — hora de comprar: ${low.map(i=>esc(i.name)).join(', ')}</span></p>`:'<p><span class="pill">✓ Estoque acima do mínimo</span></p>')+
+ gestao.stock.map((i,idx)=>`<div class="appt"><div style="flex:1"><b>${esc(i.name)}</b><br>
+ <span class="muted" style="font-size:13px">mínimo ${i.min} ${esc(i.unit)} • custo ${money2(i.cost)}/un • parado em estoque ${money2(i.qty*i.cost)}</span></div>
+ <span class="pill ${i.qty<=i.min?'wait':''}">${i.qty} ${esc(i.unit)}${i.qty<=i.min?' • comprar':''}</span>
+ <button class="btn small ghost" onclick="stockDelta(${idx},-1)" aria-label="Dar baixa em ${esc(i.name)}">− usar</button>
+ <button class="btn small green" onclick="stockDelta(${idx},1)" aria-label="Repor ${esc(i.name)}">+ repor</button>
+ <button class="btn small ghost" onclick="removeStock(${idx})" aria-label="Remover ${esc(i.name)}">✕</button></div>`).join('')}
+function stockDelta(i,d){const item=gestao.stock[i];if(!item)return;item.qty=Math.max(0,item.qty+d);saveGestao();renderGestao();
+ toast(d<0?'🧴 Baixa registrada: '+item.name+' agora tem '+item.qty+' '+item.unit+'.':'🧴 Reposição registrada: '+item.name+' agora tem '+item.qty+' '+item.unit+'.')}
+function addStock(){const name=$('stkName').value.trim();if(!name){toast('Escreva o nome do produto.');return}
+ gestao.stock.push({name,qty:Math.max(0,+$('stkQty').value||0),min:Math.max(0,+$('stkMin').value||0),unit:'un',cost:Math.max(0,+$('stkCost').value||0)});
+ saveGestao();$('stkName').value='';renderGestao();toast('🧴 '+name+' entrou no estoque.')}
+function removeStock(i){const item=gestao.stock.splice(i,1)[0];saveGestao();renderGestao();toast('Removido do estoque: '+(item?item.name:''))}
+let promoTexts={};
+function promoServiceObj(){const sel=$('promoService');return services.find(s=>s.name===(sel&&sel.value))||services[0]}
+function promoText(slot){const svc=promoServiceObj();const disc=+gestao.promoDiscount||20;
+ const price=Math.round(svc.price*(100-disc)/100);
+ return '🔥 Horário vago HOJE às '+slot+'! '+svc.name+' de '+money(svc.price)+' por '+money(price)+' ('+disc+'% OFF) 💅 Responde aqui que eu reservo pra você!'}
+function renderPromo(){const sel=$('promoService');
+ if(sel){const cur=sel.value;sel.innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)}</option>`).join('');
+  if(services.some(s=>s.name===cur))sel.value=cur}
+ if($('promoDiscount'))$('promoDiscount').value=String(gestao.promoDiscount||20);
+ const svc=promoServiceObj();const disc=+gestao.promoDiscount||20;const price=Math.round(svc.price*(100-disc)/100);
+ promoTexts={};
+ const promoSlots=computeFreeSlots(serviceMinutes(svc.name));
+ $('promoList').innerHTML=promoSlots.length?promoSlots.map(slot=>{promoTexts[slot]=promoText(slot);
+  const sent=gestao.promoSent[slot+'|'+svc.name];
+  return `<div class="appt"><div class="time">${slot}</div><div style="flex:1"><b>${esc(svc.name)}</b> de <s>${money(svc.price)}</s> por <b style="color:#c2185b">${money(price)}</b>
+  <br><span class="muted" style="font-size:13px">💬 “${esc(promoTexts[slot])}”</span></div>
+  ${sent?'<span class="pill">✓ Divulgação simulada</span>':`<button class="btn small green" onclick="sendPromo('${slot}')">Divulgar (simulação)</button>`}
+  <button class="btn small ghost" onclick="copyPromo('${slot}')">Copiar mensagem</button></div>`}).join('')
+ :'<p class="muted">Nenhum horário vazio agora. 🎉 Quando cancelar ou sobrar horário, ele aparece aqui para virar promoção.</p>'}
+function setPromoDiscount(v){gestao.promoDiscount=+v||20;saveGestao();renderPromo()}
+function sendPromo(slot){gestao.promoSent[slot+'|'+promoServiceObj().name]=Date.now();saveGestao();renderPromo();
+ toast('🔥 Simulação: promoção do horário '+slot+' divulgada. Na versão real, só para cliente que autorizou.')}
+function copyPromo(slot){const t=promoTexts[slot]||promoText(slot);
+ if(navigator.clipboard)navigator.clipboard.writeText(t);toast('📋 Mensagem da promoção copiada: '+t)}
+function reportData(){const gross=appts.reduce((t,a)=>t+a.price,0);
+ const doneList=appts.filter(a=>a.status==='concluido');
+ const done=doneList.reduce((t,a)=>t+a.price,0);
+ const rows=commissionRows();const commission=rows.reduce((t,r)=>t+r.commission,0);
+ const byCat={};appts.forEach(a=>{const s=services.find(x=>x.name===a.service);const cat=s?s.cat:'Outros';byCat[cat]=(byCat[cat]||0)+a.price});
+ return{gross,done,count:appts.length,doneCount:doneList.length,
+  confirmed:appts.filter(a=>a.status==='confirmado').length,
+  waiting:appts.filter(a=>a.status==='aguardando').length,
+  ticket:appts.length?gross/appts.length:0,commission,net:gross-commission,rows,byCat,
+  signalPaid:appts.filter(a=>a.signal==='pago').reduce((t,a)=>t+signalAmount(a),0),
+  signalDue:appts.filter(a=>a.signal!=='pago').reduce((t,a)=>t+signalAmount(a),0),
+  packages:(state.soldPackages||[]).reduce((t,p)=>t+p.price,0),
+  free:refreshFreeSlots().length,low:lowStock().length,
+  stockValue:gestao.stock.reduce((t,i)=>t+i.qty*i.cost,0)}}
+function renderReport(){const r=reportData();
+ $('reportBox').innerHTML=`<div class="kpis" style="grid-template-columns:1fr 1fr">
+ <div class="kpi"><b>${money(r.gross)}</b><span>previsto hoje (${r.count} atendimentos)</span></div>
+ <div class="kpi"><b>${money(r.done)}</b><span>já concluído (${r.doneCount})</span></div>
+ <div class="kpi"><b>${money2(r.ticket)}</b><span>ticket médio</span></div>
+ <div class="kpi"><b>${money2(r.net)}</b><span>sobra p/ salão após comissões</span></div>
+ <div class="kpi"><b>${money2(r.commission)}</b><span>comissões previstas</span></div>
+ <div class="kpi"><b>${r.free}</b><span>horário(s) vazio(s) p/ promoção</span></div></div>
+ <h3 style="margin-top:16px">Por área</h3>`+
+ Object.entries(r.byCat).sort((a,b)=>b[1]-a[1]).map(([cat,v])=>`<p style="margin:8px 0"><b>${esc(cat)}</b> <span class="muted">${money(v)}</span></p><div class="bar"><i style="width:${r.gross?Math.round(v/r.gross*100):0}%"></i></div>`).join('')+
+ `<p class="muted" style="margin-top:12px">Confirmados: <b>${r.confirmed}</b> • aguardando: <b>${r.waiting}</b> • concluídos: <b>${r.doneCount}</b><br>
+ Sinais Pix: <b>${money(r.signalPaid)}</b> recebidos, <b>${money(r.signalDue)}</b> aguardando • pacotes vendidos (demo): <b>${money(r.packages)}</b><br>
+ Estoque: <b>${money2(r.stockValue)}</b> parado • <b>${r.low}</b> item(ns) no mínimo.</p>`}
+function reportSummary(){const r=reportData();
+ return '📊 AgendaBela — relatório de hoje\nPrevisto: '+money(r.gross)+' ('+r.count+' atendimentos)\nConcluído: '+money(r.done)+'\nTicket médio: '+money2(r.ticket)+'\nComissões previstas: '+money2(r.commission)+'\nSobra p/ salão: '+money2(r.net)+'\nHorários vazios: '+r.free+' • itens no mínimo: '+r.low}
+function copyReport(){if(navigator.clipboard)navigator.clipboard.writeText(reportSummary());
+ toast('📋 Resumo do relatório copiado para colar no WhatsApp.')}
+function exportReportCSV(){const r=reportData();
+ const lines=[['AgendaBela - relatorio do dia (demo)'],['Gerado em',new Date().toLocaleString('pt-BR')],[],
+ ['Resumo','Valor'],['Previsto hoje',r.gross],['Concluido',r.done],['Atendimentos',r.count],['Ticket medio',r.ticket.toFixed(2)],
+ ['Comissoes previstas',r.commission.toFixed(2)],['Sobra para o salao',r.net.toFixed(2)],['Sinais Pix recebidos',r.signalPaid],['Sinais Pix aguardando',r.signalDue],[],
+ ['Profissional','Atendimentos','Faturamento','% comissao','Comissao prevista','Comissao realizada'],
+ ...r.rows.map(x=>[x.pro,x.count,x.gross,x.rate,x.commission.toFixed(2),x.doneCommission.toFixed(2)]),[],
+ ['Area','Valor'],...Object.entries(r.byCat),[],
+ ['Estoque','Quantidade','Minimo','Custo un','Valor parado'],
+ ...gestao.stock.map(i=>[i.name,i.qty,i.min,i.cost,(i.qty*i.cost).toFixed(2)])];
+ const csv='\ufeff'+lines.map(l=>l.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(';')).join('\n');
+ try{const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='relatorio-agendabela-hoje.csv';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){}
+ toast('⬇ Relatório CSV gerado. Abre no Excel ou Google Planilhas.');return csv}
+function renderGestao(){renderCommission();renderStock();renderPromo();renderReport()}
+const _renderAgendaGestao=renderAgenda;
+renderAgenda=function(){_renderAgendaGestao();renderGestao()};
+
+renderSold();renderClients();loadConfig();renderGestao();
+/* ===== Espera, encaixe, avaliação Google e Instagram ===== */
+function growthCfg(){try{return JSON.parse(localStorage.getItem('agendabela_crescer_v1'))||{}}catch(e){return{}}}
+function saveGrowthCfgRaw(c){try{localStorage.setItem('agendabela_crescer_v1',JSON.stringify(c))}catch(e){}}
+function waitlist(){try{const w=JSON.parse(localStorage.getItem('agendabela_espera_v1'));if(Array.isArray(w))return w}catch(e){}
+ const seed=[{id:'seed1',name:'Juliana Prado',phone:'(11) 98888-1111',service:'Manicure + pedicure',price:65,period:'Tarde',origin:'exemplo da demo',status:'aguardando',at:Date.now()-36e5},
+ {id:'seed2',name:'Camila Freitas',phone:'(11) 97777-2222',service:'Corte feminino',price:90,period:'Qualquer horário',origin:'exemplo da demo',status:'aguardando',at:Date.now()-18e5}];
+ saveWaitlist(seed);return seed}
+function saveWaitlist(w){try{localStorage.setItem('agendabela_espera_v1',JSON.stringify(w))}catch(e){}}
+function periodOf(time){const h=+time.slice(0,2);return h<12?'Manhã':h<18?'Tarde':'Noite'}
+function addWait(){const name=$('waitName').value.trim();const phone=$('waitPhone').value.trim();
+ if(!name){toast('Escreva o nome da cliente para a lista de espera.');return}
+ if(phone.replace(/\D/g,'').length<10){toast('WhatsApp com DDD, por favor — é por ele que ela recebe o encaixe.');return}
+ const svc=services.find(s=>s.name===$('waitService').value)||services[0];
+ const w=waitlist();w.push({id:'w'+Date.now(),name,phone,service:svc.name,price:svc.price,period:$('waitPeriod').value,origin:'painel',status:'aguardando',at:Date.now()});
+ saveWaitlist(w);$('waitName').value='';$('waitPhone').value='';renderGrowth();
+ toast('⏳ '+name+' entrou na lista de espera ('+w.length+'ª da fila). Liberou horário, ela é avisada.')}
+function removeWait(id){saveWaitlist(waitlist().filter(x=>x.id!==id));renderGrowth();toast('Removida da lista de espera.')}
+function offerEncaixe(id,slot){const w=waitlist();const e=w.find(x=>x.id===id);if(!e)return;
+ e.status='ofertado';e.offeredSlot=slot;saveWaitlist(w);renderGrowth();
+ toast('💬 Simulação: “Oi, '+e.name.split(' ')[0]+'! Liberou hoje às '+slot+' para '+e.service+'. Quer esse encaixe? Responde SIM 💖”')}
+function confirmEncaixe(id,slot){const w=waitlist();const e=w.find(x=>x.id===id);if(!e)return;
+ const pros=freeProsAt(slot,serviceMinutes(e.service));
+ if(!pros.length){toast('Esse horário acabou de ser ocupado ou não cabe o serviço. Escolha outro encaixe.');renderAgenda();renderGrowth();return}
+ appts.push({time:slot,client:e.name,service:e.service,pro:pros[0],price:e.price||0,status:'confirmado',img:'photo-1494790108377-be9c29b29330'});
+ saveWaitlist(w.filter(x=>x.id!==id));renderAgenda();renderGrowth();
+ toast('⚡ Encaixe confirmado: '+e.name+' hoje às '+slot+' com '+pros[0]+' ('+e.service+'). Já está na Agenda!')}
+function saveGrowthCfg(){const c=growthCfg();const g=$('cfgGoogle').value.trim();const insta=$('cfgInsta').value.trim().replace(/^@/,'');
+ if(g&&!/^https?:\/\//i.test(g)){toast('Cole o link completo do Google, começando com https://');return}
+ c.google=g;c.instagram=insta;saveGrowthCfgRaw(c);renderGrowth();
+ toast('✅ Salvo. '+(g?'Link do Google pronto para pedir avaliação. ':'')+(insta?'Instagram @'+insta+' ligado à página pública.':''))}
+function askReview(name){const c=growthCfg();
+ if(!c.google){toast('Cole primeiro seu link de avaliação do Google aqui em cima ⭐');$('cfgGoogle').focus();return}
+ const shop=(()=>{try{return (JSON.parse(localStorage.getItem('agendabela_config'))||{}).shop||'Studio Bella'}catch(e){return'Studio Bella'}})();
+ const msg='Oi, '+name.split(' ')[0]+'! 💖 Obrigada pela visita ao '+shop+'. Se você gostou, me ajuda com uma avaliação no Google? Leva 10 segundos: '+c.google;
+ if(navigator.clipboard)navigator.clipboard.writeText(msg);
+ c.reviewSent=c.reviewSent||{};c.reviewSent[name]=Date.now();saveGrowthCfgRaw(c);renderGrowth();
+ toast('⭐ Mensagem de avaliação copiada para '+name+'. Cole no WhatsApp dela (demo: nada foi enviado sozinho).')}
+function instaUrl(){return publicUrl()+'?origem=instagram'}
+function copyInstaLink(){if(navigator.clipboard)navigator.clipboard.writeText(instaUrl());toast('📸 Link da bio copiado! Cole em Editar perfil → Links no Instagram.')}
+function copyBioText(){const c=growthCfg();const txt='💅 Agende seu horário online 👇\n'+instaUrl()+(c.instagram?'\n@'+c.instagram:'');
+ if(navigator.clipboard)navigator.clipboard.writeText(txt);toast('📸 Texto da bio copiado.')}
+function renderGrowth(){const c=growthCfg();
+ if(document.activeElement!==$('cfgGoogle'))$('cfgGoogle').value=c.google||'';
+ if(document.activeElement!==$('cfgInsta'))$('cfgInsta').value=c.instagram?'@'+c.instagram:'';
+ {const cur=$('waitService').value;$('waitService').innerHTML=services.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} — ${moneyBR(s.price)}</option>`).join('');
+  if(services.some(s=>s.name===cur))$('waitService').value=cur}
+ const w=waitlist();$('waitCount').textContent=w.length;
+ $('waitList').innerHTML=w.length?w.map((e,i)=>`<div class="appt"><div class="time">${i+1}ª</div>
+ <div style="flex:1"><b>${esc(e.name)}</b><br><span class="muted" style="font-size:13px">${esc(e.service)} • prefere ${esc(e.period||'qualquer horário')} • ${esc(e.phone||'')} • via ${esc(e.origin||'painel')}</span></div>
+ <span class="pill ${e.status==='ofertado'?'wait':'pink'}">${e.status==='ofertado'?'⚡ Encaixe ofertado '+(e.offeredSlot||''):'⏳ Aguardando'}</span>
+ <button class="btn small ghost" onclick="removeWait('${e.id}')">Tirar</button></div>`).join('')
+ :'<p class="muted">Fila vazia. 🎉 Cliente que não achar horário entra aqui.</p>';
+ refreshFreeSlots();const slots=[...freeSlots];
+ const encaixes=slots.map(slot=>{const match=w.find(e=>(!e.period||e.period==='Qualquer horário'||e.period===periodOf(slot))&&freeProsAt(slot,serviceMinutes(e.service)).length);
+  return match?{slot,match}:null}).filter(Boolean);
+ $('encaixeList').innerHTML=!slots.length?'<p class="muted">Nenhum horário livre hoje. Quando cancelar um, o encaixe aparece aqui.</p>'
+ :!w.length?'<p class="muted">Horários livres: <b>'+slots.join(', ')+'</b>. Ninguém na lista de espera para encaixar.</p>'
+ :!encaixes.length?'<p class="muted">Há horários livres, mas nenhum cabe o serviço/período de quem espera hoje.</p>'
+ :encaixes.map(({slot,match})=>`<div class="appt"><div class="time">${slot}</div>
+  <div style="flex:1"><b>Encaixe para ${esc(match.name)}</b><br><span class="muted" style="font-size:13px">${esc(match.service)} • ${money(match.price||0)} • prefere ${esc(match.period||'qualquer horário')}</span></div>
+  <button class="btn small ghost" onclick="offerEncaixe('${match.id}','${slot}')">Oferecer (simulação)</button>
+  <button class="btn small green" onclick="confirmEncaixe('${match.id}','${slot}')">Confirmar encaixe</button></div>`).join('');
+ const done=appts.filter(a=>a.status==='concluido');const sent=c.reviewSent||{};
+ $('reviewList').innerHTML=done.length?done.map(a=>`<div class="appt"><div class="time">${a.time}</div>
+ <div style="flex:1"><b>${esc(a.client)}</b><br><span class="muted" style="font-size:13px">${esc(a.service)} com ${esc(a.pro)}</span></div>
+ ${sent[a.client]?'<span class="pill">⭐ Avaliação pedida</span>':''}
+ <button class="btn small green" onclick="askReview('${esc(a.client)}')">⭐ Pedir avaliação</button></div>`).join('')
+ :'<p class="muted">Nenhum atendimento concluído ainda hoje. Conclua um na Agenda e ele aparece aqui.</p>';
+ $('instaLink').textContent=instaUrl();$('instaOpen').href=instaUrl();
+ const fromInsta=linkBookings().filter(b=>/instagram/i.test(b.origin||'')).length;
+ $('instaCount').innerHTML='📸 Agendamentos vindos do Instagram (neste navegador): <b>'+fromInsta+'</b>';}
+renderGrowth();
+</script>
+<script>
+(function(){
+const KEY='agendabela_funcionarios_v1';
+const $e=id=>document.getElementById(id);
+const escE=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const moneyE=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const seed=()=>({employees:[{id:'helena',name:'Helena',phone:'',role:'Manicure'},{id:'camila',name:'Camila',phone:'',role:'Cabelo'},{id:'renata',name:'Renata',phone:'',role:'Unhas'}],
+assignments:[{id:'a1',employeeId:'helena',client:'Ana Paula (exemplo)',item:'Alongamento de unhas',price:150,when:'Hoje às 14h',status:'pendente'},
+{id:'a2',employeeId:'camila',client:'Beatriz Rocha (exemplo)',item:'Corte feminino',price:90,when:'Hoje às 16h',status:'confirmado'}]});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){data=seed()}
+if(!Array.isArray(data.employees)||!Array.isArray(data.assignments))data=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function catalog(){try{return services.map(x=>({name:x.name,price:+x.price||0}))}catch(e){return[]}}
+function empLink(emp){const u=new URL(location.href);u.search='';u.hash='funcionarios';u.searchParams.set('funcionario',emp.name);return u.toString()}
+function statusLabel(s){return s==='confirmado'?'✅ Confirmado':s==='concluido'?'🏁 Concluído':'⏳ Aguardando confirmação'}
+function empFillPrice(){const item=catalog().find(x=>x.name===$e('empItem').value);if(item)$e('empPrice').value=item.price.toFixed(2).replace('.',',')};
+window.empAdd=function(){const name=$e('empName').value.trim();if(!name)return toast('Digite o nome do funcionário(a)');
+ if(data.employees.some(e=>e.name.toLowerCase()===name.toLowerCase()))return toast('Já existe funcionário(a) com esse nome');
+ data.employees.push({id:'e'+Date.now(),name:name.slice(0,60),phone:$e('empPhone').value.trim().slice(0,30),role:($e('empRole').value.trim()||'Equipe').slice(0,60)});
+ $e('empName').value=$e('empPhone').value=$e('empRole').value='';save();empRender();toast('✅ '+name+' cadastrado(a). Copie o link dele(a) abaixo.')};
+window.empAssign=function(){const client=$e('empClient').value.trim(),employeeId=$e('empAssignTo').value,item=$e('empItem').value;
+ const price=parseFloat($e('empPrice').value.trim().replace(/\./g,'').replace(',','.'));
+ if(!client)return toast('Digite o nome do cliente');if(!employeeId)return toast('Cadastre/escolha um funcionário(a)');
+ if(!item||!(price>0))return toast('Escolha o serviço e confira o preço');
+ const emp=data.employees.find(e=>e.id===employeeId);
+ data.assignments.unshift({id:'a'+Date.now(),employeeId,client:client.slice(0,80),item,price:Math.round(price*100)/100,when:($e('empWhen').value.trim()||'Hoje').slice(0,80),status:'pendente'});
+ $e('empClient').value='';save();empRender();toast('➡️ '+client+' passou para '+(emp?emp.name:'')+' — aguardando confirmação no celular.')};
+window.empSetStatus=function(id,status){const a=data.assignments.find(x=>x.id===id);if(!a)return;a.status=status;save();empRender();
+ toast(status==='confirmado'?'✅ Confirmado: '+a.item+' — '+moneyE(a.price):status==='concluido'?'🏁 Concluído: '+a.client:'⏳ Voltou para aguardando confirmação')};
+window.empRemove=function(id){data.assignments=data.assignments.filter(x=>x.id!==id);save();empRender();toast('Cliente removido desta lista')};
+window.empCopyLink=function(id){const emp=data.employees.find(e=>e.id===id);if(!emp)return;const link=empLink(emp);
+ if(navigator.clipboard)navigator.clipboard.writeText(link);toast('🔗 Link de '+emp.name+' copiado — mande para o celular dele(a)')};
+function empRender(){
+ const assignSel=$e('empAssignTo'),filter=$e('empFilter'),itemSel=$e('empItem');if(!assignSel)return;
+ const curAssign=assignSel.value,curFilter=filter.value,curItem=itemSel.value;
+ assignSel.innerHTML=data.employees.map(e=>`<option value="${escE(e.id)}">${escE(e.name)} — ${escE(e.role)}</option>`).join('');
+ if(data.employees.some(e=>e.id===curAssign))assignSel.value=curAssign;
+ filter.innerHTML='<option value="">Todos os funcionários (visão da dona)</option>'+data.employees.map(e=>`<option value="${escE(e.id)}">📱 Tela de ${escE(e.name)}</option>`).join('');
+ if(data.employees.some(e=>e.id===curFilter))filter.value=curFilter;
+ itemSel.innerHTML=catalog().map(x=>`<option value="${escE(x.name)}">${escE(x.name)} — ${moneyE(x.price)}</option>`).join('');
+ if(catalog().some(x=>x.name===curItem))itemSel.value=curItem;else if(!$e('empPrice').value)empFillPrice();
+ const shown=data.employees.filter(e=>!filter.value||e.id===filter.value);
+ $e('empList').innerHTML=shown.length?shown.map(emp=>{
+  const list=data.assignments.filter(a=>a.employeeId===emp.id);
+  const pending=list.filter(a=>a.status==='pendente').length;
+  const total=list.filter(a=>a.status!=='pendente').reduce((s,a)=>s+(+a.price||0),0);
+  const digits=String(emp.phone||'').replace(/\D/g,'');
+  const wa=digits.length>=10?`https://wa.me/${digits.startsWith('55')?digits:'55'+digits}?text=${encodeURIComponent('Oi, '+emp.name+'! Você tem cliente novo. Abra sua tela e confirme o serviço e o preço: '+empLink(emp))}`:'';
+  return `<div class="card" style="padding:16px;margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h3 style="margin:0">📱 ${escE(emp.name)} <small class="muted">${escE(emp.role)}</small></h3>
+  <p class="muted" style="margin:6px 0">${list.length} cliente(s) • <b>${pending} aguardando confirmação</b> • confirmados/concluídos: <b>${moneyE(total)}</b></p></div>
+  <div><button class="btn small ghost" onclick="empCopyLink('${escE(emp.id)}')">🔗 Copiar link do celular</button>
+  <a class="btn small green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${escE(empLink(emp))}">Abrir tela dele(a) ↗</a>
+  ${wa?`<a class="btn small green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${escE(wa)}">💬 Avisar no WhatsApp</a>`:''}</div></div>
+  ${list.length?list.map(a=>`<div style="border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0"><b>${escE(a.client)}</b> <span class="pill">${statusLabel(a.status)}</span><br>
+   <span class="muted">${escE(a.item)} • <b>${moneyE(a.price)}</b> • ${escE(a.when)}</span><br>
+   ${a.status==='pendente'?`<button class="btn small green" onclick="empSetStatus('${escE(a.id)}','confirmado')">✅ Confirmo serviço e preço</button>`:''}
+   ${a.status==='confirmado'?`<button class="btn small green" onclick="empSetStatus('${escE(a.id)}','concluido')">🏁 Concluir</button> <button class="btn small ghost" onclick="empSetStatus('${escE(a.id)}','pendente')">Voltar p/ pendente</button>`:''}
+   <button class="btn small ghost" onclick="empRemove('${escE(a.id)}')">Remover</button></div>`).join(''):'<p class="muted">Nenhum cliente passado para ele(a) ainda.</p>'}
+  </div>`}).join(''):'<p class="muted">Cadastre o primeiro funcionário(a) acima.</p>';
+};
+window.empFillPrice=empFillPrice;window.empRender=empRender;
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{data=JSON.parse(localStorage.getItem(KEY))||data}catch(err){}empRender()});
+empRender();
+const wanted=new URLSearchParams(location.search).get('funcionario');
+if(wanted){const emp=data.employees.find(e=>e.name.toLowerCase()===wanted.toLowerCase());
+ if(emp){$e('empFilter').value=emp.id;empRender();
+  $e('empPhoneBanner').innerHTML='<div class="card" style="padding:16px;margin:12px 0"><h3>📱 Tela de '+escE(emp.name)+'</h3><p class="muted">Estes são só os seus clientes. Confira <b>serviço e preço</b> e toque em <b>Confirmo</b>.</p></div>';
+  setTimeout(()=>{const b=document.querySelector('[onclick*=\"funcionarios\"]');if(b)b.click()},50);}}
+})();
+</script>
+<script src="backend-config.js"></script><script src="backend.js"></script>
+</body></html>
