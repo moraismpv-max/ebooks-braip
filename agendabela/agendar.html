@@ -10,11 +10,11 @@
 <h2 style="margin-top:20px">3. Horários livres</h2><p class="muted" id="hoursLine"></p><p class="muted" id="slotHint">Só aparecem horários livres.</p><div class="times" id="times"></div></section>
 <section class="card"><h2>4. Seus dados</h2>
 <label>Seu nome</label><input id="name" placeholder="Ex.: Maria Silva">
-<label>Seu WhatsApp</label><input id="phone" placeholder="(11) 99999-9999" inputmode="tel">
+<label>Seu WhatsApp (com DDD) — é por ele que confirmamos seu horário</label><input id="phone" placeholder="(11) 99999-9999" inputmode="tel" autocomplete="tel">
 <label>Seu aniversário (opcional, pra ganhar cupom 🎂)</label><input id="birth" placeholder="Dia/mês, ex.: 25/12" maxlength="5">
 <label style="display:block;margin:4px 0 12px"><input type="checkbox" id="consent" checked style="width:auto"> Pode me lembrar do retorno e do aniversário no WhatsApp</label>
 <div id="summary" class="muted">Escolha serviço, dia e horário para ver o resumo.</div>
-<button class="btn" id="confirm" disabled onclick="book()">Confirmar agendamento</button>
+<button class="btn" id="confirm" onclick="book()">Confirmar agendamento</button>
 <p class="note">Demonstração: o agendamento fica salvo neste navegador e aparece no painel da profissional. Lembrete por WhatsApp é simulado nesta demo.</p></section>
 <section class="card"><h2>⏳ Não achou horário?</h2>
 <p class="muted">Entre na <b>lista de espera</b>: se alguém cancelar, a profissional te chama no WhatsApp para o encaixe — na ordem da fila.</p>
@@ -31,6 +31,9 @@
 <button class="chip" onclick="copyBookingLink()">Copiar link</button></div></section>
 </div>
 <section class="card ok" id="done"><div class="big">✅</div><h2>Agendamento confirmado!</h2><p id="doneText"></p>
+<p style="background:#eefaf2;border:2px solid #22a55b;border-radius:14px;padding:14px"><b>Último passo:</b> toque no botão verde abaixo para <b>chamar a loja no WhatsApp</b> e confirmar seu horário (lá, toque em enviar).<br>
+<a class="btn" id="waConfirm" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-top:12px;background:#128c4b">💬 Confirmar no WhatsApp da loja</a>
+<span class="muted" id="waConfirmNote" style="display:block;margin-top:8px;font-size:13px"></span></p>
 <div class="pix"><b id="signalTitle">Sinal para reservar seu horário</b><br>
 <span id="signalText"></span><br>
 <textarea id="pixCode" readonly rows="3" style="width:100%;margin:10px 0;border:2px solid #bfe8cd;border-radius:10px;padding:10px"></textarea>
@@ -225,7 +228,7 @@ function config(){let c={};try{c=JSON.parse(localStorage.getItem('agendabela_con
  if(params.get('almoco')!==null)c.lunchOn=params.get('almoco')!=='0';
  if(params.get('intervalo'))c.slotMinutes=+params.get('intervalo');
  return c}
-function bookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
+function bookings(){try{const list=JSON.parse(localStorage.getItem('agendabela_bookings'));return Array.isArray(list)?list:[]}catch(e){return[]}}
 const cfg=config(); const shop=cfg.shop||'Studio Bella'; $('shopName').textContent=shop; document.title='Agendar — '+shop+' | AgendaBela'; $('hoursLine').textContent=hoursText()+' • Marcado, almoço e fechado nem aparecem.';
 function seeded(date){ // ocupados de exemplo, fixos por dia, gerados dentro do funcionamento
  let h=0;for(const c of date)h=(h*31+c.charCodeAt(0))%997;
@@ -257,10 +260,13 @@ function renderTimes(){if(!sel.date){$('times').innerHTML='<span class="muted">E
  $('slotHint').textContent=free.length?'Só horários livres para '+(sel.service!==null?services[sel.service].name+' ('+dur+' min)':'o serviço')+': marcados, almoço, passado e fechado foram retirados.'
   :'😔 Este dia lotou para este serviço! Entre na lista de espera aqui embaixo — cancelou alguém, você é chamada para o encaixe.';
  summary()}
-function summary(){const ok=sel.service!==null&&sel.date&&sel.time&&$('name').value.trim();
- $('confirm').disabled=!ok;
+function summary(){const name=$('name').value.trim(),phone=$('phone').value.trim();
+ const who=name?'<br>👤 Agendando para: <b>'+esc(name)+'</b>'+(phone?' • 📱 '+esc(phone):''):'';
  if(sel.service!==null&&sel.date&&sel.time){const s=services[sel.service];
-  $('summary').innerHTML=`<b>${s.name}</b> • ${sel.date.split('-').reverse().join('/')} às ${sel.time} • <b>${moneyBR(s.price)}</b>`}}
+  $('summary').innerHTML=`<b>${esc(s.name)}</b> • ${sel.date.split('-').reverse().join('/')} às ${sel.time} • <b>${moneyBR(s.price)}</b>`+who+
+  (!name?'<br>⚠️ <b>Escreva seu nome</b> para confirmar.':'')+
+  (phone.replace(/\D/g,'').length>=10?'':'<br>📱 <b>Preencha seu WhatsApp com DDD</b> para confirmar — é por ele que a profissional te chama.')}
+ else if(name||phone){$('summary').innerHTML='Escolha serviço, dia e horário para ver o resumo.'+who}}
 function pickService(i){sel.service=i;renderServices();renderTimes();summary();
  const s=services[i];trackBookingEvent('view_service',{service_name:s.name,category:s.cat,value:s.price})}
 function pickDay(d){sel.date=d;sel.time=null;renderDays();renderTimes();summary()}
@@ -268,24 +274,45 @@ function pickTime(t){sel.time=t;renderTimes();summary();
  if(sel.service!==null&&sel.date){const s=services[sel.service],key=s.name+'|'+sel.date+'|'+t;
   if(checkoutSentFor!==key){checkoutSentFor=key;
    trackBookingEvent('begin_checkout',{service_name:s.name,category:s.cat,value:s.price,date:sel.date,time:t})}}}
-$('name').addEventListener('input',summary);
-function book(){const s=services[sel.service];
+$('name').addEventListener('input',summary);$('phone').addEventListener('input',summary);
+function storeWhats(){let d=String(cfg.whats||'').replace(/\D/g,'');
+ if(d.startsWith('55')&&(d.length===12||d.length===13))d=d.slice(2);
+ return d.length>=10?{digits:d,example:false}:{digits:'11999999999',example:true}}
+function book(){if(sel.service===null||!services[sel.service]){$('summary').innerHTML='⚠️ <b>Escolha um serviço</b> aqui em cima para confirmar.';window.scrollTo({top:0,behavior:'smooth'});return}
+ const s=services[sel.service];if(!$('name').value.trim()){$('summary').innerHTML='⚠️ <b>Escreva seu nome</b> para confirmar.';$('name').focus();return}if($('phone').value.replace(/\D/g,'').length<10){$('summary').innerHTML='⚠️ <b>Preencha seu WhatsApp com DDD</b> — sem o número a profissional não consegue confirmar seu horário.';$('phone').focus();return}
  if(!sel.date||!sel.time||!freeSlotsFor(sel.date,s.dur).includes(sel.time)){
   sel.time=null;renderTimes();$('summary').innerHTML='⚠️ <b>Esse horário acabou de ser marcado</b> ou não cabe antes do almoço/fechar. Escolha um dos horários livres acima.';return}const pct=cfg.signalPercent==null?30:+cfg.signalPercent;const signal=pct?Math.max(1,Math.round(s.price*pct/100)):0;
- const b={client:$('name').value.trim(),phone:$('phone').value.trim(),birth:$('birth').value.trim(),consent:$('consent').checked,service:s.name,price:s.price,dur:s.dur,date:sel.date,time:sel.time,pro:cfg.pro||'Camila',status:'confirmado',origin:originLabel(),signalAmount:signal,signalStatus:signal?'pendente':'sem sinal'};
- const all=bookings();all.push(b);localStorage.setItem('agendabela_bookings',JSON.stringify(all));
+ const clientName=$('name').value.trim(),clientPhone=$('phone').value.trim();
+ const phoneDigitsOnly=clientPhone.replace(/\D/g,'');
+ /* Regra do Wilton: serviço, dia, horário E o número dela ficam salvos juntos
+    nos Agendados, mesmo se ela não chamar no WhatsApp da loja. O número vai
+    em chaves redundantes (phone/whatsapp/telefone/celular + dígitos) para
+    qualquer versão do painel ler, e a gravação é conferida relendo o
+    localStorage antes de mostrar a confirmação. */
+ const b={id:'b'+Date.now(),client:clientName,name:clientName,
+  phone:clientPhone,whatsapp:clientPhone,telefone:clientPhone,celular:clientPhone,phoneDigits:phoneDigitsOnly,
+  birth:$('birth').value.trim(),consent:$('consent').checked,service:s.name,price:s.price,dur:s.dur,date:sel.date,time:sel.time,pro:cfg.pro||'Camila',status:'confirmado',origin:originLabel(),signalAmount:signal,signalStatus:signal?'pendente':'sem sinal',createdAt:new Date().toISOString()};
+ const all=bookings();all.push(b);let saved=false;
+ for(let attempt=0;attempt<2&&!saved;attempt++){
+  try{localStorage.setItem('agendabela_bookings',JSON.stringify(all));
+   const check=bookings().find(x=>x&&x.id===b.id);
+   saved=!!(check&&String(check.phone||check.whatsapp||check.telefone||'').replace(/\D/g,'').length>=10);
+  }catch(e){saved=false}}
  trackBookingEvent('schedule',{service_name:s.name,category:s.cat,value:s.price,date:sel.date,time:sel.time});
  if(signal)trackBookingEvent('pix_signal',{service_name:s.name,category:s.cat,value:signal,date:sel.date,time:sel.time});
  $('flow').style.display='none';$('done').style.display='block';
- $('doneText').innerHTML=`<b>${b.client}</b>, seu horário de <b>${b.service}</b> ficou para <b>${b.date.split('-').reverse().join('/')} às ${b.time}</b> — ${moneyBR(b.price)}.`;
+ $('doneText').innerHTML=`<b>${esc(b.client)}</b>, seu horário de <b>${esc(b.service)}</b> ficou para <b>${b.date.split('-').reverse().join('/')} às ${b.time}</b> no <b>${esc(shop)}</b> — ${moneyBR(b.price)}.<br>📱 Seu WhatsApp: <b>${esc(b.phone)}</b><br><span class="muted">Seu nome, número, serviço, dia e horário já ficaram salvos na agenda do salão, mesmo se você não chamar no WhatsApp agora.</span>`+(saved?'':'<br><span class="muted">(Nesta prévia o agendamento não pôde ser salvo no navegador — confirme pelo WhatsApp abaixo.)</span>');
  const key=cfg.pix||'chave-pix-da-profissional@exemplo.com';
  if(signal){$('signalTitle').textContent='💠 Sinal de R$ '+signal.toFixed(2).replace('.',',')+' para reservar seu horário';
   $('signalText').innerHTML='Pague o sinal de <b>'+pct+'%</b> no Pix abaixo (chave: '+key+') e mande o comprovante. Restante de R$ '+(s.price-signal).toFixed(2).replace('.',',')+' no dia.';
   $('pixCode').value=pixPayload(key,signal,cfg.shop||'Studio Bella',cfg.city||'Sao Paulo','AGB'+Date.now().toString().slice(-8));}
  else{$('signalTitle').textContent='Pagamento no dia do atendimento';$('signalText').textContent='Sem sinal: você paga '+moneyBR(s.price)+' no dia. Chave Pix da profissional: '+key;$('pixCode').value=key}
- const whats=String(cfg.whats||'').replace(/\D/g,'');
- $('waProof').href=whats?('https://wa.me/55'+whats.replace(/^55/,'' )+'?text='+encodeURIComponent('Oi! Acabei de agendar '+b.service+' e vou mandar o comprovante do sinal 💖')):'#';
- if(!whats)$('waProof').style.display='none';}
+ const store=storeWhats(),dateBR=b.date.split('-').reverse().join('/');
+ const msg='Oi, '+shop+'! Sou '+b.client+' 💖 Acabei de agendar '+b.service+' para '+dateBR+' às '+b.time+' ('+moneyBR(b.price)+'). Meu WhatsApp é '+b.phone+'. Pode confirmar meu horário, por favor?'+(signal?' Vou mandar o comprovante do sinal de '+moneyBR(signal)+'.':'');
+ $('waConfirm').href='https://wa.me/55'+store.digits+'?text='+encodeURIComponent(msg);
+ $('waConfirmNote').textContent=store.example?'WhatsApp da loja: (11) 99999-9999 (número de exemplo da demo — a loja cadastra o WhatsApp dela no painel, em Link de agendamento).':'WhatsApp da loja: '+cfg.whats;
+ $('waProof').href='https://wa.me/55'+store.digits+'?text='+encodeURIComponent('Oi! Sou '+b.client+', acabei de agendar '+b.service+' ('+dateBR+' às '+b.time+') e vou mandar o comprovante do sinal 💖');
+ $('done').scrollIntoView({behavior:'smooth',block:'start'});}
 function crc16(str){let crc=0xFFFF;for(let i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}return crc.toString(16).toUpperCase().padStart(4,'0')}
 function emv(id,v){return id+String(v.length).padStart(2,'0')+v}
 function pixText(t,max){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ]/g,'').trim().toUpperCase().slice(0,max)||'SALAO'}
@@ -304,8 +331,8 @@ function joinWaitlist(){const name=($('waitName').value||$('name').value).trim()
  if(phone.replace(/\D/g,'').length<10){$('waitDone').textContent='WhatsApp com DDD, por favor — é por ele que você recebe o encaixe.';return}
  const s=services[+$('waitService').value]||services[0];
  let w=[];try{w=JSON.parse(localStorage.getItem('agendabela_espera_v1'))||[]}catch(e){}
- w.push({id:'w'+Date.now(),name,phone,service:s.name,price:s.price,period:$('waitPeriod').value,origin:originLabel(),status:'aguardando',at:Date.now()});
- localStorage.setItem('agendabela_espera_v1',JSON.stringify(w));
+ w.push({id:'w'+Date.now(),name,client:name,phone,whatsapp:phone,telefone:phone,celular:phone,service:s.name,price:s.price,period:$('waitPeriod').value,origin:originLabel(),status:'aguardando',at:Date.now()});
+ try{localStorage.setItem('agendabela_espera_v1',JSON.stringify(w))}catch(e){}
  trackBookingEvent('lead_waitlist',{service_name:s.name,category:s.cat,value:s.price});
  $('waitDone').innerHTML='✅ <b>'+name.split(' ')[0]+', você entrou na lista de espera</b> ('+w.length+'ª da fila) para '+s.name+'. Liberou um encaixe, a profissional te chama no WhatsApp. (Demo: fila salva neste navegador.)'}
 (function(){const g=growthCfg();

@@ -71,8 +71,9 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <span class="sim">✨ Demonstração para cabeleireiro, salão e estética</span>
 <h1>Sua agenda cheia, sem ficar presa no celular.</h1>
 <p class="muted">Clique nas abas abaixo e teste como seria: cliente agenda pelo WhatsApp, recebe lembrete, volta no tempo certo e você enxerga o dinheiro do dia — tudo numa tela só.</p>
-<div class="row"><button class="btn green" onclick="showTab('whats',document.querySelectorAll('.tab')[1])">▶ Testar agendamento no WhatsApp</button>
-<button class="btn ghost" onclick="showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda de hoje</button></div>
+<div class="row"><button class="btn green" onclick="showTab('whats',document.querySelectorAll('.tab')[2])">▶ Testar agendamento no WhatsApp</button>
+<button class="btn ghost" onclick="showTab('agenda',document.querySelectorAll('.tab')[0])">Ver agenda de hoje</button>
+<button class="btn ghost" onclick="showTab('agendados',document.querySelectorAll('.tab')[1])">✅ Ver agendados</button></div>
 <p class="muted" style="font-size:13px">Nesta demo nada é enviado de verdade. É uma simulação rotulada para você sentir o fluxo antes de contratar.</p>
 </div>
 <div class="card"><h3 id="shopToday">Hoje no Studio Bella (exemplo)</h3><div class="kpis" style="grid-template-columns:1fr 1fr">
@@ -85,6 +86,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 
 <nav class="tabs" id="tabs">
 <button class="tab active" onclick="showTab('agenda',this)">📅 Agenda do dia</button>
+<button class="tab" onclick="showTab('agendados',this)">✅ Agendados <span id="agendadosCount"></span></button>
 <button class="tab" onclick="showTab('whats',this)">💬 WhatsApp</button>
 <button class="tab" onclick="showTab('lembretes',this)">🔔 Lembretes</button>
 <button class="tab" onclick="showTab('retorno',this)">🔁 Retorno de cliente</button>
@@ -111,6 +113,22 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <hr style="border:0;border-top:1px solid #f3d7e0;margin:18px 0">
 <h3>Resumo rápido</h3><p class="muted">Confirmados: <b id="sumConfirmed">—</b><br>Aguardando confirmação: <b id="sumWaiting">—</b><br>Próxima cliente: <b id="sumNext">—</b></p>
 <button class="btn" onclick="openModal()">+ Agendar cliente</button></div>
+</div></section>
+
+<!-- AGENDADOS -->
+<section id="agendados" class="panel"><div class="card">
+<div class="row between"><div><h2>✅ Agendados</h2><p class="muted">Todo mundo que já agendou, num lugar só: <b>nome, número de WhatsApp, serviço e horário</b>. Toque em <b>💬 WhatsApp</b> para chamar a cliente com a confirmação pronta.</p></div>
+<button class="btn" onclick="openModal()">+ Novo agendamento</button></div>
+<div class="row" style="align-items:flex-end">
+<div style="flex:1;min-width:220px"><label>Buscar agendada</label><input id="agendadosSearch" placeholder="🔎 Nome, número ou serviço..." style="margin:0" oninput="renderAgendados()"></div>
+<div style="min-width:200px"><label>Mostrar</label><select id="agendadosFilter" style="margin:0" onchange="renderAgendados()">
+<option value="">Todos os agendados</option><option value="hoje">Só hoje</option>
+<option value="link">Vieram pelo link</option><option value="confirmado">Confirmados</option>
+<option value="aguardando">Aguardando confirmação</option><option value="concluido">Concluídos</option>
+</select></div>
+<button class="btn ghost" onclick="renderAgendados();toast('✅ Lista de agendados atualizada')">↻ Atualizar</button></div>
+<div id="agendadosList" style="margin-top:14px"><p class="muted">Carregando agendados…</p></div>
+<p class="muted" style="font-size:13px">Entram aqui os agendamentos de hoje, os feitos no painel/WhatsApp simulado e os que a cliente faz pelo <b>link de agendamento</b>. Nesta demo, link e painel precisam estar no mesmo navegador para sincronizar; na versão com conta do salão, sincroniza entre aparelhos.</p>
 </div></section>
 
 <!-- WHATSAPP -->
@@ -227,7 +245,8 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="card"><h2>⚙️ Seus dados (simples, sem gateway)</h2>
 <label>Nome do salão / profissional</label><input id="cfgShop" placeholder="Ex.: Studio Bella">
 <label>Sua chave Pix (o dinheiro cai direto na sua conta)</label><input id="cfgPix" placeholder="Ex.: seu@email.com ou CPF/telefone">
-<label>Seu WhatsApp (comprovante do sinal)</label><input id="cfgWhats" placeholder="(11) 99999-9999">
+<label>WhatsApp da loja (confirmação do agendamento + comprovante do sinal)</label><input id="cfgWhats" placeholder="(11) 99999-9999">
+<p class="muted" style="font-size:13px;margin-top:-6px">É para este número que a cliente chama no fim do agendamento, já com nome, serviço e horário na mensagem. Sem cadastrar, a demo mostra um número de exemplo rotulado.</p>
 <label>Sinal para reservar o horário (% do serviço, 0 = sem sinal)</label><input id="cfgSignal" type="number" min="0" max="100" value="30">
 <h3 style="margin-top:18px">🕘 Horários de funcionamento</h3>
 <p class="muted">A AgendaBela lê estes horários, retira os já marcados e mostra para a cliente <b>só os livres</b> — no painel, no WhatsApp simulado e na página pública.</p>
@@ -415,6 +434,7 @@ footer{color:#7a5a68;text-align:center;padding:28px;font-size:13px}
 <div class="modal" id="modal"><div class="modalbox">
 <div class="row between"><h2>Novo agendamento</h2><button class="btn ghost small" onclick="closeModal()">✕ Fechar</button></div>
 <label>Nome da cliente</label><input id="fName" placeholder="Ex.: Maria Silva">
+<label>WhatsApp da cliente (com DDD) — fica ao lado do nome nos Agendados</label><input id="fPhone" inputmode="tel" placeholder="(11) 99999-9999">
 <label>Serviço</label><select id="fService" onchange="refreshModalTimes()"></select>
 <label>Profissional</label><select id="fPro" onchange="refreshModalTimes()"><option>Camila</option><option>Renata</option><option>Juliana</option></select>
 <label>Horário livre</label><select id="fTime"></select>
@@ -577,12 +597,12 @@ window.addEventListener('storage',e=>{if(e.key!==PIXEL_KEY)return;
  initPixels();renderPixels()});
 
 let appts=[
- {time:'09:00',client:'Ana Paula',service:'Escova modelada',pro:'Camila',price:80,status:'confirmado',img:'photo-1494790108377-be9c29b29330'},
- {time:'10:30',client:'Mariana Costa',service:'Manicure + pedicure',pro:'Renata',price:65,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'},
- {time:'13:00',client:'Fernanda Lima',service:'Coloração / raiz',pro:'Camila',price:220,status:'aguardando',img:'photo-1544005313-94ddf0286df2'},
- {time:'14:30',client:'Patrícia Souza',service:'Limpeza de pele',pro:'Juliana',price:160,status:'confirmado',img:'photo-1531746020798-e6953c6e8e04'},
- {time:'16:00',client:'Beatriz Rocha',service:'Corte feminino',pro:'Camila',price:90,status:'aguardando',img:'photo-1517841905240-472988babdf9'},
- {time:'17:30',client:'Larissa Mendes',service:'Design de sobrancelha',pro:'Juliana',price:45,status:'confirmado',img:'photo-1524504388940-b1c1722653e1'},
+ {time:'09:00',client:'Ana Paula',phone:'(11) 99999-0001',phoneDemo:true,service:'Escova modelada',pro:'Camila',price:80,status:'confirmado',img:'photo-1494790108377-be9c29b29330'},
+ {time:'10:30',client:'Mariana Costa',phone:'(11) 99999-0002',phoneDemo:true,service:'Manicure + pedicure',pro:'Renata',price:65,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'},
+ {time:'13:00',client:'Fernanda Lima',phone:'(11) 99999-0003',phoneDemo:true,service:'Coloração / raiz',pro:'Camila',price:220,status:'aguardando',img:'photo-1544005313-94ddf0286df2'},
+ {time:'14:30',client:'Patrícia Souza',phone:'(11) 99999-0004',phoneDemo:true,service:'Limpeza de pele',pro:'Juliana',price:160,status:'confirmado',img:'photo-1531746020798-e6953c6e8e04'},
+ {time:'16:00',client:'Beatriz Rocha',phone:'(11) 99999-0005',phoneDemo:true,service:'Corte feminino',pro:'Camila',price:90,status:'aguardando',img:'photo-1517841905240-472988babdf9'},
+ {time:'17:30',client:'Larissa Mendes',phone:'(11) 99999-0006',phoneDemo:true,service:'Design de sobrancelha',pro:'Juliana',price:45,status:'confirmado',img:'photo-1524504388940-b1c1722653e1'},
 ];
 let freeSlots=[];
 const PROS=['Camila','Renata','Juliana'];
@@ -630,7 +650,7 @@ function computeFreeSlots(duration,pro){duration=+duration||45;const cfg=schedul
  return out}
 function refreshFreeSlots(){freeSlots=computeFreeSlots(45);return freeSlots}
 function toggleLunchInputs(){const on=$('cfgLunchOn').checked;$('cfgLunchStart').disabled=!on;$('cfgLunchEnd').disabled=!on}
-function openHoursConfig(){showTab('linkpublico',document.querySelectorAll('.tab')[8]);setTimeout(()=>$('cfgOpen').focus(),80)}
+function openHoursConfig(){showTab('linkpublico',document.querySelectorAll('.tab')[9]);setTimeout(()=>$('cfgOpen').focus(),80)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3400)}
 function showTab(id,btn){var panel=$(id);if(!panel)return false;
  var modal=$('modal');if(modal)modal.classList.remove('open');
@@ -638,17 +658,81 @@ function showTab(id,btn){var panel=$(id);if(!panel)return false;
  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
  var activeBtn=btn||document.querySelector('.tab[onclick*="\''+id+'\'"]');if(activeBtn)activeBtn.classList.add('active');
  try{history.replaceState(null,'','#'+id)}catch(e){}
+ if(id==='agendados'&&typeof renderAgendados==='function')renderAgendados();
  /* Sem rolagem automática: trocar de aba nunca prende nem joga a tela de volta. */
  return true}
 window.addEventListener('hashchange',function(){var id=(location.hash||'').slice(1);if(id&&$(id)&&$(id).classList.contains('panel'))showTab(id)});
+/* Número da cliente + botão WhatsApp nos agendados */
+function phoneDigits(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('55')&&(d.length===12||d.length===13))d=d.slice(2);return d}
+function formatPhone(p){const d=phoneDigits(p);if(d.length===11)return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7);if(d.length===10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return String(p||'').trim()}
+function clientPhone(a){return String((a&&(a.phone||a.whatsapp||a.telefone||a.celular||a.tel||a.phoneDigits))||'').trim()}
+function normClientName(n){return String(n||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')}
+function waClientLink(a){const d=phoneDigits(clientPhone(a));if(d.length<10)return '';const first=String((a&&a.client)||'').trim().split(' ')[0]||'cliente';const when=a.date?(String(a.date).split('-').reverse().join('/')+' às '+a.time):('hoje às '+a.time);const msg='Oi, '+first+'! Aqui é do '+shopName()+' 💖 Seu horário de '+a.service+' é '+when+'. Confirma pra gente?';return 'https://wa.me/55'+d+'?text='+encodeURIComponent(msg)}
+function clientPhoneHtml(a){const ph=clientPhone(a),d=phoneDigits(ph);if(d.length>=10)return '<span style="font-size:13px;white-space:nowrap">📱 <b>'+esc(formatPhone(ph))+'</b>'+(a.phoneDemo?' <span class="muted">(exemplo da demo)</span>':'')+(a.phoneRecovered?' <span class="muted">(número recuperado do cadastro dela)</span>':'')+'</span>';return '<span style="font-size:13px;color:#b45309;font-weight:700">📱 Sem número cadastrado</span>'}
+/* Regra do Wilton: nome e número SEMPRE juntos, número logo depois do nome —
+   o número vem do agendamento (obrigatório no link), mesmo se a cliente
+   não tocar em confirmar no WhatsApp da loja. */
+function namePhoneHtml(a){return '<b>'+esc((a&&a.client)||'Cliente')+'</b> '+clientPhoneHtml(a)}
+function waClientBtn(a,label){const link=waClientLink(a);return link?'<a class="btn small green" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+esc(link)+'">💬 '+(label||'WhatsApp')+'</a>':''}
+/* ===== Aba Agendados: nome, número, serviço, horário e WhatsApp num lugar só ===== */
+function allAgendados(){
+ const today=localISODate();
+ const fromPanel=(typeof appts!=='undefined'?appts:[]).map(a=>({...a,date:a.date||today,origin:a.origin||'Painel / hoje',fromLink:false}));
+ let fromLink=[];try{fromLink=JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){fromLink=[]}
+ if(!Array.isArray(fromLink))fromLink=[];
+ /* Agendamento antigo pelo link pode ter ficado sem a chave do número:
+    recupera pelo nome exato da lista de espera, de outro agendamento da
+    mesma cliente ou do painel — nunca inventa número. */
+ const phoneByName={};
+ const remember=(name,phone)=>{const k=normClientName(name);if(k&&phoneDigits(phone).length>=10&&!phoneByName[k])phoneByName[k]=String(phone).trim()};
+ fromLink.forEach(b=>b&&remember(b.client||b.name||b.cliente,clientPhone(b)));
+ fromPanel.forEach(a=>remember(a.client,clientPhone(a)));
+ try{const w=JSON.parse(localStorage.getItem('agendabela_espera_v1'));if(Array.isArray(w))w.forEach(e=>e&&remember(e.name||e.client,clientPhone(e)))}catch(e){}
+ const linked=fromLink.map(b=>{const client=(b&& (b.client||b.name||b.cliente))||'Cliente';
+  let phone=clientPhone(b),phoneRecovered=false;
+  if(phoneDigits(phone).length<10&&phoneByName[normClientName(client)]){phone=phoneByName[normClientName(client)];phoneRecovered=true}
+  return {client,phone,whatsapp:phone,telefone:phone,phoneDemo:!!(b&&b.phoneDemo),phoneRecovered,
+  service:(b&&b.service)||'Serviço',pro:(b&&b.pro)||'Camila',price:+(b&&b.price)||0,status:(b&&b.status)||'confirmado',
+  date:(b&&b.date)||today,time:(b&&b.time)||'',origin:b&&b.origin?('Link: '+b.origin):'Link de agendamento',fromLink:true,
+  signalAmount:b&&b.signalAmount,signalStatus:b&&b.signalStatus}});
+ return [...fromPanel,...linked].sort((x,y)=>String(x.date+' '+x.time).localeCompare(String(y.date+' '+y.time)))}
+function agendadoWhen(a){
+ const today=localISODate(),dateBR=String(a.date||today).split('-').reverse().join('/');
+ return (a.date===today?'Hoje • '+dateBR:dateBR)+' às '+(a.time||'—')}
+function renderAgendados(){
+ const el=$('agendadosList');if(!el)return;
+ const all=allAgendados();
+ const count=$('agendadosCount');if(count)count.textContent=all.length?'('+all.length+')':'';
+ const q=(($('agendadosSearch')||{}).value||'').trim().toLowerCase();
+ const filter=(($('agendadosFilter')||{}).value||'');
+ const today=localISODate();
+ const list=all.filter(a=>{
+  if(filter==='hoje'&&a.date!==today)return false;
+  if(filter==='link'&&!a.fromLink)return false;
+  if(['confirmado','aguardando','concluido'].includes(filter)&&a.status!==filter)return false;
+  if(!q)return true;
+  const hay=[a.client,clientPhone(a),phoneDigits(clientPhone(a)),a.service,a.pro,a.time,agendadoWhen(a)].join(' ').toLowerCase();
+  return hay.includes(q)||phoneDigits(q).length>=4&&phoneDigits(clientPhone(a)).includes(phoneDigits(q))});
+ if(!list.length){el.innerHTML='<p class="muted">'+(all.length?'Nenhuma agendada encontrada nessa busca/filtro.':'Nenhum agendamento ainda. Toque em <b>+ Novo agendamento</b> ou compartilhe o link de agendamento.')+'</p>';return}
+ el.innerHTML=list.map(a=>`<div class="appt"><div class="time" style="min-width:92px">${esc(a.time||'—')}<br><small style="font-size:11px;font-weight:700">${esc(a.date===today?'Hoje':String(a.date||'').split('-').reverse().join('/'))}</small></div>
+ <div style="flex:1;min-width:220px">${namePhoneHtml(a)}<br>
+ <span class="muted" style="font-size:13px">💅 ${esc(a.service||'Serviço')} • com ${esc(a.pro||'—')} • ${money(a.price||0)}</span><br>
+ <span style="font-size:13px">🕘 <b>${esc(agendadoWhen(a))}</b></span><br>
+ <span class="muted" style="font-size:12px">${esc(a.origin||'')}</span></div>
+ <span class="pill ${a.status==='confirmado'||a.status==='concluido'?'':'wait'}">${a.status==='concluido'?'⭐ Concluído':a.status==='confirmado'?'✓ Confirmado':'⏳ Aguardando'}</span>
+ ${waClientBtn(a,'WhatsApp')||'<span class="pill wait">Sem número</span>'}</div>`).join('')}
+/* Cliente agendou pelo link em outra aba: a lista atualiza sozinha. */
+window.addEventListener('storage',e=>{if(e.key!=='agendabela_bookings')return;
+ renderAgendados();if(typeof renderLinkBookings==='function')renderLinkBookings();
+ if(typeof renderAgenda==='function')renderAgenda()});
 function renderAgenda(){
  const f=$('filterPro').value;const list=appts.filter(a=>!f||a.pro===f).sort((a,b)=>a.time.localeCompare(b.time));
  $('agendaList').innerHTML=list.length?list.map(a=>{const i=appts.indexOf(a);return `<div class="appt"><div class="time">${a.time}</div>
  <img class="avatar" src="https://images.unsplash.com/${a.img}?q=80&w=200&auto=format&fit=crop" alt="">
- <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} • com ${a.pro} • ${money(a.price)}</span></div>
+ <div style="flex:1">${namePhoneHtml(a)}<br><span class="muted" style="font-size:13px">${esc(a.service)} • com ${esc(a.pro)} • ${money(a.price)}</span></div>
  <span class="pill ${a.status==='confirmado'||a.status==='concluido'?'':'wait'}">${a.status==='concluido'?'⭐ Concluído':a.status==='confirmado'?'✓ Confirmado':'⏳ Aguardando'}</span>
  <span class="pill ${a.signal==='pago'?'':'pink'}">💠 Sinal ${money(signalAmount(a))} ${a.signal==='pago'?'pago ✓':'pendente'}</span>
- ${a.status!=='confirmado'&&a.status!=='concluido'?`<button class="btn small green" onclick="confirmAppt(${i})">Confirmar</button>`:''}
+ ${waClientBtn(a)} ${a.status!=='confirmado'&&a.status!=='concluido'?`<button class="btn small green" onclick="confirmAppt(${i})">Confirmar</button>`:''}
  ${a.signal!=='pago'?`<button class="btn small ghost" onclick="paySignal(${i})">Sinal pago</button>`:''}
  ${a.status!=='concluido'?`<button class="btn small dark" onclick="finishAppt(${i})">Concluir + pontos</button>`:''}
  <button class="btn small ghost" onclick="cancelAppt(${i})">Cancelar</button></div>`}).join(''):'<p class="muted">Nenhum agendamento para este filtro.</p>';
@@ -666,6 +750,7 @@ function renderAgenda(){
  $('finByPro').innerHTML=pros.map(p=>{const v=appts.filter(a=>a.pro===p).reduce((s,a)=>s+a.price,0);
   return `<p style="margin:12px 0 4px"><b>${p}</b> <span class="muted">${money(v)} hoje</span></p><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`}).join('');
  renderReminders();if(typeof renderSignalKpis==='function')renderSignalKpis();
+ if(typeof renderAgendados==='function')renderAgendados();
 }
 function confirmAppt(i){appts[i].status='confirmado';renderAgenda();toast('✅ '+appts[i].client+' confirmada para '+appts[i].time+' (demo)')}
 function cancelAppt(i){const a=appts.splice(i,1)[0];renderAgenda();const w=typeof waitlist==='function'?waitlist():[];if(typeof renderGrowth==='function')renderGrowth();toast('Horário '+a.time+' liberado.'+(w.length?' ⚡ Encaixe: ofereça para '+w[0].name+', 1ª da lista de espera (aba Espera).':' Na versão real, a cliente é avisada no WhatsApp.'))}
@@ -685,11 +770,11 @@ function openModal(time,pro){const current=$('fService').value;
 function closeModal(){$('modal').classList.remove('open')}
 function openModalForService(i){openModal();if(services[i]){$('fService').value=services[i].name;refreshModalTimes()}}
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
-function saveAppt(){const name=$('fName').value.trim()||'Cliente nova';const svc=services.find(s=>s.name===$('fService').value);
+function saveAppt(){const name=$('fName').value.trim()||'Cliente nova';const phone=$('fPhone').value.trim();if(phoneDigits(phone).length<10){toast('⚠️ Preencha o WhatsApp da cliente com DDD — é ele que fica ao lado do nome nos Agendados para poder chamar.');$('fPhone').focus();return}const svc=services.find(s=>s.name===$('fService').value);
  const time=$('fTime').value,pro=$('fPro').value,dur=serviceMinutes(svc.name);
  if(!time||!isFreeAt(time,dur,pro)){refreshModalTimes();toast('⚠️ Esse horário não está mais livre ou não cabe antes do almoço/fechar. Escolha um dos livres.');return}
- appts.push({time,client:name,service:svc.name,pro,price:svc.price,status:'aguardando',img:'photo-1494790108377-be9c29b29330'});
- closeModal();renderAgenda();toast('📅 '+name+' agendada às '+time+'! O horário saiu dos livres.');showTab('agenda',document.querySelectorAll('.tab')[0])}
+ appts.push({time,client:name,phone,service:svc.name,pro,price:svc.price,status:'aguardando',img:'photo-1494790108377-be9c29b29330'});$('fName').value='';$('fPhone').value='';
+ closeModal();renderAgenda();toast('✅ '+name+' agendada às '+time+'! Veja nome, número e WhatsApp na aba Agendados.');showTab('agendados',document.querySelectorAll('.tab')[1])}
 
 /* WhatsApp simulado */
 let wa={};
@@ -713,20 +798,20 @@ function waStep(choice){addMsg(choice,'me');
   else if(choice.startsWith('Confirmar')){
     if(!isFreeAt(wa.time,serviceMinutes(wa.service),wa.pro)){const opts=computeFreeSlots(serviceMinutes(wa.service),wa.pro).slice(0,3);
      addMsg('⚠️ Esse horário acabou de ser marcado. Só restaram estes livres:');setQuick(opts.length?opts:['Falar com atendente']);return}
-    appts.push({time:wa.time,client:'Cliente do WhatsApp (demo)',service:wa.service,pro:wa.pro,price:wa.price,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'});
+    appts.push({time:wa.time,client:'Cliente do WhatsApp (demo)',phone:'(11) 99999-0007',phoneDemo:true,service:wa.service,pro:wa.pro,price:wa.price,status:'confirmado',img:'photo-1438761681033-6461ffad8d80'});
     renderAgenda();
     addMsg(`✅ <b>Agendado!</b> Te esperamos hoje às ${wa.time} 💖<br>Vou te lembrar 2h antes. Se precisar remarcar, é só me chamar aqui.`);
-    setQuick(['Quero agendar outro','Obrigada! 💖']);toast('💬 Agendamento do WhatsApp entrou na agenda! Confira na aba Agenda.')}
+    setQuick(['Quero agendar outro','Obrigada! 💖']);toast('💬 Agendamento do WhatsApp entrou! Confira nome e número na aba ✅ Agendados.')}
   else if(choice.startsWith('Quero agendar outro')){addMsg('Vamos lá! Qual serviço?');setQuick(waServiceOptions())}
   else{addMsg('Por nada! 💖 Até logo.');setQuick(['Quero agendar ✂️','Ver preços'])}
  },450)}
 /* Lembretes */
 function renderReminders(){
  $('reminderList').innerHTML=appts.map((a,i)=>`<div class="appt"><div class="time">${a.time}</div>
- <div style="flex:1"><b>${a.client}</b><br><span class="muted" style="font-size:13px">${a.service} com ${a.pro}</span><br>
+ <div style="flex:1">${namePhoneHtml(a)}<br><span class="muted" style="font-size:13px">${esc(a.service)} com ${esc(a.pro)}</span><br>
  <span style="font-size:13px">💬 “Oi, ${esc(a.client.split(' ')[0])}! Lembrando do seu horário hoje às ${a.time} no ${esc(shopName())} 💅 Confirma?”</span></div>
  <span class="pill ${a.status==='confirmado'?'':'wait'}">${a.status==='confirmado'?'✓ Confirmou':'⏳ Sem resposta'}</span>
- <button class="btn small green" onclick="toast('🔔 Lembrete simulado enviado para ${a.client} (nada saiu de verdade)')">Enviar lembrete</button></div>`).join('');
+ ${waClientBtn(a,'Enviar lembrete no WhatsApp')||'<span class="pill wait">Sem número p/ lembrete</span>'}</div>`).join('');
 }
 /* Retorno */
 const returns=[
@@ -950,10 +1035,10 @@ function saveConfig(){const hours={openTime:$('cfgOpen').value,closeTime:$('cfgC
  if(err){toast('⚠️ '+err);return}
  const c={...rawConfig(),shop:($('cfgShop').value.trim()||'Studio Bella').slice(0,60),pix:$('cfgPix').value.trim(),whats:$('cfgWhats').value.trim(),
  signalPercent:Math.max(0,Math.min(100,+$('cfgSignal').value||0)),...hours};
- localStorage.setItem('agendabela_config',JSON.stringify(c));applyShopName();renderShareBooking();renderAgenda();if(typeof renderGrowth==='function')renderGrowth();
+ try{localStorage.setItem('agendabela_config',JSON.stringify(c))}catch(e){}applyShopName();renderShareBooking();renderAgenda();if(typeof renderGrowth==='function')renderGrowth();
  toast('✅ Dados e horários salvos. A página pública já mostra só os horários livres.')}
-function linkBookings(){try{return JSON.parse(localStorage.getItem('agendabela_bookings'))||[]}catch(e){return[]}}
-function renderLinkBookings(){const list=linkBookings();if(list.length)$('linkBookings').innerHTML=list.map(b=>`<p>✅ <b>${b.client}</b> — ${b.service}, ${b.date.split('-').reverse().join('/')} às ${b.time} — R$ ${b.price}${b.signalAmount?' • sinal Pix R$ '+Number(b.signalAmount).toFixed(2).replace('.',',')+' '+(b.signalStatus==='pago'?'pago ✓':'pendente'):''}</p>`).join('')}
+function linkBookings(){try{const list=JSON.parse(localStorage.getItem('agendabela_bookings'));return Array.isArray(list)?list:[]}catch(e){return[]}}
+function renderLinkBookings(){const list=(typeof allAgendados==='function'?allAgendados().filter(a=>a.fromLink):linkBookings());const el=$('linkBookings');if(!el)return;if(!list.length){el.innerHTML='<p class="muted">Nenhum ainda. Abra a página, agende um horário e volte aqui.</p>';return}el.innerHTML=list.map(b=>`<div class="appt"><div class="time">${esc(b.time||'')}</div><div style="flex:1">✅ ${namePhoneHtml(b)}<br>${esc(b.service||'')}, ${esc(String(b.date||'').split('-').reverse().join('/'))} às ${esc(b.time||'')} — R$ ${esc(b.price)}${b.signalAmount?' • sinal Pix R$ '+Number(b.signalAmount).toFixed(2).replace('.',',')+' '+(b.signalStatus==='pago'?'pago ✓':'pendente'):''}</div>${waClientBtn(b)}</div>`).join('')}
 function renderPlan(){const count=62+linkBookings().length+monthExtra;let name,price,limit;
  if(count<=80){name='Essencial';price='R$ 29,90';limit=80}else if(count<=250){name='Profissional';price='R$ 49,90';limit=250}else{name='Salão';price='R$ 89,90';limit=400}
  $('planCount').textContent=count;$('planName').textContent=name;$('planPrice').textContent=price;
@@ -1169,7 +1254,7 @@ function offerEncaixe(id,slot){const w=waitlist();const e=w.find(x=>x.id===id);i
 function confirmEncaixe(id,slot){const w=waitlist();const e=w.find(x=>x.id===id);if(!e)return;
  const pros=freeProsAt(slot,serviceMinutes(e.service));
  if(!pros.length){toast('Esse horário acabou de ser ocupado ou não cabe o serviço. Escolha outro encaixe.');renderAgenda();renderGrowth();return}
- appts.push({time:slot,client:e.name,service:e.service,pro:pros[0],price:e.price||0,status:'confirmado',img:'photo-1494790108377-be9c29b29330'});
+ appts.push({time:slot,client:e.name,phone:e.phone||'',service:e.service,pro:pros[0],price:e.price||0,status:'confirmado',img:'photo-1494790108377-be9c29b29330'});
  saveWaitlist(w.filter(x=>x.id!==id));renderAgenda();renderGrowth();
  toast('⚡ Encaixe confirmado: '+e.name+' hoje às '+slot+' com '+pros[0]+' ('+e.service+'). Já está na Agenda!')}
 function saveGrowthCfg(){const c=growthCfg();const g=$('cfgGoogle').value.trim();const insta=$('cfgInsta').value.trim().replace(/^@/,'');
